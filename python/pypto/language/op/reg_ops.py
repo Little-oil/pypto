@@ -75,7 +75,9 @@ def load(
     """
     kwargs: dict[str, Any] = {"lanes": _lanes(lanes)}
     source = _expr(tile)
-    if dtype is not None or dist is not None:
+    if dtype is None and dist == "UNPK4_B8":
+        kwargs["dist"] = dist
+    elif dtype is not None or dist is not None:
         if not isinstance(source.type, ir.TileType):
             raise TypeError("reg.load requires a Tile")
         kwargs.update(
@@ -102,6 +104,8 @@ def store(
     lanes under a 64-lane mask, and ONEPT_B32 writes lane zero.
     ``post_update=True`` selects the native strided POST_UPDATE encoding.
     The updated temporary pointer is discarded; the Tile alias is unchanged.
+    For a BF16 NZ RowPlusOne Tile, offset is a physical BF16 element offset
+    and block_stride must be the logical row count plus one.
     """
     if value is None:
         raise TypeError("reg.store requires value")
@@ -263,6 +267,10 @@ def convert(
 
     Native FP4/FP8 widening uses PART_P0. Native FP32 to BF16 uses PART_EVEN
     or PART_ODD with rounding="R" and saturate=False to populate alternate lanes.
+    """Convert an explicitly supported dtype pair.
+
+    Logical lanes are preserved except packed FP4 to BF16, which decodes
+    each byte carrier into two consecutive BF16 lanes.
     """
     expr = _expr(value)
     if not isinstance(expr.type, ir.RegType) or expr.type.kind != ir.RegKind.VecReg:

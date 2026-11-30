@@ -364,7 +364,7 @@ class RegionChecker : public IRVisitor {
     const bool squeeze = name == "reg.squeeze_store_init" || name == "reg.squeeze_store_step" ||
                          name == "reg.squeeze_store_flush";
     const bool physical_only =
-        (name == "reg.load" && (call->HasKwarg("dtype") || call->HasKwarg("dist"))) ||
+        (name == "reg.load" && call->HasKwarg("dtype")) ||
         (name == "reg.store" &&
          (call->HasKwarg("dist") || GetKwargOr<bool>(call->kwargs_, "post_update", false))) ||
         (name == "reg.convert" && call->HasKwarg("part")) || physical_reduction || squeeze;
