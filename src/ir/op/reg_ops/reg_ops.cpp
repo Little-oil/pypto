@@ -1208,7 +1208,7 @@ RegMemoryEffect GetRegMemoryEffect(const CallPtr& call) {
   INTERNAL_CHECK_SPAN(validated_reg, call->span_)
       << "Register memory effect validation produced a non-register result";
   int64_t extent = IsOp(call, "reg.store") ? StoreExtent(call->args_, call->kwargs_)
-                                           : (IsOp(call, "reg.load") && HasRegKwarg(call->kwargs_, "dist")
+                                           : (IsOp(call, "reg.load") && HasRegKwarg(call->kwargs_, "dtype")
                                                   ? NativeLoadExtent(call->kwargs_)
                                                   : validated_reg->GetShape());
   // Endpoints are half-open ELEMENT coordinates relative to MemRef.base,
