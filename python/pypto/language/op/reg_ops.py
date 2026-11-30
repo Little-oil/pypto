@@ -267,7 +267,6 @@ def convert(
 
     Native FP4/FP8 widening uses PART_P0. Native FP32 to BF16 uses PART_EVEN
     or PART_ODD with rounding="R" and saturate=False to populate alternate lanes.
-    """Convert an explicitly supported dtype pair.
 
     Logical lanes are preserved except packed FP4 to BF16, which decodes
     each byte carrier into two consecutive BF16 lanes.
