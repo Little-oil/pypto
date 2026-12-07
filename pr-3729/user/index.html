@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -8201,7 +8203,7 @@
 <p>With the simulator runtime and ptoas installed, run the checked-in example.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>examples/beginner/01_hello_world.py
 </code></pre></div>
-<p>The example adds two 128 × 128 FP32 tensors filled with 2 and 3. It prints <code>OK</code> after comparing the output with PyTorch. Open <a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/examples/beginner/01_hello_world.py">the example</a> and trace one tile from <code>pl.load</code> through <code>pl.add</code> to <code>pl.store</code>.</p>
+<p>The example adds two 128 × 128 FP32 tensors filled with 2 and 3. It prints <code>OK</code> after comparing the output with PyTorch. Open <a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/examples/beginner/01_hello_world.py">the example</a> and trace one tile from <code>pl.load</code> through <code>pl.add</code> to <code>pl.store</code>.</p>
 <h2 id="write-your-own-kernel">Write your own kernel<a class="headerlink" href="#write-your-own-kernel" title="Permanent link">&para;</a></h2>
 <p>Follow the <a href="02-quickstart/">tensor-level quickstart</a> to write the same addition with whole tensors. Continue to the <a href="execution-models/">programming guide</a> to choose where work executes, or open the <a href="../api/">Language API</a> to look up an instruction.</p>
 

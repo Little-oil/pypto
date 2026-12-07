@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -8203,7 +8205,7 @@
 <p>安装模拟器运行时和 ptoas 后，运行仓库自带的加法示例。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>examples/beginner/01_hello_world.py
 </code></pre></div>
-<p>示例将两个形状为 128 × 128、元素分别为 2 和 3 的 FP32 张量相加。输出与 PyTorch 结果一致时会打印 <code>OK</code>。打开<a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/examples/beginner/01_hello_world.py">示例源码</a>，沿着 <code>pl.load</code>、<code>pl.add</code> 和 <code>pl.store</code> 看一个 tile 如何读入、计算和写回。</p>
+<p>示例将两个形状为 128 × 128、元素分别为 2 和 3 的 FP32 张量相加。输出与 PyTorch 结果一致时会打印 <code>OK</code>。打开<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/examples/beginner/01_hello_world.py">示例源码</a>，沿着 <code>pl.load</code>、<code>pl.add</code> 和 <code>pl.store</code> 看一个 tile 如何读入、计算和写回。</p>
 <h2 id="kernel">写自己的 kernel<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h2>
 <p>跟随<a href="02-quickstart/">快速上手</a>，用整张量表达同一个加法。要决定计算在哪一层执行，继续读<a href="execution-models/">编程指南</a>。要查一条指令的参数或用法，打开<a href="../api/">语言 API</a>。</p>
 

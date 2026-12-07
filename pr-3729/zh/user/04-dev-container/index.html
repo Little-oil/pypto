@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -9021,7 +9023,7 @@ HCCL 的兼容性矩阵。</p>
 自定义环境应显式设置 <code>PYPTO_PLATFORM=a2a3</code> 或 <code>PYPTO_PLATFORM=a5</code>。
 无法识别标签时，启动提示会要求设置平台，不会猜测模型的编译目标。</p>
 <h3 id="_11">更新源码并重建<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
-<p>维护中的辅助脚本位于 <a href="https://github.com/hw-native-sys/pypto/tree/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/docker/scripts"><code>docker/scripts/</code></a>。用该 Dockerfile
+<p>维护中的辅助脚本位于 <a href="https://github.com/hw-native-sys/pypto/tree/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/docker/scripts"><code>docker/scripts/</code></a>。用该 Dockerfile
 重新构建的镜像会把脚本安装到 <code>/opt/pypto/bin</code>，绑定挂载覆盖 <code>/workspace</code> 后仍然可用。
 已发布的旧镜像可能仍只在自带 checkout 中提供旧更新器；这时使用下面的仓库版本。</p>
 <p>如果已有容器的 checkout 仍将辅助脚本直接放在 <code>.github/docker/</code> 或 <code>docker/</code>，先执行
@@ -9165,7 +9167,7 @@ agent；不会复制 root 的凭据。完成的 wheel 由调用者以原权限�
 如果 PyPTO 主 checkout 包含 <code>.claude/skills/testing/testing.env</code>，启动器也会将该文件
 只读挂载到原始路径，以保留机器的构建并行度限制。</p>
 <h3 id="ci">在 CI 中维护发布镜像<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h3>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/docker/images.json"><code>docker/images.json</code></a> 是镜像维护入口。
+<p><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/docker/images.json"><code>docker/images.json</code></a> 是镜像维护入口。
 从 <strong>Actions → Maintain Development Images → Run workflow</strong> 手动启动构建。
 每次运行先检查配置并执行离线脚本测试。在 <code>hw-native-sys/pypto</code> 中，工作流随后构建每个已启用的镜像，
 在指定的 NPU runner 上执行 doctor、单卡 decode 和双卡分布式用例。默认运行只构建、验证和清理。

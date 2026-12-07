@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -8619,7 +8621,7 @@
 <p><strong>Depends on:</strong> pypto (imports <code>pypto.language</code>, compiles via <code>pypto.ir.compile</code>)</p>
 <p><strong>Interface with pypto:</strong> pypto-lib programs are standard pypto programs — they use the same <code>@pl.program</code>/<code>@pl.function</code> DSL and compile through the same pipeline. No special API exists between them; pypto-lib is a consumer of the pypto framework.</p>
 <p><strong>Compiler CI coverage:</strong> The <code>pypto-lib-compile</code> job compiles only the named
-cases in <a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/tests/ci/pypto_lib_compile.json"><code>tests/ci/pypto_lib_compile.json</code></a>.
+cases in <a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/tests/ci/pypto_lib_compile.json"><code>tests/ci/pypto_lib_compile.json</code></a>.
 Coverage focuses on selected standalone operators, split by platform:</p>
 <ul>
 <li><strong>A5:</strong> 9 entries under <code>models/deepseek_v4_1_flash/</code>: <code>compressor</code>,

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -9153,7 +9155,7 @@ that slice a HCCL window buffer carved by a CommDomainScopeStmt. It exists so cr
 verifiers (introduced in later milestones) can reject plain <code>Tensor</code>
 arguments — <code>As&lt;TensorType&gt;</code> does NOT match a <code>DistributedTensorType</code>
 (precise <code>ObjectKind</code> semantics; see
-<a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>). Use
+<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>). Use
 <code>As&lt;DistributedTensorType&gt;</code> to dispatch on the distributed variant.</p>
 <p>The DSL surface is <code>pld.DistributedTensor[[shape], dtype]</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pypto.language.distributed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pld</span>
@@ -9179,7 +9181,7 @@ on <code>DistributedTensor</code>.</p>
 <p><strong>Local compute over a window.</strong> Inside an InCore scope a window slice <em>is</em>
 this rank's local GM, so the ordinary tensor ops read and write it like any
 other GM tensor. Those ops match their operand with
-<a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a> (both kinds)
+<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a> (both kinds)
 rather than the exact-kind <code>As&lt;TensorType&gt;</code>. What the result type is depends on
 whether the op yields a <em>view of</em> the window or <em>new data</em>:</p>
 <table>
@@ -9288,7 +9290,7 @@ For <code>pl.gather_row(..., transpose=True)</code>, the transposed DN descripto
 source window's adjusted base and swaps its physical strides. Its inner axis
 is the source window's last axis.</p>
 <p>The packed canonical formulas (<code>BuildLogicalStridesFromLayout</code> in
-<a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>):</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>):</p>
 <table>
 <thead>
 <tr>

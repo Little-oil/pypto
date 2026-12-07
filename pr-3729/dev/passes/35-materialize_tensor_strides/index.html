@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/docs.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/home.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -8504,7 +8506,7 @@ explicit-stride unblocked NZ view is rejected rather than passed through.</p>
 </ul>
 <p>For ND, the formula reduces to the standard row-major packed strides.</p>
 <h2 id="stride-formulas">Stride Formulas<a class="headerlink" href="#stride-formulas" title="Permanent link">&para;</a></h2>
-<p>See <code>BuildLogicalStridesFromLayout</code> in <a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>.</p>
+<p>See <code>BuildLogicalStridesFromLayout</code> in <a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -8535,7 +8537,7 @@ explicit-stride unblocked NZ view is rejected rather than passed through.</p>
 <ul>
 <li><a href="../34-canonicalize_io_order/"><code>CanonicalizeIOOrder</code></a> — runs immediately before; produces the program state the materialization consumes</li>
 <li><a href="../38-init_memref/"><code>InitMemRef</code></a> — first downstream consumer that depends on explicit stride</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/b7ea283ba481e9ccadff5b81f9ed859669eaad4c/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> — the helpers (<code>BuildLogicalStridesFromLayout</code>, <code>CheckCanonicalView</code>, <code>CanonicalizeView</code>)</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> — the helpers (<code>BuildLogicalStridesFromLayout</code>, <code>CheckCanonicalView</code>, <code>CanonicalizeView</code>)</li>
 <li>RFC <a href="https://github.com/hw-native-sys/pypto/issues/1300">#1300</a> — Self-consistent IR TensorType layout representation</li>
 </ul>
 
