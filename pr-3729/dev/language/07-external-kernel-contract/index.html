@@ -1,0 +1,9568 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A high-performance programming framework for tile-centric computing">
+      
+      
+      
+        <link rel="canonical" href="https://little-oil.github.io/pypto/pr-3729/dev/language/07-external-kernel-contract/">
+      
+      
+        <link rel="prev" href="../06-register-operations/">
+      
+      
+        <link rel="next" href="../../codegen/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../../zh/dev/language/07-external-kernel-contract/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/pypto.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>External Kernel Contract (Internal v1) - PyPTO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/brand.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/docs.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="pypto-docs-theme" content="1">
+  <script src="../../../assets/javascripts/preferences.js"></script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#external-kernel-contract-internal-v1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <script>window.PyPTOTheme.apply();</script>
+  
+<header class="md-header pypto-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Open navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <a class="pypto-brand" href="https://www.pypto.ai/" aria-label="PyPTO home">
+      <img src="../../../assets/images/pypto.svg" alt="" width="36" height="36">
+      <span>PyPTO</span>
+    </a>
+    
+<details class="pypto-project-switcher">
+  <summary>
+    <span data-pypto-project-name="PyPTO">PyPTO</span>
+    <span class="pypto-visually-hidden">Switch project</span>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </summary>
+  <nav class="pypto-project-menu" aria-label="Project documentation">
+    <p>Project documentation</p>
+    
+      
+      <a href="https://www.pypto.ai/pypto/" aria-current="true">
+        <span>PyPTO</span>
+        
+        <span class="pypto-visually-hidden">Current project</span>
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/simpler/">
+        <span>Simpler</span>
+        
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-lib/">
+        <span>PyPTO Lib</span>
+        
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-serving/">
+        <span>PyPTO Serving</span>
+        
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-tools/">
+        <span>PyPTO Toolkit</span>
+        
+        
+      </a>
+    
+    <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
+  </nav>
+</details>
+    <div class="pypto-header-spacer"></div>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search this project">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/dev/language/07-external-kernel-contract/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    <label class="pypto-theme-control">
+      <span class="pypto-visually-hidden">Color theme</span>
+      <select data-pypto-theme-select>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    
+      <a class="pypto-source md-icon" href="https://github.com/hw-native-sys/pypto" aria-label="PyPTO on GitHub" title="PyPTO on GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      </a>
+    
+  </nav>
+  
+</header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../user/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../user/execution-models/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Programming Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  PyPTO Language API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://www.pypto.ai/simpler/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runtime
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://www.pypto.ai/" title="PyPTO" class="md-nav__button md-logo" aria-label="PyPTO" data-md-component="logo">
+      
+  <img src="../../../assets/images/pypto.svg" alt="logo">
+
+    </a>
+    PyPTO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hw-native-sys/pypto" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hw-native-sys/pypto
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/01-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/04-dev-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/02-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programming Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Programming Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/execution-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programming guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/03-programming-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programming Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/tutorials/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/00-elementwise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your First Operator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/01-reduction-softmax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reduction and Softmax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/02-matmul/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiled Matmul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/03-mixed-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mixed Kernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/04-task-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shaping the Task Graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tutorials/05-scheduling-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning the Schedule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/execution/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/execution/00-compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compiling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/execution/01-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/precision/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/precision/00-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Narrowing Down a Precision Gap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/precision/01-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/performance/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Performance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/00-swimlane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the Swimlane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/01-task-granularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task Granularity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/02-runtime-overhead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime Overhead
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/03-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/04-incore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning the InCore Function
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/05-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/performance/06-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/tasks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and Ordering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tasks and Ordering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tasks/00-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Dependency Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tasks/01-scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tasks/02-submit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declaring an Edge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tasks/03-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refining the Graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/00-getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DFX Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DFX Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/00-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/01-torch-codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch Codegen Debug Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/02-memory-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/03-ir-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/04-runtime-dfx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime DFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/05-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replaying a Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/tools/06-incore-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In-Core Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/appendix/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/appendix/00-feature-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/appendix/01-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Known Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/distributed/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Distributed
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/00-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Programming Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/01-collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/02-primitives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/03-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/04-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging and Pitfalls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/05-tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/06-hello_rank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello, Rank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/07-programming_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Three-Level Programming Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/08-window_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Buffer: The Memory Substrate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/09-barrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Barrier: Signals Only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/10-remote_load_store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Load / Store: Tile-Level RMA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/11-put_get/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Put and Get: Tensor-Level Push and Pull
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/12-dynamic_rank_count/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Rank Count: One Source, Any P
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/13-allreduce_mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All-Reduce 1: Mesh — Every Rank Reads Every Peer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/14-allreduce_two_phase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All-Reduce 2: Two-Phase — Reduce-Scatter Then All-Gather
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/15-allreduce_ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All-Reduce 3: Ring — Constant Per-Step Size
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/16-allreduce_reveal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Reveal: pld.tensor.allreduce in One Call
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/17-broadcast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Broadcast: One-to-All
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/18-allgather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllGather: All-to-All Slices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/19-reduce_scatter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReduceScatter: All-to-Chunks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/20-all_to_all/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllToAll: A Different Slice for Every Peer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/distributed/21-putting_it_together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Putting It Together: Broadcast + AllReduce + AllGather
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO Language API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PyPTO Language API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSL syntax reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/language/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Language Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/00-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/01-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/02-control-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and Data Movement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/04-scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes and Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/05-directives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compile-Time Directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/language/06-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language Syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../user/ops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/ops/00-dispatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a Namespace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user/ops/01-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/tile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.tile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/tensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.tensor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.array
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/prefetch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.prefetch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/optimizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.optimizations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api/distributed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/pto-isa/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO ISA
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PTO ISA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pto-isa/00-cluster_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pto-isa/01-tpush_tpop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TPUSH/TPOP Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pto-isa/02-buffer_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffer Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO Project Ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-compile-profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compile Profiling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-artifact-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artifact Identity Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-artifact-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Immutable Artifact Store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-jit-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistent JIT Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-error-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-runtime-dfx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime DFX (Design For X) Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-runtime-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replaying an Existing build_output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-simulator-trace-cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulator Trace Cleaning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-runtime-ring-sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-Task Ring Sizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-persistent-l3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistent L3 execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-memory-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-ir-lower-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Lowering Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-entry-points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compile and Execution Entry Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/kernel-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch eager kernel execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Operators (N6)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../distributed_async/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Async transfer validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ptoas-op-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ptoas op status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fp4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packed FP4 types in PyPTO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ir/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_22" id="__nav_6_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO IR Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/01-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO IR Node Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/02-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO IR Types and Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/03-structural_comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/04-serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Serialization Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/05-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/05-tensor-tile-ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tensor and Tile Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/06-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/07-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Parser for DSL Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/08-param-directions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Direction Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/09-multi_output_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Output Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/10-operator-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operator effects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/11-simt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scalar SIMT IR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ir/12-intra-block-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intra-Block Synchronization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../passes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_23" id="__nav_6_23_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Passes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/00-pass_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pass, PassContext, PassPipeline, and PassManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/01-lower_graph_for_runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerGraphForRuntime Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/01-outline_simt_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineSimtScopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/02-inline_functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InlineFunctions Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/03-unroll_loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UnrollLoops Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/04-ctrl_flow_transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CtrlFlowTransform Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/05-convert_to_ssa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ConvertToSSA Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/06-simplify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simplify Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/07-flatten_call_expr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlattenCallExpr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/08-outline_hierarchy_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineHierarchyScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/09-outline_graph_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineGraphScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/10-outline_incore_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineIncoreScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/11-outline_cluster_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineClusterScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/12-deduplicate_outlined_kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeduplicateOutlinedKernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/13-convert_tensor_to_tile_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ConvertTensorToTileOps Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/14-optimize_orch_tensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OptimizeOrchTensors Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/15-lower_composite_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerCompositeOps Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/16-flatten_tile_nd_to_2d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlattenTileNdTo2D Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/17-block_nz_tensor_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BlockNzTensorViews Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/18-block_mx_scale_tensor_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeMxScaleTensorViews and legacy BlockMxScaleTensorViews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/19-legalize_tile_cast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeTileCast Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/20-auto_tile_matmul_l0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoTileMatmulL0 Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/21-canonicalize_tile_slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CanonicalizeTileSlice Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/22-infer_tile_memory_space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InferTileMemorySpace Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/23-insert_mx_scale_addr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InsertMxScaleAddr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/24-resolve_backend_op_layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ResolveBackendOpLayouts Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/25-lower_auto_vector_split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerAutoVectorSplit Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/26-expand_mixed_kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExpandMixedKernel Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/27-inject_gm_pipe_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InjectGMPipeBuffer Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/28-split_vector_kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SplitVectorKernel Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/29-stamp_tfree_split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StampTfreeSplit Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/30-normalize_return_order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NormalizeReturnOrder Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/31-skew_cross_core_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SkewCrossCorePipeline Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/32-lower_pipeline_to_slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerPipelineToSlots Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/33-lower_pipeline_loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerPipelineLoops Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/34-canonicalize_io_order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CanonicalizeIOOrder Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/35-materialize_tensor_strides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeTensorStrides Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/36-materialize_simt_outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeSimtOutputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/37-specialize_simt_helpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SpecializeSimtHelpers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/38-init_memref/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InitMemRef Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/39-materialize_semantic_aliases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeSemanticAliases Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/40-memory_reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MemoryReuse Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/41-allocate_memory_addr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllocateMemoryAddr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/42-fold_no_op_reshape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FoldNoOpReshape Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/43-fuse_create_assemble_to_slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FuseCreateAssembleToSlice Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/44-lower_l2_tensor_collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerL2TensorCollectives Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/45-legalize_spmd_launches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeSpmdLaunches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/46-derive_call_directions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeriveCallDirections Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/47-auto_derive_task_dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoDeriveTaskDependencies Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/48-expand_manual_phase_fence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExpandManualPhaseFence Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/49-synthesize_allreduce_signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SynthesizeAllReduceSignals Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/50-materialize_comm_domain_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeCommDomainScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/51-lower_host_tensor_collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerHostTensorCollectives Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/52-materialize_dist_tensor_ctx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeDistTensorCtx Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/53-legalize_graph_boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeGraphBoundary Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/54-materialize_runtime_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeRuntimeScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/55-classify_iter_arg_carry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClassifyIterArgCarry Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/56-insert_comm_fence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InsertCommFence Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/57-materialize_valid_shape_symbols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeValidShapeSymbols Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/58-lower_tile_to_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerTileToBuffer Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/91-utility_passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utility Passes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/92-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics: Warnings and Performance Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/99-verifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Verifier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/loop-carried-dep-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop-Carried Compiler Dependency Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../passes/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Pass Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_24" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_24" id="__nav_6_24_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_24_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Language
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-python_syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python IR Syntax Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statements and Control Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-manual_dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual dependency primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions and Program Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-external-kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrating Hand-Written C++ Kernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cache-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM Cache-Access Policy and L2 Hints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-register-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Register API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Kernel Contract (Internal v1)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Kernel Contract (Internal v1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-discovery-and-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider discovery and capture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannbotdsl-preparation-task-345-first-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL preparation (task 34.5, first stage)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CANNBotDSL preparation (task 34.5, first stage)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ordinary-jit-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordinary JIT discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a5-aicaivmix-runtime-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A5 AIC/AIV/MIX runtime path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-only-binary-admission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text-only binary admission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-call-adapter-compile-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL call adapter (compile-only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-per-invocation-binding-checker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL per-invocation binding checker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-cross-invocation-cache-line-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL cross-invocation cache-line conflicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-ordered-batch-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL ordered batch submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-and-prepared-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests and prepared kernels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-results-and-writebacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public results and writebacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-site-signature-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call-site signature variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-writes-views-and-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial writes, views and aliases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-abi-and-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native ABI and execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tmr-c_pointer-bridge-task-344" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TMR c_pointer bridge (task 34.4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-device-image-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raw device-image entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-and-cache-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions and cache identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-evidence-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation evidence and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../codegen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Generation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_25" id="__nav_6_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Generation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/00-pto_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO Codegen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/01-orchestration_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orchestration Code Generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/02-kernel_wrapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO Kernel Wrapper Generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/03-vpto-vf-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EmitC and VPTO VF execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/04-simt-native-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native SIMT runtime validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/05-simt-lowering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMT lowering and execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/06-simt-interface-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMT interface coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codegen/07-boxed-tile-extents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxed Tile Extents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_26" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../backend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_26" id="__nav_6_26_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Backend
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/00-backend_handler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend extensions and lowering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/01-sync_resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synchronization hardware resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/02-macro_resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISA macro synchronization resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_27" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../debug/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_27" id="__nav_6_27_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Debug
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../debug/00-torch_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch Code Generation (Torch Codegen)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.pypto.ai/simpler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-discovery-and-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider discovery and capture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannbotdsl-preparation-task-345-first-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL preparation (task 34.5, first stage)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CANNBotDSL preparation (task 34.5, first stage)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ordinary-jit-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordinary JIT discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a5-aicaivmix-runtime-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A5 AIC/AIV/MIX runtime path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-only-binary-admission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text-only binary admission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-call-adapter-compile-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL call adapter (compile-only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-per-invocation-binding-checker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL per-invocation binding checker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-cross-invocation-cache-line-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL cross-invocation cache-line conflicts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cannbotdsl-ordered-batch-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CANNBotDSL ordered batch submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-and-prepared-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests and prepared kernels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-results-and-writebacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public results and writebacks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-site-signature-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call-site signature variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-writes-views-and-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial writes, views and aliases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-abi-and-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native ABI and execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tmr-c_pointer-bridge-task-344" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TMR c_pointer bridge (task 34.4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-device-image-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raw device-image entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-and-cache-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions and cache identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-evidence-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation evidence and limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/hw-native-sys/pypto/edit/main/docs/en/dev/language/07-external-kernel-contract.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="external-kernel-contract-internal-v1">External Kernel Contract (Internal v1)<a class="headerlink" href="#external-kernel-contract-internal-v1" title="Permanent link">&para;</a></h1>
+<p>This is the interface baseline for tasks 34.1–34.4 and <a href="https://github.com/hw-native-sys/pypto/issues/3293">RFC #3293</a>.
+It defines data exchange and executable IR prototypes, not a public provider
+registration API. The CANNBotDSL JIT integration below supports a checked A5 subset.</p>
+<h2 id="responsibilities">Responsibilities<a class="headerlink" href="#responsibilities" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Owns</th>
+<th>Must not own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td>DSL recognition, compilation, metadata conversion</td>
+<td>JIT AST state or runtime wrapper generation</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Logical signature, effects, public returns, storage relationships</td>
+<td>Live tensor addresses or mutable request state</td>
+</tr>
+<tr>
+<td>JIT</td>
+<td>Binding, specialization and effect/result normalization</td>
+<td>Provider-specific branches in generic semantics</td>
+</tr>
+<tr>
+<td>Runtime bridge</td>
+<td>Native ABI conversion, target checks, task completion</td>
+<td>Reinterpreting public returns as all written arguments</td>
+</tr>
+</tbody>
+</table>
+<p>The implementation lives in <code>python/pypto/jit/external/</code>; the bridge protocol is
+in <code>python/pypto/backend/external_bridge.py</code>. Importing either does not import an
+optional DSL. Internal registration and capture are implemented in <code>registry.py</code> and
+<code>compatibility.py</code>. Call normalization and signature variants are implemented in the JIT;
+the TMR bridge and runtime binding checks are described below.</p>
+<h2 id="provider-discovery-and-capture">Provider discovery and capture<a class="headerlink" href="#provider-discovery-and-capture" title="Permanent link">&para;</a></h2>
+<p><code>ProviderRegistry</code> is explicitly scoped. Registration separates a cheap
+<code>matches(object) -&gt; bool</code> predicate from a <code>load() -&gt; CapturingKernelProvider</code>
+factory. Neither registration nor discovery loads a compiler, captures inputs,
+or compiles kernels. Matchers must only recognize objects without importing an
+optional DSL. No implicit plugin scanning or global kernel cache is installed.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.jit.external.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProviderRegistry</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># ExampleKernel and ExampleProvider are supplied by the integration.</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">registry</span> <span class="o">=</span> <span class="n">ProviderRegistry</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"example"</span><span class="p">,</span> <span class="n">matches</span><span class="o">=</span><span class="k">lambda</span> <span class="n">obj</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">ExampleKernel</span><span class="p">),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                  <span class="n">load</span><span class="o">=</span><span class="n">ExampleProvider</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ref</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">discover</span><span class="p">(</span><span class="n">kernel</span><span class="p">)</span>  <span class="c1"># None when no provider recognizes the object.</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Explicit selection is available when multiple providers recognize an object.</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">ref</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"example"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">captured</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">capture</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>  <span class="c1"># Validated signature and target are now known.</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">prepared</span> <span class="o">=</span> <span class="n">captured</span><span class="o">.</span><span class="n">prepare</span><span class="p">()</span>
+</code></pre></div>
+<p>Multiple matches are errors; registration order never chooses a winner. Duplicate
+names and non-boolean matcher results also fail. Explicit binding selects a named
+provider without running matchers. A <code>KernelRef</code> strongly owns its kernel and
+registration; the registry retains neither discovered kernels nor captures.
+Removing a registration affects future discovery, while existing refs remain usable.
+Provider factories load once per registration, including concurrent captures.
+Providers must support independent concurrent requests or serialize their own compiler.</p>
+<p>A capturing provider implements <code>capture(kernel, request) -&gt; CapturedInputs</code> and
+<code>prepare(captured, request) -&gt; PreparedKernel</code>. <code>CapturedInputs</code> owns immutable
+provider-encoded bytes and a <code>PreparationIdentity</code>. Its digest must match those
+bytes. Providers encode all relevant source, referenced constants and dependencies
+into the snapshot, and decode that snapshot during preparation. The <code>complete</code>
+flag is still a provider promise of completeness; digest verification cannot prove
+that an undeclared dependency was included. <code>False</code> yields no reusable preparation
+key. <code>CapturedKernel.prepare()</code> always prepares afresh; task 34.6 adds artifact-store
+reuse. Output validation rejects a changed request or capture identity.
+The earlier prepare-only <code>ExternalKernelProvider</code> protocol remains available for
+direct callers; registration uses the capture-aware protocol.</p>
+<p><code>make_request</code> copies parameter/constant/option containers and validates their
+immutable contents. <code>request_from_context</code> is the compatibility boundary: it copies
+only signature metadata and literal constants from <code>SpecializeContext</code>, canonicalizes
+shared dynamic dimension names, and keeps inexact extents dynamic. Declared dimensions
+share by their DSL symbol literal, even through different Python aliases;
+synthesized dimensions share only when they are the same instance,
+so reusing a local name does not impose equality on independent extents. A slice whose
+length is unproven receives an independent symbol even if metadata retains its parent's
+dynamic dimension as a fallback; full slices preserve proven equality. Repeated aliases
+of the same inexact tensor metadata share their axis symbols; independent views do not.
+Shortened views retain separate runtime extent identities alongside their fallback
+bounds. Whole-shape reads and descriptor-based reshapes keep those axes dynamic,
+including across ordinary JIT dependencies. A descriptor read of a local view may
+receive an independent symbol: the parser cannot always prove it equal to the
+scalar that originally sized the view. Full subscript slices preserve proven equality.
+Omitted layouts normalize to ND, while unsupported constants fail explicitly.
+Strides remain unconstrained and offsets
+runtime-bound because the legacy context cannot prove those values.</p>
+<p>Existing <code>__pypto_jit__()</code> hooks may return a stable <code>JITFunction</code>; discovery checks
+the return type and leaves compilation to the ordinary JIT path. <code>legacy_builder(ref,
+target, lower)</code> adapts a context-based builder callback to capture/prepare, then calls
+an explicitly supplied <code>lower(PreparedKernel)</code> to produce the legacy builder result.
+The provider never sees the live context, AST, globals or tensor addresses. This is
+an adapter boundary for the builder path in PR #3231; it does not install that PR's
+runtime wrappers or make arbitrary registered objects executable in JIT programs.
+Connecting arbitrary registered objects to executable runtime wrappers and real DSL
+migration remain subsequent tasks.</p>
+<h2 id="cannbotdsl-preparation-task-345-first-stage">CANNBotDSL preparation (task 34.5, first stage)<a class="headerlink" href="#cannbotdsl-preparation-task-345-first-stage" title="Permanent link">&para;</a></h2>
+<p><code>pypto.jit.external.providers.cannbotdsl.CANNBotDSLProvider</code> implements direct
+<code>prepare(kernel, request)</code> using the optional package's public <code>inspect_kernel</code>,
+<code>export_device</code> and <code>get_include</code> APIs. Importing the adapter does not import the
+compiler. This stage supports A5/CCEC, explicit positional parameters, tensor and
+runtime scalar descriptors, and named constexpr values. Tensor requests must use
+ND layout with explicit positive strides and innermost stride 1; unconstrained
+strides are rejected rather than assumed contiguous. Shared dimension symbols
+remain shared. Extent-only symbols admit zero; symbols used in any stride have
+minimum 1, including when also used as an extent. Compiler options are not yet accepted.</p>
+<p>For example, a <code>(rows, 32)</code> tensor whose row stride is dynamic is described as
+<code>TensorSpec(("rows", 32), DataType.FP32, strides=("pitch", 1))</code>. A runtime-bound
+view offset remains in the request; the call adapter below applies it exactly
+once when constructing the provider's first-valid-element pointer. Runtime
+binding validation must prove that the resulting address is in bounds.</p>
+<p>The result is a <code>PreparedKernel</code> with the named <code>cannbotdsl.device_callable</code> v1
+descriptor ABI, preserving the export's physical argument order. Public returns
+are empty. Every tensor write creates an internal writeback with unknown coverage,
+so an access mask cannot discard dependencies on untouched data. AIC/AIV/MIX
+participants come from the export, including two AIV lanes for MIX.
+Scalar element tags in the logical runtime contract must match the request;
+equal byte widths alone are insufficient. Malformed exports, including missing
+<code>manifest</code> or <code>source</code> attributes, raise <code>ContractError</code> before handoff.</p>
+<p>Preparation also validates the v1 descriptor layout: an 8-byte pointer at byte
+offset 0, followed by packed int64 dynamic shape fields and then dynamic stride
+fields, with 8-byte alignment. Static dimensions occupy no descriptor slots.
+Field offsets, per-array slots, axes, total size and scalar kind/bit width must
+agree with the request. Numeric metadata is type-sensitive; boolean and floating
+point substitutes for integer offsets or sizes are rejected.</p>
+<p>Logical contract schema 6 is checked separately because physical <code>-1</code> markers
+cannot express dimension equality. Tensor element types, GM address space,
+shape/stride expressions and dimension bounds must match the request exactly;
+extra or stronger constraints are rejected. The supported view convention is
+first-valid-element pointers with consumer-applied offsets and non-overlapping
+positive strides. Cross-parameter write overlap is not supported. These checks
+validate declarations; the binding checker below validates actual addresses,
+bounds and overlaps. A runtime bridge must invoke it before every submission.</p>
+<p>The owned artifact contains <code>device_callable.hpp</code>, the complete
+<code>device_manifest.json</code>, and digest-checked copies of DSL extension headers. The
+manifest retains descriptor layout, view constraints, state clobbers, exclusive
+resources, cache-line write isolation, completion and binary-loading requirements.
+CANN SDK headers remain a consumer toolchain dependency. Preparation runs afresh;
+its identity is explicitly incomplete because no complete Python closure/input
+snapshot exists. This provider is therefore not registered with the capture-only
+registry and does not claim preparation-cache reuse.</p>
+<p>The A5 bridge supports direct TMR execution and automatic ordinary JIT discovery
+on TMR or A5 default HBG (<code>host_build_graph</code>) for single-block AIC/AIV/MIX kernels.
+Complete input capture, persistent reuse, and performance acceptance remain
+separate work. Preparation and native binary compilation do not use caches.</p>
+<h3 id="ordinary-jit-discovery">Ordinary JIT discovery<a class="headerlink" href="#ordinary-jit-discovery" title="Permanent link">&para;</a></h3>
+<p>Call an unconfigured <code>@cb.kernel</code> object directly inside ordinary <code>@pl.jit</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@cb</span><span class="o">.</span><span class="n">kernel</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">native_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">out</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">cb</span><span class="o">.</span><span class="n">mem_copy</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nd">@pl</span><span class="o">.</span><span class="n">jit</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">pipeline</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Out</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]):</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">native_kernel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">return</span> <span class="n">out</span>
+</code></pre></div>
+<p>No registration or <code>pl.jit.extern</code> declaration is required for AIC, AIV, or MIX.
+Discovery resolves bare names from globals and closures, including imported aliases.
+For a module attribute or bound method, bind it to a name before defining the JIT
+function (<code>native_kernel = module.kernel</code> or <code>native_kernel = instance.kernel</code>).
+The public <code>inspect_kernel()</code> API supplies parameter names; call-site metadata
+supplies tensor/scalar types. A native parameter annotated with <code>cb.Constexpr[int]</code>
+receives the Python constant from the call site, including when the annotation is postponed.
+Use the <code>Constexpr</code> name for postponed annotations because the public inspection API
+does not expose the namespace for resolving string aliases. Parameters must be explicit and positional, without
+defaults; configured host launch objects are rejected. The native body is never
+traversed by the PyPTO specializer. Importing PyPTO does not import CANNBotDSL.</p>
+<p>Adapters are deduplicated by object identity within each compilation request,
+including unhashable objects, and hold the kernel and internal signature declaration
+until preparation finishes. Rebinding a kernel between requests is rediscovered.
+This direct provider path does not claim immutable input capture or enable caches.</p>
+<p>Read/write directions and hidden SSA writebacks
+come from the validated native export. AIC/AIV/MIX topology is also inferred
+from that export; MIX produces one Group containing an AIC and a dual-lane AIV
+member. Ordinary PyPTO producers and consumers can surround the call.</p>
+<p>Use <code>compile(..., config=RunConfig(backend_type=BackendType.Ascend950, execution_mode=ExecutionMode.ONBOARD))</code> or ordinary JIT execution
+with that configuration and either TMR or A5 default HBG (<code>host_build_graph</code>). <code>specialize()</code> and <code>lower()</code>
+are currently unsupported for these bindings; inspect the compiled program instead. This first JIT subset requires positive
+static ND shapes, packed strides, a 64-byte-aligned first element, and an extent
+that occupies whole 64-byte cache lines. Shape/stride/alignment/bounds checks run
+before every submission, including loaded-program reuse; a signature is not
+proof about actual caller storage. Launch checks require one block without
+synchronized start. Unaligned or strided views and dynamic shapes fail explicitly.</p>
+<p>For HBG, compile inside <code>with passes.PassContext([], runtime=passes.RuntimeKind.HOST_BUILD_GRAPH):</code>.
+An unconditional native call inside a recorded Graph must take its tensor operands from the
+legalized Graph boundary and launch a single static block. Scalars must be Graph arguments
+or literals. Pass the final view as a Graph
+argument if its descriptor would otherwise exist only in the recorder. PyPTO projects the
+device argument order onto the boundary and checks the actual views before every Graph
+submission, including cache hits. For conditional or repeated native calls, put the condition
+or loop around the Graph invocation. The ordered direct batch submitter uses TMR.</p>
+<p>Each compilation prepares afresh and owns its exported sources in a private
+subdirectory of the program output. A later <code>CompiledProgram.load()</code> remains valid
+after the preparation call returns. Programs containing these bindings bypass
+both JIT cache levels because Python closure capture is incomplete. Each native
+member also bypasses raw/stripped binary caches and must pass zero-stack and
+text-only ELF admission with the compiler's selected SDK. Task 34.6 remains
+responsible for reusable preparation identities.</p>
+<p>All tasks in such an orchestration disable early dispatch, including ordinary
+PyPTO consumers, so dependencies wait for producer completion and all MIX FINs.
+Explicit <code>allow_early_resolve=True</code> hints cannot override this requirement.
+Whole-cache-line native views ensure logical non-overlap also excludes cache-line
+false sharing. Per-core serialization and the bridge's entry/exit drain and
+state restoration retain callback-local resource exclusivity.</p>
+<p>The A5 system tests compile and load ordinary JIT chains around real matmul and
+vector kernels for all three topologies. They reuse each loaded program with
+changed inputs and NaN outputs; the MIX consumer uses both native results.</p>
+<h3 id="a5-aicaivmix-runtime-path">A5 AIC/AIV/MIX runtime path<a class="headerlink" href="#a5-aicaivmix-runtime-path" title="Permanent link">&para;</a></h3>
+<p><code>pypto.backend.cannbotdsl_runtime.lower(prepared, target)</code> accepts
+<code>cannbotdsl.device_callable</code> v1 for TMR or <code>host_build_graph</code> v1 on <code>a5/ccec</code>
+(<code>TMRBridge.lower</code> delegates the TMR target and rejects <code>host_build_graph</code>). It
+supports one AIC, one AIV, or one hardware-paired
+AIC + two AIV group (MIX). It requires no implicit workspace and the exporter's exact resource, state,
+loading and completion declarations. Static, disjoint allocations in AIV UB and
+AIC L1/L0A/L0B/L0C are supported. The bridge validates integer sizes and offsets,
+space/core ownership, alignment (32 bytes for UB, 512 for Cube spaces), capacity,
+and exact per-space high-water marks. Limits are 248 KiB UB, 512 KiB L1,
+64 KiB each L0A/L0B, and 256 KiB L0C. Dynamic allocations, overlapping allocation
+records, shared SSBUF and other memory spaces remain unsupported. Unknown or stronger
+requirements fail before compilation. Each submission must contain exactly one
+logical block without synchronized start.</p>
+<p>TMR's persistent executor calls kernels synchronously and serially on each
+physical core, including queued tasks. During the callback it does not use the
+kernel's local memory or synchronization events. That execution interval gives
+the kernel exclusive ownership; no global lock serializes independent cores.
+The wrapper drains inherited pipelines and scalar GM writes before entry and
+forces atomic-none. After the exported call it drains again, flushes scalar GM,
+executes a DDR barrier, restores ASC/DMA/padding/quantization/mask defaults and
+the saved CTRL, and returns with atomic-none. Only then may the executor publish
+a participant FIN or execute the next callback. AIC entry also clears inherited
+HF32 mode; both compiled variants restore the saved CTRL. TMR places a MIX task
+on one physical cluster and completes the task only after all three participant
+FINs. Its existing completion counter supplies the group join; a local pipe
+barrier is not treated as a cross-core barrier. The kernel author must still
+ensure intra-group synchronization and disjoint cache-line ownership for writes.</p>
+<p>Use <code>pypto.backend.cannbotdsl_runtime.compile_task(task, compiler,
+pto_isa_root=...)</code> to produce a tuple of text images in <code>task.prepared.execution.cores</code>
+order: one image for AIC/AIV, or <code>(aic_image, aiv_image)</code> for MIX. Each image is
+registered as a <code>CoreCallable</code>; both AIV lanes reuse the MIX AIV image. Every image
+must pass admission before the tuple is returned. It takes C API
+headers from the compiler's selected CANN SDK, retains owned source through
+compilation, and requires text-only ELF admission and static zero-stack reports.
+Text-only compilation omits optional frame-pointer bookkeeping so spill-free
+SIMD VF calls can satisfy the same zero-stack check; actual stack use remains rejected.
+The legacy <code>configure_context</code> helper still rejects this binary policy. Use the
+JIT integration above to carry admission requirements through ordinary compilation.</p>
+<p>The direct runtime system tests include FP16 Cube matmul with FP32 accumulation,
+SIMD FP32 <code>(x + y) * x</code>, and a MIX task executing both pipelines. In the MIX
+producer, each AIV lane owns one 128-element tile. The standalone SIMD task and
+the dependent AIV each process two tiles (256 elements) on one AIV; the dependent
+task consumes both MIX outputs after whole-group completion. Each tile uses two
+64-element register operations because an A5 vector register holds 256 bytes.
+Repeated runs change inputs and poison outputs to expose stale data.
+These cases exercise allocated on-chip buffers and real compute instructions;
+they do not yet test intra-group Cube-to-vector buffer handoffs. Compile-only
+mode builds both device and orchestration binaries; numerical acceptance requires
+running the same tests on an A5 device.</p>
+<p><code>build_submitter(tasks, function_ids)</code> returns an owned orchestration header.
+Pass one function-ID tuple per task, in the same order as its compiled images;
+for example <code>((10,), (20, 21), (30,))</code> registers an AIC → MIX → AIV batch.
+IDs must be nonnegative and unique across distinct task/core images. Repeated
+occurrences of an equal <code>ExternalTask</code> may reuse the same ID for the same core;
+one ID mapped to different tasks or cores is rejected within the batch. Register
+each compiled kernel at its corresponding ID. The generated function takes <code>std::array&lt;CoreTaskArgs*, N&gt;</code> and returns the
+submitted task IDs. Before any submission it checks all launches and bindings;
+it then uses the ordered batch helper to disable early dispatch and add
+completion-based <code>DEP_WAIT</code> edges for every conflicting 64-byte cache line.
+Actual submission uses <code>rt_submit_task(MixedKernels, args)</code>. Unused slots are -1;
+MIX fills AIC with the first ID and both AIV slots with the second ID, yielding
+one task ID whose completion covers the whole group.
+Materialize all header files for the orchestration build and retain callables,
+argument descriptors and tensor storage until execution completes. Calls outside
+this batch need their own dependencies or GM isolation, including PyPTO producers
+and consumers.
+Include the returned <code>SourceArtifact.entry</code> rather than a fixed filename. Runtime
+entry filenames include a digest of the batch and registration IDs, so multiple
+submitters can share one materialization directory and translation unit.</p>
+<p>Host tests exercise the wrapper's drain/restore order and actual TMR submission
+API plus the pinned scheduler's whole-group completion counter; optional CCEC
+tests compile static/dynamic AIC/AIV/MIX exports through admission.
+The focused runtime test <code>tests/st/runtime/external_kernel/test_cannbotdsl_runtime.py</code>
+builds dependent chains of each topology and an AIC → MIX → AIV chain, checking
+repeated numerical results on A5. MIX test participants write separate cache lines.
+<code>--codegen-only</code> compiles device and orchestration binaries and constructs
+callables without launching a device. Both modes require the pinned Simpler
+package and CANN toolchain: <code>KernelCompiler</code> uses <code>simpler_setup</code> even before
+callable construction. The <code>tests/st/codegen</code> CI job does not install Simpler or
+CANN and does not run this direct-runtime test. Compile-only results do not
+establish device completion visibility or performance acceptance.</p>
+<h3 id="text-only-binary-admission">Text-only binary admission<a class="headerlink" href="#text-only-binary-admission" title="Permanent link">&para;</a></h3>
+<p><code>KernelCompiler.compile_incore(..., text_only=True)</code> provides an opt-in A5
+compilation path for device-callable sources with a <code>kernel_entry</code> wrapper.
+It emits separate function/data sections and a compiler stack-usage report,
+then links with entry ordering and garbage collection. This removes unreferenced
+SDK data such as <code>g_tilingKey</code>.</p>
+<p>Before returning the linked ELF, the compiler requires one nonempty executable
+<code>.text</code> section, a global <code>kernel_entry</code> at its first byte, no remaining
+relocations or unresolved symbols, and valid
+section and symbol tables, including a null section at index 0. All section names
+must be ASCII so the loader cannot select different bytes by discarding invalid
+characters during name decoding. Text extraction keeps only <code>.text</code>. Standalone text-only
+callees reject all other nonempty allocated sections. When linking generated VPTO
+helpers, the loader permits the Bisheng <code>__CCE_VF_STACK_SIZE</code> metadata section
+with 32-bit stack usage records. Nonempty
+<code>.ascend.meta*</code> sections are rejected because kernel launch metadata can require
+additional SU/SIMT stack or UB provisioning.
+Every retained function must have a compiler report
+showing <strong>static zero-stack usage</strong>. Function aliases with identical nonempty code
+ranges share a frame and need at least one report; every available alias report
+must show static zero-stack usage. Zero-sized symbols are checked independently.
+Missing reports, dynamic frames and positive
+stack sizes fail: the persistent runtime currently exposes no per-task compiler
+stack reservation contract. Reports for functions discarded by the linker do
+not consume a budget. Compilation, report generation and checking happen in the
+same private build directory, which is removed on success or failure.</p>
+<p>This mode supports A5 AIC/AIV compilation and rejects simulation and separately
+compiled VPTO helpers, whose stack evidence is not covered. Ordinary compilation
+keeps its existing behavior. The check validates compiler-produced binary
+structure; it does not prove arbitrary machine code position-independent.
+It does not enable descriptor JIT calls, reserve local memory/synchronization
+resources, enforce batch ordering or establish device completion visibility.
+The bridge must still establish those guarantees before submission. A future
+artifact-cache integration must include this build policy in its identity and
+retain admission evidence; this direct compile path performs no cache lookup.</p>
+<p><code>test_kernel_compiler.py</code> covers invalid images and stack reports, failure cleanup,
+and real CANNBotDSL static/dynamic exports compiled and linked with CCEC when
+available. These are binary admission checks, not device execution acceptance.</p>
+<h3 id="cannbotdsl-call-adapter-compile-only">CANNBotDSL call adapter (compile-only)<a class="headerlink" href="#cannbotdsl-call-adapter-compile-only" title="Permanent link">&para;</a></h3>
+<p><code>pypto.backend.cannbotdsl_abi.build_call_adapter(prepared)</code> produces an owned
+<code>SourceArtifact</code> containing <code>call_adapter.hpp</code> and the native source, manifest
+and headers. It reads no provider directory and imports no optional compiler.
+The adapter revalidates the manifest against the prepared contract, native ABI,
+execution metadata and source/header digests before generating code.</p>
+<p>The generated device function consumes TMR argument storage (tensors first,
+then scalar bit slots), preserves the export's physical argument order, applies
+element offsets once, and populates dynamic shape/stride arrays. C++ assertions
+check the actual function signature, POD layout, pointer and array types,
+offsets, sizes and alignment against the manifest. Integer carriers preserve
+bits even when their native signedness differs from the logical type. Tensor
+element types must match the request; equal byte widths are insufficient. Floating
+scalars preserve signed zero and NaN payloads. Bool slots normalize the low byte
+to a valid C++ bool. TMR limits are 32 tensors, 16 scalars and tensor rank 1..5;
+FP16/BF16 scalar slots are not supported.</p>
+<p>This is a callable header, <strong>not an <code>ExternalTask</code> or a loadable runtime entry</strong>:
+it deliberately defines no <code>kernel_entry</code>. The shared runtime bridge above supplies
+that entry and the required execution policy. Its caller must run the binding checker on every invocation and meet
+the retained resource, cache-line, stack, binary-loading and completion
+requirements. Host C++ tests execute packing and offset handling; optional
+CCEC tests compile real public exports. Neither establishes device execution
+or runtime completion correctness.</p>
+<h3 id="cannbotdsl-per-invocation-binding-checker">CANNBotDSL per-invocation binding checker<a class="headerlink" href="#cannbotdsl-per-invocation-binding-checker" title="Permanent link">&para;</a></h3>
+<p><code>pypto.backend.cannbotdsl_abi.build_binding_checker(prepared)</code> produces an owned
+<code>SourceArtifact</code> containing <code>binding_check.hpp</code>. After revalidating the prepared
+manifest and source/header digests, it generates a checker for actual TMR
+<code>CoreTaskArgs</code>. Include it with the A5 TMR orchestration headers and invoke its
+exported symbol before packing or submitting those same bindings. Generation
+does not import the optional compiler or capture any live tensor addresses.
+The checker must run again on every call, including artifact cache hits.</p>
+<p>It reuses the TMR binding checks for argument counts, existing output storage,
+rank/dtype, static and shared dimensions, positive strides, offset constraints,
+storage bounds and arithmetic overflow. CANNBotDSL alignment applies to the
+first-element address (<code>buffer.addr + start_offset * element_bytes</code>), with at
+least natural element alignment. The <code>c_pointer</code> bridge retains its separate
+allocation-base alignment rule.</p>
+<p>Within each nonempty tensor, the checker sorts axes by stride, ignores singleton
+axes, and requires each step to clear the span of previously visited axes. This
+proves non-overlap for padded and permuted layouts; interleaved layouts that
+cannot be proved by this conservative check are rejected. Across parameters,
+bounding byte intervals may overlap only when neither parameter writes. Empty
+views touch no bytes but still require valid strides, offsets and representable,
+aligned pointers. These checks remain active in release builds.</p>
+<p>TMR metadata limits are enforced before generating the checker. <code>INDEX</code> uses
+the runtime <code>INT64</code> tensor tag; E4M3FN and E8M0 use their distinct FP8 tags.
+E5M2 is rejected because TMR has no corresponding tag. FP8 runtime scalars and
+FP16/BF16 runtime scalars are unsupported.</p>
+<p>Passing this checker <strong>does not authorize device execution</strong>: byte-level
+non-overlap does not establish 64-byte cache-line isolation between tasks.
+Resource ownership, stack/loading validation and task completion require the
+shared runtime bridge above. The JIT integration enforces the same checks.</p>
+<h3 id="cannbotdsl-cross-invocation-cache-line-conflicts">CANNBotDSL cross-invocation cache-line conflicts<a class="headerlink" href="#cannbotdsl-cross-invocation-cache-line-conflicts" title="Permanent link">&para;</a></h3>
+<p><code>pypto.backend.cannbotdsl_abi.build_conflict_checker(first, second)</code> produces an
+owned <code>conflict_check.hpp</code> with both binding checkers. The two <code>PreparedKernel</code>
+records may have different signatures, dtypes and access effects. Their manifests
+must declare 64-byte <code>serialize_conflicting_cache_lines</code> GM isolation; missing or
+unknown policies are rejected. The optional <code>within_group</code> field must equal
+<code>kernel_author_must_ensure</code>: synchronization within a cooperative kernel group
+remains the kernel author's obligation. The generated symbol accepts two <code>CoreTaskArgs</code>
+objects and returns whether this pair requires serialization.</p>
+<p>Both invocations are fully validated before the predicate returns, even when a
+conflict is already apparent. It computes each accessed tensor's conservative
+byte envelope from its actual allocation address, element offset, dimensions,
+strides and element width, then compares inclusive cache-line indices. Using
+inclusive indices avoids an overflowing round-up at the top of the address
+space. Empty tensors and <code>Access.NONE</code> contribute no accesses. Read/read sharing
+is allowed; a shared line with at least one write returns <code>true</code>. Holes in strided
+views are included conservatively.</p>
+<p>For example, two one-element FP32 output views at <code>0x2000</code> and <code>0x2004</code> do not
+share bytes, but the predicate returns <code>true</code> because both touch line <code>0x2000</code>.
+Moving the second view to <code>0x2040</code> returns <code>false</code> when their other accesses are
+independent. A write sharing a line with the other invocation's input also
+requires serialization. Pointer offsets are applied before computing lines.</p>
+<p>This is a scheduling predicate, not a lock or submission API. A consumer must
+compare every potentially concurrent pair and enforce completion-before-start
+ordering whenever it returns <code>true</code>. Checking only neighboring calls is
+insufficient. Bindings must stay unchanged and their storage must stay alive
+until execution completes; changes require another check. A <code>false</code> result
+proves only this pair's GM non-conflict and says nothing about local resources,
+stack/loading requirements or completion visibility. Calls outside this protocol
+also require a dependency or isolation policy. The batch helper below converts
+these predicates into TMR dependencies. The JIT subset instead requires
+whole-cache-line views and completion-based ordinary data dependencies; arbitrary
+strided-view scheduling remains unsupported.</p>
+<h3 id="cannbotdsl-ordered-batch-submission">CANNBotDSL ordered batch submission<a class="headerlink" href="#cannbotdsl-ordered-batch-submission" title="Permanent link">&para;</a></h3>
+<p><code>pypto.backend.cannbotdsl_submit.build_ordered_submitter(prepared)</code> accepts a
+nonempty tuple of prepared kernels and produces an owned header at
+<code>SourceArtifact.entry</code>. Its filename includes the batch identity so different
+batches do not overwrite one another; identical support headers can be shared.
+Its generated function takes <code>std::array&lt;CoreTaskArgs*, N&gt;</code> and a synchronous
+callback <code>(size_t index, CoreTaskArgs&amp; args) -&gt; TaskId</code>, returning the submitted
+IDs in batch order. The callback must submit exactly the indexed prepared
+kernel, synchronously consume the provided arguments and dependencies, and
+return its fresh task ID. This helper does not load kernels or authorize their
+execution; the callback's runtime integration must establish those guarantees.</p>
+<p>Before the first callback, the helper validates every argument and existing
+dependency, checks every pair, and allocates dependency storage. Every
+conflicting earlier call contributes <code>DEP_WAIT</code>, including nonadjacent calls.
+Disjoint and read/read pairs add no edge. Existing dependencies keep their
+flags, including <code>DEP_RETAIN</code>; a matching edge gains <code>DEP_WAIT</code> without losing
+retention. A batch with outputs on lines A, B, A therefore adds first-to-third
+ordering while allowing the middle task to remain independent.</p>
+<p>The helper temporarily binds its dependency arrays to each <code>CoreTaskArgs</code> and
+disables early dispatch. Original dependency pointers, flags and the early
+setting are restored after each callback, including during exception unwinding.
+The callback must not retain these temporary pointers or mutate batch bindings.
+A failed/invalid or reused task ID stops subsequent submission. Already submitted
+tasks cannot be rolled back; a callback failure is not an atomic batch failure.</p>
+<p>All producers must remain referenceable in the same active TMR scope until
+consumers are submitted. Bindings must stay fixed and backing storage must
+survive execution. Every invocation recomputes conflicts; no address-dependent
+result is cached. The helper orders only this batch: other potentially concurrent
+calls need separate ordering or isolation. It does not prove intra-group safety,
+resource ownership, stack limits, binary loading or completion visibility by
+itself. The direct runtime path described above composes this helper with
+<code>TMRBridge.lower</code>, checked compilation and actual TMR submission for the supported
+subset. Automatic JIT discovery uses the restricted
+view policy above.</p>
+<h2 id="requests-and-prepared-kernels">Requests and prepared kernels<a class="headerlink" href="#requests-and-prepared-kernels" title="Permanent link">&para;</a></h2>
+<p><code>KernelRequest</code> carries ordered <code>ParameterSpec</code> records, compile-time constants,
+a <code>CompileTarget</code> and effective options. <code>TensorSpec</code> records dtype, shape,
+layout, strides, offset and alignment. Dimensions may be nonnegative integers
+or request-local symbol names. Strides and offsets are in elements; an empty
+stride tuple is unconstrained, not contiguous. <code>offset=None</code> means runtime-bound.
+A scalar has an explicit <code>DataType</code>. Task IDs are not device scalar arguments.</p>
+<p>Records are frozen dataclasses containing immutable tuples/frozensets. The
+validators reject mutable nested inputs, duplicate names and non-finite constants.
+Tuple-declared fields require actual tuples, including ABI parameters, tensor
+dimensions, result bindings and include paths. An immutable set cannot substitute
+for an ordered tuple. Constant/option entries also require <code>(name, value)</code> tuples;
+capability sets remain unordered frozensets.
+Container members and scalar metadata must match their declared types too.
+Bytes are accepted only in <code>SourceFile.content</code>; malformed metadata fails with
+<code>ContractError</code> before semantic validation or digest serialization.
+Do not pass <code>SpecializeContext</code>, AST nodes, Python source expressions or actual
+data pointers to a provider as normalized signature data.</p>
+<p><code>ExternalKernelProvider.prepare(kernel, request)</code> accepts an opaque provider-owned
+reference and returns <code>PreparedKernel</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td>Exact normalized input, including target/toolchain/options</td>
+</tr>
+<tr>
+<td><code>contract</code></td>
+<td>Logical parameters, effects, public returns, writebacks, alias permissions</td>
+</tr>
+<tr>
+<td><code>artifact</code></td>
+<td>Owned source/header bytes, bundle-relative paths and SHA-256 digests, entry, symbol, ordered include paths</td>
+</tr>
+<tr>
+<td><code>native_abi</code></td>
+<td>Independently versioned physical argument representation</td>
+</tr>
+<tr>
+<td><code>execution</code></td>
+<td>Core members, lanes, launch requirements and completion guarantee</td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td>Provider/adapter versions, source/dependency digest and completeness promise</td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>SourceFile.content</code> owns immutable <code>bytes</code>, retained for the lifetime of the
+bundle. Providers snapshot every source/header before returning, so
+<code>RuntimeBridge.lower()</code> can consume a <code>PreparedKernel</code> after provider temporary
+directories or cache leases are released. <code>ExternalTask.source</code> uses the same
+self-contained representation for bridge-generated output.</p>
+<p><code>validate_prepared</code> checks each payload against its SHA-256 digest. The top-level
+<code>artifact_manifest.json</code> name is reserved for the existing artifact store and
+cannot be a payload or directory. Bridges materialize validated bytes into private
+directories and enforce path/symlink containment on disk. Persistent publication,
+restore and leases still use <code>ArtifactStore</code>; the bundle is not another cache.
+File paths cannot be ancestors of other files: a bundle containing both <code>include</code>
+and <code>include/header.h</code> is rejected regardless of enumeration order.
+An include directory and all its ancestors must also be distinct from bundled
+files; include directories may contain ordinary bundled headers.</p>
+<h2 id="public-results-and-writebacks">Public results and writebacks<a class="headerlink" href="#public-results-and-writebacks" title="Permanent link">&para;</a></h2>
+<p>Every tensor parameter has exactly one <code>TensorEffect</code>. Every written parameter
+has exactly one <code>WritebackBinding</code>, regardless of whether the Python callable
+returns it. <code>ReturnBinding</code> describes each public tensor return independently;
+repeated and readonly parameter returns are legal. v1 returns alias the complete
+argument view, not necessarily its complete backing allocation. Fresh allocations,
+scalar device returns and arbitrary result-view expressions are not v1 results.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.jit.external.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">Access</span><span class="p">,</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">KernelContract</span><span class="p">,</span> <span class="n">ParameterSpec</span><span class="p">,</span> <span class="n">ReturnBinding</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">TensorEffect</span><span class="p">,</span> <span class="n">TensorSpec</span><span class="p">,</span> <span class="n">WritebackBinding</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.jit.external.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_call</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.pypto_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">ParameterSpec</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">TensorSpec</span><span class="p">((</span><span class="mi">32</span><span class="p">,),</span> <span class="n">DataType</span><span class="o">.</span><span class="n">FP32</span><span class="p">))</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">contract</span> <span class="o">=</span> <span class="n">KernelContract</span><span class="p">(</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">parameters</span><span class="p">,</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="p">(</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="n">TensorEffect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Access</span><span class="o">.</span><span class="n">READ</span><span class="p">),</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="n">TensorEffect</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Access</span><span class="o">.</span><span class="n">READ_WRITE</span><span class="p">,</span> <span class="n">Coverage</span><span class="o">.</span><span class="n">PARTIAL</span><span class="p">),</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        <span class="n">TensorEffect</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">Access</span><span class="o">.</span><span class="n">WRITE</span><span class="p">,</span> <span class="n">Coverage</span><span class="o">.</span><span class="n">FULL</span><span class="p">),</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="p">),</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">public_returns</span><span class="o">=</span><span class="p">(</span><span class="n">ReturnBinding</span><span class="p">(</span><span class="mi">2</span><span class="p">),),</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">writebacks</span><span class="o">=</span><span class="p">(</span><span class="n">WritebackBinding</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">WritebackBinding</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">plan</span> <span class="o">=</span> <span class="n">plan_call</span><span class="p">(</span><span class="n">contract</span><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">assert</span> <span class="n">plan</span><span class="o">.</span><span class="n">result_parameters</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">assert</span> <span class="n">plan</span><span class="o">.</span><span class="n">public_slots</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">assert</span> <span class="n">plan</span><span class="o">.</span><span class="n">writeback_slots</span> <span class="o">==</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre></div>
+<p>For a public <code>result = stage(x, state, out)</code>, the internal call returns updated
+<code>state</code> and <code>out</code>; only the latter is projected as <code>result</code>. The JIT now emits
+those projections and writeback assignments before parsing and SSA conversion.
+Existing inline and storage analysis propagate writes through aliases while keeping
+helper-local name rebindings local. Void public calls still capture hidden updates.
+Result projections become IR before passes run: slot numbers are not stable across
+<code>NormalizeReturnOrder</code>.</p>
+<p>The internal <code>SpecializeContext.external_contract</code> hand-off accepts a prepared
+contract for an already bound extern declaration. Its public return mapping must
+match the declaration: caller metadata is inferred before this hand-off, so a
+different mapping is rejected rather than reusing stale result metadata.
+Legacy externs derive the same
+call plan from their validated direction annotations and public return aliases.
+Partial/unknown writes become <code>InOut</code>; public return ordering, repeated aliases,
+readonly aliases, and complete Python tuple annotations retain their meaning.
+The native ABI's argument order is unchanged.
+Writeback projections retain the actual argument's descriptor type, including
+dynamic dimensions read through local aliases. Legacy InOut-only stubs with a
+bare <code>-&gt; pl.Tensor</code> annotation expose their first InOut buffer as the public result;
+unannotated void stubs keep those writes hidden.</p>
+<p>Calls must be standalone statements or the complete value of an assignment or
+return. Nested external calls and calls inside conditions, loop iterators, or
+context-manager headers fail with a diagnostic; bind their results explicitly.
+View arguments are evaluated once. Calls in loop/branch bodies stay in those bodies,
+so zero-trip loops and untaken branches do not issue a kernel.</p>
+<h2 id="call-site-signature-variants">Call-site signature variants<a class="headerlink" href="#call-site-signature-variants" title="Permanent link">&para;</a></h2>
+<p>Graphs containing extern kernels specialize each dependency, including ordinary
+helpers, by constexpr values and tensor shape/dtype/layout plus scalar dtype.
+Equivalent signatures reuse a generated function; incompatible signatures receive
+separate names. Dynamic symbols are canonicalized by equality relationships rather
+than spelling or sampled bounds. Independent shortened views stay independent.
+Omitted layout stays distinct from explicit <code>ND</code>: omission can inherit a downstream
+declaration, while explicit layout takes precedence. Local allocations retain their
+known layout, including explicit or default <code>ND</code>.
+Bare <code>pl.Scalar</code> helper/extern parameters inherit the call-site scalar type; explicit
+scalar annotations keep their declared types.
+Literal, explicitly typed <code>pl.const</code>, arithmetic, cast, dimension-read and local scalar arguments use the
+parser's scalar promotion rules. Branches retain a scalar type only when both
+paths agree.
+Sample-argument binding carries those declared dtypes too; scalar values do not
+split the cache. Missing or unsupported external parameter annotations name the
+function and parameter in the diagnostic.</p>
+<p>Function/call indices are request-local. One metadata walk per caller variant supplies
+its call sites, including composed slice/reshape arguments, instead of replaying the
+caller prefix at each call. The existing metadata walker handles branch joins.
+Returned aliases of direct view arguments retain metadata for subsequent JIT calls.
+An inline helper that directly returns an extern call preserves the same result
+metadata as one that binds the result to a local before returning it.
+Slices that read the same unchanged runtime count share an extent symbol; scalar
+rebindings and uncertain control-flow joins invalidate that equality.</p>
+<p>IR prototypes use existing <code>external_return_params</code> with references to the
+function's own parameters, together with <code>param_directions</code> and return types.
+This survives parameter reconstruction and avoids guessing aliases by shape or
+output position. No new IR node or binding is needed for this representation.
+See <a href="../04-external-kernels/">existing extern return declarations</a>.</p>
+<h2 id="partial-writes-views-and-aliases">Partial writes, views and aliases<a class="headerlink" href="#partial-writes-views-and-aliases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>v1 rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read or no access</td>
+<td>Conservatively <code>In</code>; no dependency elimination for unused parameters</td>
+</tr>
+<tr>
+<td>Write-only, full argument coverage</td>
+<td><code>Out</code>; ordinary call-direction derivation still applies</td>
+</tr>
+<tr>
+<td>Read/write, partial or unknown coverage</td>
+<td><code>InOut</code>, preserving incoming dependencies</td>
+</tr>
+<tr>
+<td>Partial/unknown write without untouched-byte preservation</td>
+<td>Reject</td>
+</tr>
+<tr>
+<td>Full write to a view</td>
+<td>Does not imply full write to the root allocation</td>
+</tr>
+<tr>
+<td>Distinct arguments overlap and either is written</td>
+<td>Require explicit <code>AliasPermission</code> and bridge support</td>
+</tr>
+<tr>
+<td>Unproven overlap without a permission</td>
+<td>Prove/check disjointness before invocation, otherwise reject</td>
+</tr>
+</tbody>
+</table>
+<p>Missing/unknown access is rejected; unknown <em>coverage</em> of a known write may be
+conservative. Alias permissions guarantee kernel-internal safety, not merely
+scheduling order. Known straight-line aliases and views passed to provider contracts
+without the required permission fail during normalization unless constant one-dimensional
+sibling slices prove disjoint intervals in the same parent coordinates. Unknown
+coordinates, clamped slices, different parents, and reshaped coordinate systems remain conservative.
+Name rebindings change
+that provenance, including tuple/list unpacking, constant-index projections from
+immutable tuple bindings, and keyword-based views. Uncertain
+control-flow joins discard the proof. This static check
+does not prove distinct input buffers or aliases across helper boundaries disjoint.
+The runtime bridge must check those cases, including on cache hits. Legacy externs
+retain their existing alias policy.</p>
+<p>Do not reinterpret <code>ReturnedParamIndices == None</code> as proof of fresh storage.
+Full-parameter return lineage deliberately stops at a changed view; storage-region
+analysis has a different purpose. Preserve view shape, strides and offset. Zero-trip
+loops and untaken branches retain the incoming storage and dependencies.</p>
+<h2 id="native-abi-and-execution">Native ABI and execution<a class="headerlink" href="#native-abi-and-execution" title="Permanent link">&para;</a></h2>
+<p><code>NativeABI</code> names a layout and version understood by a bridge. Its parameter tuple
+is in <strong>physical order</strong>. Each <code>ABIParameter</code> names a logical parameter, value kind,
+byte size, byte alignment, optional tensor axis, and element/byte unit. Scalar bits
+are copied without numeric conversion. Descriptor internals belong to the named
+ABI/version; validating a name is not proof that a bridge supports that layout.
+Data pointers denote allocation bases; apply view offsets exactly once.
+For an accessed tensor using <code>DATA_POINTER</code>, runtime-bound or symbolic offsets
+require an <code>OFFSET</code> field. Symbolic extents require <code>DIMENSION</code> fields, and
+unconstrained or symbolic strides require <code>STRIDE</code> fields for the corresponding
+axes. Fixed integer constraints are available during provider compilation.
+A supported descriptor ABI carries these values in its descriptor; unused
+(<code>Access.NONE</code>) pointers do not require view metadata slots.</p>
+<p><code>ExecutionRequirements</code> declares AIC/AIV membership and AIV lane count. Standalone
+AIV uses one lane; mixed tasks may use one or two. Full residency requires a
+synchronized start; full-resident mixed tasks require both AIV lanes. Logical
+launch context is explicit so wrappers do not substitute physical core numbers.</p>
+<p>The only v1 completion guarantee is <code>ENTRY_RETURN</code>: all work has finished and
+writes are visible at entry return. A bridge must supply the required waits/cache
+operations before runtime task completion. Unsupported asynchronous completion
+must fail, never silently degrade to a plain call.</p>
+<p><code>validate_target</code> checks the exact compile target, supported ABI name/version and
+semantic/execution capabilities. Requirements derived from actual effects and
+launch fields cannot be hidden by omitting a capability label. It does not prove
+per-invocation aliasing, dimensions, alignment or occupancy; the bridge must do so.
+Runtime-target fields follow the same exact schema checks as provider records.
+Supported ABI entries must be <code>(str, int)</code> tuples in a frozenset, with nonempty
+names and positive integer versions; booleans and floats cannot authorize an ABI
+through Python's numeric equality. Runtime name and version must be nonempty.</p>
+<h2 id="tmr-c_pointer-bridge-task-344">TMR c_pointer bridge (task 34.4)<a class="headerlink" href="#tmr-c_pointer-bridge-task-344" title="Permanent link">&para;</a></h2>
+<p><code>pypto.backend.tmr_bridge.TMRBridge</code> lowers <code>c_pointer</code> ABI version 1 for
+<code>RuntimeTarget(runtime="tmr", version="1", ...)</code>, targeting A5/CCEC. This is an
+internal runtime-interface version, not the runtime package's release number.
+The provider supplies an includable device function returning <code>void</code>; a host
+launch stub is not callable by this bridge. No optional DSL is imported.</p>
+<p>The physical signature may reorder logical parameters. Tensor slots precede scalar
+slots in TMR, independently of native argument order. Scalars preserve bits and
+must have the declared native C++ type. Metadata uses unsigned 1/2/4/8-byte integers;
+its declared units determine element-to-byte conversion. Data pointers name allocation
+bases: the native function applies the separately passed or compile-time offset once.
+Tensor alignment constrains that allocation-base pointer, independently of the offset;
+it does not require the resulting view address to have the same alignment.
+Compilation verifies native argument count, types, sizes and alignments.</p>
+<p><code>lower()</code> returns owned source bytes plus a self-contained host checker.
+<code>with materialize(task) as native:</code> gives a private source lease;
+<code>native.configure_context(context)</code> checks the prepared request and attaches sources,
+includes, contract and checker to an existing extern specialization. Keep that lease
+alive until the existing runtime has compiled/published its sources. AIC/AIV members,
+mixed Groups and vector lane count come from the execution contract.
+Persistent reuse remains task 34.6.
+CANNBotDSL supports direct runtime execution and automatic JIT discovery.</p>
+<p>Orchestration invokes the checker after building actual task arguments and before
+submission, including direct calls, explicit submits and reordered SPMD/Group wrappers.
+It checks rank/dtype, fixed and shared extents, positive strides, offsets, alignment,
+storage/address bounds and native metadata widths on each invocation. Unpermitted
+write overlaps are rejected using conservative byte intervals; disjoint sibling views
+and explicit alias permissions are supported. Checks remain in generated orchestration
+on artifact hits. Before the native call, the wrapper disables atomics before saving
+CTRL, so restoring control state cannot re-enable an inherited atomic mode. It clears
+inherited HF32 mode on AIC cores; AIV preserves that control bit. It drains pipelines,
+writes back caches and applies the DDR barrier before returning, then restores control
+state with atomics disabled.</p>
+<p>This c_pointer path rejects descriptor ABIs; the dedicated runtime path handles the
+supported CANNBotDSL subset. Other unsupported cases fail explicitly: non-ND layouts, ranks outside
+1–5, FP16/BF16 scalars, other architectures/runtimes, logical launch context,
+synchronized/full-resident launches, runtime-allocated output slots and recorded
+Graph replay. Allocate output storage before submitting. CPU tests compile and execute
+argument conversion and checks against pinned TMR headers; mocked completion intrinsics
+verify sequencing, not device visibility. Device acceptance remains task 34.7.</p>
+<h2 id="raw-device-image-entry">Raw device-image entry<a class="headerlink" href="#raw-device-image-entry" title="Permanent link">&para;</a></h2>
+<p>Hardware kernels (A2/A3 and A5, AIC and AIV) are loaded as raw <code>.text</code> bytes.
+<code>kernel_entry</code> must be at offset zero of a nonempty executable <code>.text</code> section.
+The linker option <code>-e kernel_entry</code> selects ELF entry metadata; it does not move
+the function. A source wrapper that retains an earlier out-of-line function can
+therefore link successfully but violate the loader ABI.</p>
+<p>PyPTO validates the linked AI Core ELF before returning it from <code>compile_incore</code>
+and validates source-adjacent cached ELFs again before extraction or cache
+publication. Nonzero entry offsets fail with the entry address, <code>.text</code> address
+and offset. Link the entry first or remove preceding out-of-line functions;
+verify the resulting ELF rather than relying on source order. CPU simulator
+shared libraries resolve <code>kernel_entry</code> by symbol and do not use this check.</p>
+<p>Ordinary extern validation does not impose the VPTO helper prohibition on other
+allocated sections, such as AscendC block-local storage. VPTO's additional
+self-contained-image checks remain enabled for helper builds.</p>
+<p>Mutable binary-cache contexts use schema 3: older stamps invalidate both raw
+payloads and cached ELF sidecars, even when their hashes match. Published
+<code>BINARY_READY</code> manifests also use schema 3, including distributed parent and
+child manifests (bumped from schema 2 when Simpler #3262 made an A5 HBG
+manifest's recorded runtime name ambiguous across the retired/renamed
+implementations; see <code>docs/en/dev/codegen/02-kernel_wrapper.md</code>). Older
+prebuilt manifests are rejected before callable construction; rebuild those
+artifacts from source. Raw bytes alone cannot prove where their original ELF
+entry was located. New, validated cache entries remain reusable.</p>
+<h2 id="versions-and-cache-identity">Versions and cache identity<a class="headerlink" href="#versions-and-cache-identity" title="Permanent link">&para;</a></h2>
+<p>Unknown schema versions and required capabilities fail with <code>ContractError</code>.
+Native ABI versions are separate from the schema and host runtime ABI. Add new
+semantics with explicit capability checks; do not infer them from provider names.</p>
+<p><code>preparation_key</code> covers normalized signature, constants/options, target/toolchain,
+provider/adapter versions and the source/dependency digest. Named constants/options
+are order-independent; physical argument order and include search order are not.
+Incomplete dependency identity returns <code>None</code>: prepare again. <code>prepared_digest</code>
+fingerprints validated output, including effects, ABI and execution requirements.
+A downstream executable key must additionally cover bridge version, runtime and
+effective build options. Reuse <code>ArtifactStore</code> for locking, publication and leases.</p>
+<h2 id="validation-evidence-and-limits">Validation evidence and limits<a class="headerlink" href="#validation-evidence-and-limits" title="Permanent link">&para;</a></h2>
+<p><code>test_external_contract.py</code> covers two independent fake providers, result/writeback
+planning, immutable requests, diagnostics, ABI order/units, target capability gates
+and identity invalidation, source handoff after provider directory cleanup, payload
+integrity and reserved manifest paths. <code>test_external_ir_semantics.py</code> checks normalized forms
+through round-trip serialization, the default pass pipeline and orchestration
+code generation: explicit public return plus hidden state writeback, inline,
+zero/multi-trip loops, branches, AIC/AIV/MIX and a view-to-root dependency.</p>
+<p><code>test_external_registry.py</code> covers lazy loading, ambiguous selection, lifetimes,
+immutable captures, concurrent loading and builder request isolation. The legacy
+hook regression in <code>test_extern_kernel.py</code> runs a full JIT compile.</p>
+<p><code>test_external_normalization.py</code> starts from JIT source and exercises hidden writes
+through nested inline helpers, control flow, partial-write contracts, views, local
+rebindings, signature variants, and unsupported nested-call/overlap diagnostics.</p>
+<p>These are CPU compiler checks. They do not establish numerical device correctness,
+safe overlapping execution, or full
+runtime completion behavior. Those require the subsequent integration tasks and
+focused device tests. Existing extern APIs continue to use their compatibility path.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../06-register-operations/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Register API reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Register API reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../codegen/" class="md-footer__link md-footer__link--next" aria-label="Next: Code Generation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Code Generation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; PyPTO Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/hw-native-sys/pypto" target="_blank" rel="noopener" title="PyPTO on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  <script>window.PyPTOTheme.connectMaterial();</script>
+
+  </body>
+</html>

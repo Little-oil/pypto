@@ -1,0 +1,9843 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A high-performance programming framework for tile-centric computing">
+      
+      
+      
+        <link rel="canonical" href="https://little-oil.github.io/pypto/pr-3729/zh/dev/distributed_ops/">
+      
+      
+        <link rel="prev" href="../runtime/kernel-mode/">
+      
+      
+        <link rel="next" href="../distributed_async/">
+      
+      
+        
+          <link rel="alternate" href="../../../dev/distributed_ops/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/pypto.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>分布式算子（Distributed Operators，N6） - PyPTO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/brand.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/docs.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="pypto-docs-theme" content="1">
+  <script src="../../../assets/javascripts/preferences.js"></script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#distributed-operatorsn6" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <script>window.PyPTOTheme.apply();</script>
+  
+<header class="md-header pypto-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="打开目录">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <a class="pypto-brand" href="https://www.pypto.ai/" aria-label="PyPTO 官网">
+      <img src="../../../assets/images/pypto.svg" alt="" width="36" height="36">
+      <span>PyPTO</span>
+    </a>
+    
+<details class="pypto-project-switcher">
+  <summary>
+    <span data-pypto-project-name="PyPTO">PyPTO</span>
+    <span class="pypto-visually-hidden">切换项目</span>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </summary>
+  <nav class="pypto-project-menu" aria-label="项目文档">
+    <p>项目文档</p>
+    
+      
+      <a href="https://www.pypto.ai/pypto/zh/" aria-current="true">
+        <span>PyPTO</span>
+        
+        <span class="pypto-visually-hidden">当前项目</span>
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/simpler/">
+        <span>Simpler</span>
+        <small lang="en">English</small>
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-lib/">
+        <span>PyPTO Lib</span>
+        <small lang="en">English</small>
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-serving/">
+        <span>PyPTO Serving</span>
+        <small lang="en">English</small>
+        
+      </a>
+    
+      
+      <a href="https://www.pypto.ai/pypto-tools/zh/">
+        <span>PyPTO Toolkit</span>
+        
+        
+      </a>
+    
+    <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
+  </nav>
+</details>
+    <div class="pypto-header-spacer"></div>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="搜索当前项目">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../dev/distributed_ops/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    <label class="pypto-theme-control">
+      <span class="pypto-visually-hidden">配色主题</span>
+      <select data-pypto-theme-select>
+        <option value="system">系统</option>
+        <option value="light">浅色</option>
+        <option value="dark">深色</option>
+      </select>
+    </label>
+    
+      <a class="pypto-source md-icon" href="https://github.com/hw-native-sys/pypto" aria-label="PyPTO on GitHub" title="PyPTO on GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      </a>
+    
+  </nav>
+  
+</header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  入门教程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user/execution-models/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  编程指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  PyPTO 语言 API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  参考
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  开发者
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://www.pypto.ai/simpler/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  运行时
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://www.pypto.ai/" title="PyPTO" class="md-nav__button md-logo" aria-label="PyPTO" data-md-component="logo">
+      
+  <img src="../../../assets/images/pypto.svg" alt="logo">
+
+    </a>
+    PyPTO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hw-native-sys/pypto" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hw-native-sys/pypto
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    入门教程
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    入门教程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/01-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/04-dev-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/02-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    编程指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/execution-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/03-programming-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/tutorials/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/00-elementwise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一个算子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/01-reduction-softmax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    规约与 softmax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/02-matmul/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分块 matmul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/03-mixed-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    混合 kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/04-task-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    塑形任务图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tutorials/05-scheduling-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调度调优
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/execution/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/execution/00-compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/execution/01-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/precision/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/precision/00-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    缩小精度差距
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/precision/01-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/performance/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Performance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/00-swimlane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读泳道图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/01-task-granularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    任务粒度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/02-runtime-overhead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时开销
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/03-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理任务依赖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/04-incore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InCore 函数调优
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/05-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/performance/06-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/tasks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and Ordering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tasks and Ordering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tasks/00-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    依赖模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tasks/01-scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时作用域
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tasks/02-submit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    声明一条边
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tasks/03-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    精修依赖图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/00-getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    在设备上运行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DFX Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DFX Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/00-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/01-torch-codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch Codegen 调试指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/02-memory-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/03-ir-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/04-runtime-dfx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行期 DFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/05-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    回放一次构建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/tools/06-incore-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In-Core Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/appendix/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/appendix/00-feature-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    特性矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/appendix/01-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ 与已知限制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/distributed/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分布式
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    分布式
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/00-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分布式编程模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/01-collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    集合通信
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/02-primitives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/03-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/04-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调试与陷阱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/05-tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分布式教程（Distributed Tutorials）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/06-hello_rank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    你好，Rank（Hello, Rank）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/07-programming_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三层编程模型（The Three-Level Programming Model）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/08-window_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window Buffer：内存基座（The Memory Substrate）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/09-barrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Barrier：仅信号（Signals Only）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/10-remote_load_store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    远程加载/存储：Tile 级 RMA（Remote Load / Store）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/11-put_get/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Put 与 Get：Tensor 级 Push 与 Pull
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/12-dynamic_rank_count/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动态 Rank 数量（Dynamic Rank Count）：同一份源码，任意 P
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/13-allreduce_mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全归约 1：Mesh——每个 rank 读取每个对端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/14-allreduce_two_phase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全归约 2：两阶段（Two-Phase）——先 Reduce-Scatter 再 All-Gather
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/15-allreduce_ring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全归约 3：Ring——每步大小恒定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/16-allreduce_reveal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    揭示（The Reveal）：pld.tensor.allreduce 一次调用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/17-broadcast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Broadcast：一对多
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/18-allgather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllGather：全对全切片
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/19-reduce_scatter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReduceScatter：全对分块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/20-all_to_all/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllToAll：给每个对端一个不同的 slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/distributed/21-putting_it_together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    组合：Broadcast + AllReduce + AllGather
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO 语言 API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PyPTO 语言 API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSL 语法速查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/language/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言语法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言语法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/00-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/01-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数与程序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/02-control-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    控制流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存与数据搬运
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/04-scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作用域与放置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/05-directives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编译期指令
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/language/06-syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/ops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算子
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/ops/00-dispatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选择命名空间
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/ops/01-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子目录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.tile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.tensor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.array
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/prefetch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.prefetch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/optimizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pl.optimizations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/distributed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/pto-isa/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO ISA
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PTO ISA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pto-isa/00-cluster_architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    集群架构（Cluster Architecture）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pto-isa/01-tpush_tpop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TPUSH/TPOP 指令（TPUSH/TPOP Instructions）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pto-isa/02-buffer_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    缓冲区管理（Buffer Management）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发者
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    开发者
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO 项目生态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-compile-profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编译 Profiling（Compile Profiling）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-artifact-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产物身份基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-artifact-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不可变产物存储
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-jit-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JIT 持久缓存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-error-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    错误处理（Error Handling）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日志（Logging）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-runtime-dfx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时 DFX（Design For X）开关
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-runtime-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    重放已有的 build_output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-simulator-trace-cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    仿真器 Trace 清洗
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-runtime-ring-sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    单任务 Ring 尺寸配置（Per-Task Ring Sizing）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-persistent-l3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 持久执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-memory-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存地图（Memory Map）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-ir-lower-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR 降低追踪
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-entry-points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编译与执行入口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime/kernel-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch eager kernel 执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分布式算子（Distributed Operators，N6）
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分布式算子（Distributed Operators，N6）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async-transfer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        异步传输校验（Async Transfer Validation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异步传输校验（Async Transfer Validation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#put-get-ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PUT 和 GET 的显式完成（前端与 IR）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tile-tensor-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命名空间：为何区分 tile.* / tensor.* / system.*
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        混合 kernel 中的核放置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-includepyptoircommh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABI 枚举（include/pypto/ir/comm.h）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        屏障-信号协议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        算子参考
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="算子参考">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pldtileremote_loadtload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tile.remote_load（TLOAD）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtileremote_store-pldtensorremote_storetstore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tile.remote_store / pld.tensor.remote_store（TSTORE）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorputtput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.put（TPUT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorgettget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.get（TGET）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorall_to_all_v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.all_to_all_v
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorallreduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.allreduce
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorallgather" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.allgather
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorreduce_scatter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.reduce_scatter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemnotifytnotify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.notify（TNOTIFY）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemwaittwait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.wait（TWAIT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemdefer_waitsimpler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.defer_wait（Simpler 延迟完成）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享 codegen 基础设施
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流水线集成
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        测试
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed_async/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    异步传输校验（Async Transfer Validation）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ptoas-op-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ptoas op status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fp4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO 中的打包 FP4 类型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ir/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_22" id="__nav_6_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/00-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO 中间表示 (IR) 概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/01-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO IR 节点层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/02-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyPTO IR 类型与示例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/03-structural_comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    结构比较
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/04-serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中间表示 (IR) 序列化指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/05-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/05-tensor-tile-ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tensor 与 Tile 算子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/06-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR 构建器 (Builder)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/07-parser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSL 函数的 IR 解析器 (Parser)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/08-param-directions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参数方向推导（Parameter Direction Inference）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/09-multi_output_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多输出算子 (Multi-Output Operators)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/10-operator-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子效应（Operator effects）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/11-simt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    标量 SIMT IR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ir/12-intra-block-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    块内跨核同步（intra-block synchronization）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../passes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_23" id="__nav_6_23_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Passes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/00-pass_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pass、PassContext、PassPipeline 和 PassManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/01-lower_graph_for_runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerGraphForRuntime Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/01-outline_simt_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineSimtScopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/02-inline_functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InlineFunctions Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/03-unroll_loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UnrollLoops Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/04-ctrl_flow_transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CtrlFlowTransform Pass（控制流结构化）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/05-convert_to_ssa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ConvertToSSA Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/06-simplify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simplify Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/07-flatten_call_expr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlattenCallExpr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/08-outline_hierarchy_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineHierarchyScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/09-outline_graph_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineGraphScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/10-outline_incore_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineIncoreScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/11-outline_cluster_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OutlineClusterScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/12-deduplicate_outlined_kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeduplicateOutlinedKernels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/13-convert_tensor_to_tile_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ConvertTensorToTileOps Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/14-optimize_orch_tensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OptimizeOrchTensors Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/15-lower_composite_ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerCompositeOps Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/16-flatten_tile_nd_to_2d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlattenTileNdTo2D Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/17-block_nz_tensor_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BlockNzTensorViews Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/18-block_mx_scale_tensor_views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeMxScaleTensorViews 与旧版 BlockMxScaleTensorViews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/19-legalize_tile_cast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeTileCast Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/20-auto_tile_matmul_l0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoTileMatmulL0 Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/21-canonicalize_tile_slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CanonicalizeTileSlice Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/22-infer_tile_memory_space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InferTileMemorySpace Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/23-insert_mx_scale_addr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InsertMxScaleAddr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/24-resolve_backend_op_layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ResolveBackendOpLayouts Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/25-lower_auto_vector_split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerAutoVectorSplit Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/26-expand_mixed_kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExpandMixedKernel Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/27-inject_gm_pipe_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InjectGMPipeBuffer Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/28-split_vector_kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SplitVectorKernel Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/29-stamp_tfree_split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StampTfreeSplit Pass(标记 tfree 的 split）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/30-normalize_return_order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NormalizeReturnOrder Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/31-skew_cross_core_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SkewCrossCorePipeline Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/32-lower_pipeline_to_slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerPipelineToSlots Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/33-lower_pipeline_loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerPipelineLoops Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/34-canonicalize_io_order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CanonicalizeIOOrder Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/35-materialize_tensor_strides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeTensorStrides Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/36-materialize_simt_outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeSimtOutputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/37-specialize_simt_helpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SpecializeSimtHelpers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/38-init_memref/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InitMemRef Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/39-materialize_semantic_aliases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeSemanticAliases Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/40-memory_reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MemoryReuse Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/41-allocate_memory_addr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllocateMemoryAddr Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/42-fold_no_op_reshape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FoldNoOpReshape Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/43-fuse_create_assemble_to_slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FuseCreateAssembleToSlice Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/44-lower_l2_tensor_collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerL2TensorCollectives Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/45-legalize_spmd_launches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeSpmdLaunches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/46-derive_call_directions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeriveCallDirections Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/47-auto_derive_task_dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoDeriveTaskDependencies Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/48-expand_manual_phase_fence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExpandManualPhaseFence Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/49-synthesize_allreduce_signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SynthesizeAllReduceSignals Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/50-materialize_comm_domain_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeCommDomainScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/51-lower_host_tensor_collectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerHostTensorCollectives Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/52-materialize_dist_tensor_ctx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeDistTensorCtx Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/53-legalize_graph_boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LegalizeGraphBoundary Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/54-materialize_runtime_scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeRuntimeScopes Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/55-classify_iter_arg_carry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClassifyIterArgCarry Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/56-insert_comm_fence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InsertCommFence Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/57-materialize_valid_shape_symbols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaterializeValidShapeSymbols Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/58-lower_tile_to_buffer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LowerTileToBuffer Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/91-utility_passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具 Pass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/92-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    诊断系统：警告与性能提示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/99-verifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IR 验证器 (Verifier)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/loop-carried-dep-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop-Carried Compiler Dependency 压缩
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passes/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    共享 Pass 工具函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_24" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../language/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语言
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_24" id="__nav_6_24_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    语言
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/00-python_syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python IR 语法规范
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/01-statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    语句与控制流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/02-manual_dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手工依赖原语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/03-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数与程序结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/04-external-kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    集成手写 C++ Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/05-cache-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GM 缓存访问策略与 L2 Hint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/06-register-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    寄存器 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/07-external-kernel-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    外部 Kernel 契约（内部 v1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../codegen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码生成
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_25" id="__nav_6_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    代码生成
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/00-pto_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO 代码生成 (CodeGen)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/01-orchestration_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编排代码生成（Orchestration Codegen）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/02-kernel_wrapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PTO 内核包装器生成 (Kernel Wrapper Generation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/03-vpto-vf-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EmitC 与 VPTO VF 执行接入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/04-simt-native-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生 SIMT runtime 验证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/05-simt-lowering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMT lowering 与执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/06-simt-interface-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMT 接口覆盖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codegen/07-boxed-tile-extents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分块 Tile 尺寸校验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_26" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../backend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    后端
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_26" id="__nav_6_26_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    后端
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/00-backend_handler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    后端扩展与降级
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/01-sync_resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同步硬件资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend/02-macro_resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISA 宏同步资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_27" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../debug/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_27" id="__nav_6_27_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    调试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/00-torch_codegen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torch 代码生成（Torch Codegen）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.pypto.ai/simpler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    运行时
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async-transfer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        异步传输校验（Async Transfer Validation）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异步传输校验（Async Transfer Validation）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#put-get-ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PUT 和 GET 的显式完成（前端与 IR）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tile-tensor-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命名空间：为何区分 tile.* / tensor.* / system.*
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        混合 kernel 中的核放置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abi-includepyptoircommh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABI 枚举（include/pypto/ir/comm.h）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        屏障-信号协议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        算子参考
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="算子参考">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pldtileremote_loadtload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tile.remote_load（TLOAD）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtileremote_store-pldtensorremote_storetstore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tile.remote_store / pld.tensor.remote_store（TSTORE）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorputtput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.put（TPUT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorgettget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.get（TGET）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorall_to_all_v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.all_to_all_v
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorallreduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.allreduce
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorallgather" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.allgather
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldtensorreduce_scatter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.tensor.reduce_scatter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemnotifytnotify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.notify（TNOTIFY）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemwaittwait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.wait（TWAIT）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pldsystemdefer_waitsimpler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pld.system.defer_wait（Simpler 延迟完成）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享 codegen 基础设施
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流水线集成
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        测试
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/hw-native-sys/pypto/edit/main/docs/zh/dev/distributed_ops.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="distributed-operatorsn6">分布式算子（Distributed Operators，N6）<a class="headerlink" href="#distributed-operatorsn6" title="Permanent link">&para;</a></h1>
+<h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>N6 分布式算子族为 Python DSL 提供了对硬件跨 rank（cross-rank）通信原语的直接、带类型的访问。族内每个算子都作用于一个<strong>窗口绑定的（window-bound）</strong>
+<a href="../ir/02-types/"><code>DistributedTensorType</code></a> —— 其存储是 <code>pld.alloc_window_buffer</code>
+分配的对称、按 rank 划分的通信窗口的一个切片。族内 verifier 通常会拒绝普通
+<code>TensorType</code>（严格的 kind-trait 匹配 —— <code>As&lt;DistributedTensorType&gt;</code> 不匹配普通
+<code>TensorType</code>），以保证非窗口绑定的 tensor 永远不会被误传入跨 rank 槽位。
+<strong>两个明确的例外</strong>（均经 <code>AsTensorTypeLike</code> 匹配,详见下方命名空间一节）：
+<code>put</code>/<code>tile.put</code> 的 <code>src</code> 与 <code>get</code>/<code>tile.get</code> 的 <code>dst</code> 接受普通 <code>Tensor</code> ——
+TPUT/TGET 在该侧只需要一段可读/可写的<em>本地</em> GM 区域。窗口绑定的一侧
+（<code>put.dst</code>、<code>get.src</code>）仍然必须是 <code>DistributedTensor</code>。</p>
+<p>HOST 通信域分配会将每个 buffer 的物理大小向上取整到 64 字节，保留 tensor
+的精确逻辑大小。这既满足 32 字节传输对齐，也将不同 buffer 隔离在独立的标量
+缓存行（cache line）中：暂存 counts 时的 DCCI 回写不能覆盖 peer 并发写入相邻
+buffer 的 signal credit。同一个 buffer 内共享缓存行的多个 view 仍需自行同步。</p>
+<p>共有<strong>十七个算子</strong>和<strong>五个 ABI 枚举</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>算子</th>
+<th>方向</th>
+<th>结果</th>
+<th>硬件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pld.tile.remote_load</code></td>
+<td>pull（读 peer → 本地 tile）</td>
+<td><code>TileType</code></td>
+<td>TLOAD</td>
+</tr>
+<tr>
+<td><code>pld.tile.remote_store</code></td>
+<td>push（写本地 tile → peer）</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TSTORE</td>
+</tr>
+<tr>
+<td><code>pld.tensor.remote_store</code></td>
+<td>push（写本地 tensor 级值 → peer）；1:1 下降为 <code>pld.tile.remote_store</code></td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TSTORE</td>
+</tr>
+<tr>
+<td><code>pld.tensor.get</code></td>
+<td>pull（读 peer → 本地 GM）</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TGET</td>
+</tr>
+<tr>
+<td><code>pld.tensor.put</code></td>
+<td>push（写本地 → peer）</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TPUT</td>
+</tr>
+<tr>
+<td><code>pld.tensor.get_async</code></td>
+<td>异步拉取（peer → 本地 GM）</td>
+<td>与 <code>dst</code> 别名</td>
+<td>URMA（A5）；外部 helper + adapter</td>
+</tr>
+<tr>
+<td><code>pld.tensor.put_async</code></td>
+<td>异步推送（本地 → peer GM）</td>
+<td>与 <code>dst</code> 别名</td>
+<td>URMA（A5）；外部 helper + adapter</td>
+</tr>
+<tr>
+<td><code>pld.tensor.allreduce</code></td>
+<td>collective reduce over window slices</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>builtin collective</td>
+</tr>
+<tr>
+<td><code>pld.tensor.barrier</code></td>
+<td>跨 rank 同步窗口数据可见性</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>builtin collective</td>
+</tr>
+<tr>
+<td><code>pld.tensor.broadcast</code></td>
+<td>将 root rank 的数据复制到所有 rank</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>builtin collective</td>
+</tr>
+<tr>
+<td><code>pld.tensor.reduce_scatter</code></td>
+<td>跨 rank 规约并分散</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>builtin collective</td>
+</tr>
+<tr>
+<td><code>pld.tensor.allgather</code></td>
+<td>从所有 rank 收集数据到窗口</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>builtin collective</td>
+</tr>
+<tr>
+<td><code>pld.tensor.all_to_all</code></td>
+<td>基于推送的对称个性化交换——每个 rank 通过 <code>pld.tensor.put</code>（TPUT）将自己的各目标 block 推送到每个对等方的窗口中，返回窗口作为结果</td>
+<td><code>DistributedTensorType</code>（同 src）</td>
+<td>composite / HOST builtin</td>
+</tr>
+<tr>
+<td><code>pld.tensor.all_to_all_v</code></td>
+<td>变长 all-to-all（MPI_Alltoallv）——按每个目标推送 <code>clamp(send_counts[dest], 0, MAX_RECV)</code> 行，写入平面 2D 暂存窗口（传输大小是运行时行数，因此填充不会经过链路），并填充 <code>recv_counts[src, 0]</code> 使接收方知道哪些行有效——builtin 内核从每个对端自己的 <code>send_counts</code> 窗口中读取自己所需的<strong>一个字</strong>（标量读取，无固定宽度要求）并在读取方做钳制，由两轮信用屏障守护；composite 通路先原子清零本地计数并向所有对端宣布就绪，再逐目标等待就绪，用 <code>pld.system.notify</code>（AtomicAdd）发布非零计数并推送载荷，最后通过屏障完成交换；返回窗口作为结果（与对称 <code>all_to_all</code> 相同的窗口即结果模式）</td>
+<td><code>DistributedTensorType</code>（与 target 相同）</td>
+<td>composite / HOST builtin / CHIP builtin</td>
+</tr>
+<tr>
+<td><code>pld.system.notify</code></td>
+<td>给 peer 的槽位发信号</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TNOTIFY</td>
+</tr>
+<tr>
+<td><code>pld.system.wait</code></td>
+<td>在自身槽位上阻塞</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>TWAIT</td>
+</tr>
+<tr>
+<td><code>pld.system.defer_wait</code></td>
+<td>让本任务的逻辑完成等待本地 counter</td>
+<td><code>Unknown</code>（副作用）</td>
+<td>Simpler completion runtime（无 PTOAS wait op）</td>
+</tr>
+</tbody>
+</table>
+<p>七个仅有副作用（side-effect-only）的算子产生
+<a href="../ir/02-types/"><code>UnknownType</code></a>：它们因跨 rank 副作用而存在，而非为消费者读取的
+SSA 值而存在。</p>
+<h2 id="async-transfer-validation">异步传输校验（Async Transfer Validation）<a class="headerlink" href="#async-transfer-validation" title="Permanent link">&para;</a></h2>
+<p>支持的传输矩阵、使用模式、ABI 说明和失败诊断见<a href="../distributed_async/">异步传输校验</a>。</p>
+<h3 id="put-get-ir">PUT 和 GET 的显式完成（前端与 IR）<a class="headerlink" href="#put-get-ir" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pld.system.make_session(comm_ctx, *, engine=pld.CommEngine.URMA)</code></td>
+<td>当前 AIV 与 workspace 的 <code>pl.AsyncSession</code>，可跨 peer 复用</td>
+</tr>
+<tr>
+<td><code>pld.tensor.get_async_event(dst, peer, src, *, engine=pld.CommEngine.URMA)</code></td>
+<td><code>(dst, event)</code>，元组第 0 项与本地目标别名相同</td>
+</tr>
+<tr>
+<td><code>pld.tile.get_async(dst, peer, src, session)</code></td>
+<td><code>(dst_after, event)</code>，其中 <code>dst_after</code> 与本地目标张量共享存储。<code>dst</code> 可以是普通 GM 或任意通信域的窗口。使用源窗口的通信上下文创建 session。</td>
+</tr>
+<tr>
+<td><code>pld.tile.put_async(dst, peer, src, session)</code></td>
+<td><code>(dst_after, event)</code>，其中 <code>dst_after</code> 与远端目标窗口共享存储</td>
+</tr>
+<tr>
+<td><code>pld.system.wait_event(event[, session])</code></td>
+<td>在当前核等待，返回 <code>BOOL</code> 成功标志</td>
+</tr>
+<tr>
+<td><code>pld.system.defer_wait_event(event[, session])</code></td>
+<td>将完成责任移交给发起传输的 task</td>
+</tr>
+</tbody>
+</table>
+<p>PUT 和 GET 均接受形状及数据类型匹配的连续 GM 视图，每次提交指定一个 peer。
+PUT 的目标与 GET 的源分别位于远端窗口。对同一 InCore <code>DistributedTensor</code> 形参及其视图，PUT 和 GET 可跨 peer 复用 session。
+不同的远端窗口形参分别创建 session，即使 HOST 将它们放在同一通信域。
+Tensor GET 的事件使用 <code>wait_event(event)</code> 或 <code>defer_wait_event(event)</code>。对于 Tile PUT 和 GET，
+等待和移交也可传入发起该次提交的 session。核内等待返回成功标志；
+移交将完成责任交给 task，依赖方在发起 task 逻辑完成后可以使用目标。A5 TMR 后端通过 Simpler 生成显式 session 和单段 tile GET。在降级后的控制流中，每笔 GET 必须在同一分支、同一次循环迭代中执行一次对应的 <code>defer_wait_event</code>。Tile PUT、tensor 层的事件 GET 和核内 <code>wait_event</code> 目前仅支持前端和 IR。</p>
+<p>同一个 session 可以依次从不同 peer 取数。每个 GET 在调用处提交并登记 task 完成条件，依赖该 task 的下游任务在其逻辑完成后可使用目标张量。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">session</span> <span class="o">=</span> <span class="n">pld</span><span class="o">.</span><span class="n">system</span><span class="o">.</span><span class="n">make_session</span><span class="p">(</span><span class="n">pld</span><span class="o">.</span><span class="n">system</span><span class="o">.</span><span class="n">get_comm_ctx</span><span class="p">(</span><span class="n">window</span><span class="p">))</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">left</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="n">pld</span><span class="o">.</span><span class="n">tile</span><span class="o">.</span><span class="n">get_async</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">first_peer</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">right</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">pld</span><span class="o">.</span><span class="n">tile</span><span class="o">.</span><span class="n">get_async</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">second_peer</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">pld</span><span class="o">.</span><span class="n">system</span><span class="o">.</span><span class="n">defer_wait_event</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">pld</span><span class="o">.</span><span class="n">system</span><span class="o">.</span><span class="n">defer_wait_event</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="tile-tensor-system">命名空间：为何区分 <code>tile.*</code> / <code>tensor.*</code> / <code>system.*</code><a class="headerlink" href="#tile-tensor-system" title="Permanent link">&para;</a></h2>
+<p>命名空间编码的是算子所在的 IR 层级，而非随意分组：</p>
+<ul>
+<li><strong><code>pld.tile.remote_load</code></strong> 产生一个 <em>tile</em>（片上 SRAM 区域），因此是 <code>tile.load</code>
+  的兄弟,归入 <code>pld.tile</code>。</li>
+<li><strong><code>pld.tile.remote_store</code></strong> 消费一个 <em>tile</em>（<code>remote_load</code> 的对称写伴生算子），
+  因此是 <code>tile.store</code> 的兄弟,同样归入 <code>pld.tile</code>。</li>
+<li><strong><code>pld.tensor.remote_store</code></strong> 是同一算子上移一个 IR 层级 —— 它消费 <em>tensor 级</em>
+  的值，因此归入 <code>pld.tensor</code>，并由 <code>ConvertTensorToTileOps</code> 1:1 下降为
+  <code>pld.tile.remote_store</code>。这正是 <code>tensor.aiv_shard</code> / <code>tile.aiv_shard</code> 的形态
+  （<strong>一个算子、两个层级、完全相同的参数面</strong>），也是把 tensor 级 push 做成独立
+  入口、而不是重载 <code>pld.tensor.put</code> 的原因：按 <code>src</code> 的种类分派 <code>put</code> 会让它的五
+  个参数（<code>src_offsets</code>、<code>shape</code>、<code>atomic</code>、<code>chunk_*</code>、<code>pipeline</code>）随上游如何产生
+  该值而变得时而无意义，而这个属性在调用点是看不见的。</li>
+<li><strong><code>pld.tensor.get</code> / <code>pld.tensor.put</code></strong> 两侧读写的都是 <em>tensor</em>（GM）操作数。
+  窗口绑定的是 peer 需要槽位的那一侧（<code>get.src</code>、<code>put.dst</code>）；本地的一侧
+  （<code>get.dst</code>、<code>put.src</code>）也接受普通 <code>Tensor</code>,因此 kernel 可以直接 TGET 进 /
+  TPUT 出 host 提供的 tensor,不必先经窗口缓冲中转。二者中转用的 VEC staging
+  tile 由 <code>ConvertTensorToTileOps</code> 物化为内部 <code>pld.tile.get</code> / <code>pld.tile.put</code>,
+  不出现在 DSL 表面。因此二者都是 <code>pld.tensor.alloc_window_buffer</code> /
+  <code>pld.tensor.window</code> 的兄弟,而<strong>不是</strong>产出 tile 的 <code>remote_load</code> 的兄弟。</li>
+<li><strong><code>pld.system.notify</code> / <code>pld.system.wait</code> / <code>pld.system.defer_wait</code></strong> 驱动按
+  rank 的信号槽位 —— 纯控制面同步,无数据操作数 —— 因此归入 <code>pld.system</code>。
+  <code>wait</code> 阻塞后在原 kernel 内恢复；<code>defer_wait</code> 返回并把就绪判断转交给 scheduler
+  TaskId。</li>
+</ul>
+<h2 id="kernel">混合 kernel 中的核放置<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h2>
+<p><code>ExpandMixedKernel</code> 使用 <code>core_affinity::ClassifyCallAffinity</code> 把混合 InCore 函数
+拆分为 AIC 与 AIV 两个函数。被分类为 <code>SHARED</code> 的语句会<strong>同时复制到两条通路上</strong>，
+因此每个分布式算子都必须明确回答两个彼此独立的问题：<em>哪个</em>核可以运行它，以及它
+可以运行<em>多少次</em>。</p>
+<table>
+<thead>
+<tr>
+<th>算子</th>
+<th>亲和性</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pld.tile.put</code> / <code>pld.tensor.put</code>、<code>pld.tile.get</code> / <code>pld.tensor.get</code></td>
+<td><code>VECTOR</code>（显式声明）</td>
+<td>TPUT/TGET 经由 VEC 暂存 tile 完成 GM → UB → 远端 GM 的搬运；ptoas 强制校验（<code>verifyCommStagingTileLike</code> 要求 <code>AddressSpace::VEC</code>）。tile 形式本来就会通过暂存 tile 操作数被间接判为 VECTOR；tensor 形式没有 tile 操作数，若不声明就会被复制到 cube 通路上</td>
+</tr>
+<tr>
+<td><code>pld.tile.remote_store</code></td>
+<td>推导得出：VECTOR</td>
+<td>通过「首个 tile 参数」规则，从其源 tile 操作数继承 VECTOR</td>
+</tr>
+<tr>
+<td><code>pld.tile.remote_load</code></td>
+<td><code>SHARED</code>（<strong>已知缺口</strong>）</td>
+<td>它的 tile 是<em>结果</em>而非参数，且未声明 memory spec —— 两条内存规则都匹配不到，最终落到 <code>SHARED</code> 兜底，于是 <code>ExpandMixedKernel</code> 会把它复制到两条通路上。目前无害：cube 侧副本产出的 <code>Vec</code> tile 没有任何 cube 语句消费，会被 DCE 删除。声明 VECTOR 并不能修复（那是对 ISA 的错误断言 —— 目标可能是 cube 侧缓冲区），按结果 tile 分类同样不行：<code>LowerAutoVectorSplit</code> 会把 VECTOR 亲和的叶子节点视为「需要折半」，而折半路径并不会改写该算子的 <code>offsets</code> / <code>shape</code> 元组。真正的修复是让折半路径认识这个算子</td>
+</tr>
+<tr>
+<td><code>pld.system.notify</code> / <code>pld.system.wait</code></td>
+<td><code>SHARED</code>（刻意不声明）</td>
+<td>它们的 pto-isa 实现是纯标量/GM 的（<code>st_atomic</code>、<code>dcci</code>、<code>dsb</code>），ptoas 也未施加任何核或 section 约束 —— pto-isa 自己以 cube 编译的 <code>allgather_gemm_compute_kernel.cpp</code> 就调用了 TWAIT。在此声明 VECTOR 会对 ISA 做出错误断言</td>
+</tr>
+</tbody>
+</table>
+<p><code>pld.system.notify</code> 还额外带有注册表的 <code>set_no_duplicate()</code> 标记 —— 对<strong>两种</strong>
+<code>NotifyOp</code> 形式都生效。cube 通路上的风险并不是重复计数，而是<strong>从错误的通路上提前
+释放</strong>：AIC 上的那份副本可能在 AIV 通路的 TPUT 尚未把该信号所释放的数据落盘之前
+就发布信号，于是对端 rank 读到过期数据。<code>NotifyOp::kSet</code> 触发该竞态与原子加完全
+一样容易。</p>
+<p><code>pld.system.wait</code> 刻意不加标记，原因并非 TWAIT 幂等：它会<em>阻塞</em>，出现在 cube 通路
+上是有实际作用的 —— 把它钉在向量通路上，会让 matmul 越过它本应等待的对端数据。</p>
+<p>该标记与亲和性正交（它约束的是复制而非放置位置）。<code>ExpandMixedKernel</code> 在消费
+<code>pl.split_aiv</code> 区域时，将区域内核无关的 no-duplicate 调用固定在 AIV 通路上。
+软件流水分析也将这些调用视为不可复制；参见 <code>docs/zh/dev/ir/05-operators.md</code> 与
+<code>docs/zh/dev/passes/26-expand_mixed_kernel.md</code>。</p>
+<p><strong>写在所有区域之外的通信算子仍然会被复制到两条通路上，且没有任何诊断会提示这一点。</strong>
+把通信阶段放进 <code>pl.split_aiv</code> 区域是作者的职责；参见
+<code>docs/zh/user/language/04-scopes.md</code>。</p>
+<h2 id="abi-includepyptoircommh">ABI 枚举（<code>include/pypto/ir/comm.h</code>）<a class="headerlink" href="#abi-includepyptoircommh" title="Permanent link">&para;</a></h2>
+<p>枚举值属于只可追加的 ABI，IR 用算子 kwarg 保存它们的整数值。
+异步传输和 allgather 的 <code>engine</code> 共用 <code>CommEngine</code> 枚举。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">NotifyOp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kAtomicAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">kSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// pld.system.notify</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WaitCmp</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kEq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="n">kGe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span><span class="w">     </span><span class="c1">// pld.system.wait / defer_wait</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">AtomicType</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kNone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="n">kAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span><span class="w">    </span><span class="c1">// pld.tensor.put、remote_store</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ReduceOp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kSum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">kMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">kMin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">kProd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span><span class="w">  </span><span class="c1">// pld.tensor.allreduce</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CommEngine</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kDefault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">kURMA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">kCCU</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>枚举</th>
+<th>变体</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NotifyOp</code></td>
+<td><code>kAtomicAdd</code></td>
+<td>原子地把 <code>value</code> 加到 peer 的信号槽位</td>
+</tr>
+<tr>
+<td><code>NotifyOp</code></td>
+<td><code>kSet</code></td>
+<td>非原子地把 <code>value</code> 存入 peer 的信号槽位</td>
+</tr>
+<tr>
+<td><code>WaitCmp</code></td>
+<td><code>kEq</code></td>
+<td>阻塞直到 <code>*signal_slot == expected</code></td>
+</tr>
+<tr>
+<td><code>WaitCmp</code></td>
+<td><code>kGe</code></td>
+<td>等待或延迟任务完成，直到 <code>*signal_slot &gt;= expected</code></td>
+</tr>
+<tr>
+<td><code>AtomicType</code></td>
+<td><code>kNone</code></td>
+<td>普通远程写 —— 覆盖 peer 的 dst 切片</td>
+</tr>
+<tr>
+<td><code>AtomicType</code></td>
+<td><code>kAdd</code></td>
+<td>原子地把源数据加到 peer 的 dst 切片</td>
+</tr>
+<tr>
+<td><code>ReduceOp</code></td>
+<td><code>kSum</code></td>
+<td>对所有参与 rank 的窗口切片做求和规约</td>
+</tr>
+<tr>
+<td><code>ReduceOp</code></td>
+<td><code>kMax</code></td>
+<td>对所有参与 rank 的窗口切片做最大值规约</td>
+</tr>
+<tr>
+<td><code>ReduceOp</code></td>
+<td><code>kMin</code></td>
+<td>对所有参与 rank 的窗口切片做最小值规约</td>
+</tr>
+<tr>
+<td><code>ReduceOp</code></td>
+<td><code>kProd</code></td>
+<td>对所有参与 rank 的窗口切片做乘法规约</td>
+</tr>
+<tr>
+<td><code>CommEngine</code></td>
+<td><code>kURMA</code></td>
+<td>URMA 异步传输引擎</td>
+</tr>
+<tr>
+<td><code>CommEngine</code></td>
+<td><code>kDefault</code>、<code>kCCU</code></td>
+<td>默认集合通信 lowering 或 CCU 实现</td>
+</tr>
+</tbody>
+</table>
+<p>DSL 在 <code>pld</code> 下提供这五种枚举。C++ 类型推导器会校验 IR 中保存的整数值。</p>
+<h2 id="-">屏障-信号协议<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<p>每个 <code>pld.tensor.*</code> 集合通信算子（<code>allreduce</code>、<code>barrier</code>、<code>broadcast</code>、
+<code>reduce_scatter</code>、<code>allgather</code>、<code>all_to_all</code>、<code>all_to_all_v</code>）都使用同一个<strong>自清理信用屏障</strong>
+（self-clearing credit barrier）进行同步，该屏障由 <code>pld.system.notify</code> /
+<code>pld.system.wait</code> 构建。<code>all_to_all_v</code> 使用本节末尾描述的<strong>两轮</strong>变体：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Body:      barrier(1); barrier(2); ...; barrier(N)   # g 在本次调用内计数
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>                                                      # （仅本次调用）
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  barrier(g):
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    for peer != my_rank: notify(signal, peer, &lt;my cell&gt;, 1, op=AtomicAdd)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    for src  != my_rank: wait  (signal, &lt;src cell&gt;, g,   cmp=Ge)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>Epilogue:  for src != my_rank:
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>               notify(signal, my_rank, &lt;src cell&gt;, -N, op=AtomicAdd)
+</code></pre></div>
+<p><code>AtomicAdd</code> 把每个 cell 变成一个信用计数器：每次 notify 是生产者的 <code>+1</code>，尾声
+（epilogue）是唯一消费者的 <code>-N</code>。原子减法只退休本次调用的信用，保留提前到达的
+下一次调用信用。所有 rank 退休本次调用后，只有在没有下一次调用信用到达时，
+signal 才为全零；generation <code>g</code> 仍从 1 重新开始，无需跨调用账本。InCore
+<code>all_to_all_v</code> 将就绪广播与按需的目标等待拆开，因此零行边允许快 peer 在慢 rank
+退休本轮两个信用之前发出下一轮的两个信用。cell 可达到 4；<code>AtomicAdd(-2)</code>
+会保留这两个提前到达的信用。</p>
+<p><code>Ge</code>（而非 <code>Eq</code>）是关键负载：快 peer 可能在慢 rank 轮询前就把 cell 推到期望值
+之上，因此相等等待会永久阻塞。同理，<code>Set</code> 绝对不能与 <code>AtomicAdd</code> 混用在同一个
+cell 上 —— set 可能会覆盖已经被推高的计数器。</p>
+<p><code>N</code>（尾声要减去的信用总数）可以是<strong>运行时常量</strong> —— <code>pld.system.notify</code> 的
+<code>value</code> 只需要 <code>ScalarType</code> —— 因此 mesh allreduce 的每块信用计数不需要在编译期
+已知。</p>
+<p><code>all_to_all_v</code> 的 builtin 与 InCore composite 通路都使用<strong>两轮</strong>变体。builtin
+在计数拉取前执行 Barrier A（<code>+1</code> / 等待 <code>Ge(1)</code>），在载荷推送后执行 Barrier B
+（<code>+1</code> / 等待 <code>Ge(2)</code>），以保护跨调用的计数生命周期与接收窗口复用。InCore
+通路先原子清零自身接收计数并向所有对端宣布就绪，再逐个等待非自身目标的
+<code>Ge(1)</code> 就绪信用，然后发布非零钳制计数并推送该目标的载荷；首次发送前不需要
+等待所有目标。零行计数保留接收方清零后的值，无须发布。Barrier B（<code>Ge(2)</code>）
+确认交换完成。两条通路都对每个本地槽位做一次 <code>AtomicAdd(-2)</code> 收尾
+——从不重置信号，因此下一次调用提前到达的信用会被保留。信号可跨顺序调用复用。</p>
+<p><strong>约束：</strong></p>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一个 signal 不能在 mesh（<code>[NR, 1]</code>）和 ring（<code>[2*(NR-1), NR]</code>）allreduce 之间共享</td>
+<td>mesh 寻址 <code>[rank, 0]</code>；ring 寻址 <code>[row, rank]</code> —— 形状不匹配，在降级时检查</td>
+</tr>
+<tr>
+<td>调用在中途被中止（错误/超时）会留下 signal 为非零</td>
+<td>信用泄漏；在下一次 dispatch 之前通过 host 端重置（<code>reset_persistent_windows</code>）恢复</td>
+</tr>
+</tbody>
+</table>
+<p>由于协议是调用局部的，InCore 集合通信支持 rank 间一致执行的 <code>for</code> / <code>while</code> /
+<code>if</code> —— 每次调用都是封闭循环，因此相同的编译期 <code>expected</code> 值在每次迭代中复用。
+rank 分叉的控制流会死锁，由 <code>TWAIT</code> 的自旋计数断言暴露。
+<code>all_to_all_v</code> 的循环支持仅限 InCore：HOST 编排器仍会拒绝 <code>for</code> / <code>while</code>
+内的调用，因为编译器尚未建模循环携带的通信域窗口生命周期管理。</p>
+<h2 id="_2">算子参考<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="pldtileremote_loadtload"><code>pld.tile.remote_load</code>（TLOAD）<a class="headerlink" href="#pldtileremote_loadtload" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pld.tile.remote_load(target, peer, offsets, shape[, valid_shape])
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    -&gt; TileType(shape, target.dtype)
+</code></pre></div>
+<p>把 <code>peer</code> rank 的窗口绑定 <code>DistributedTensor</code> 切片中的一个区域读入本地 tile。
+在 IR 层面镜像 <code>tile.load</code>（位置参数 <code>offsets</code> / <code>shape</code> 元组、<code>TileType</code> 结果）,
+但源是<em>远程</em>切片 —— 地址转换在 codegen 时由内联的 <code>CommContext</code> peer 偏移算术
+（inline peer-offset arithmetic）+ <code>addptr</code> + <code>make_tensor_view</code> 实现。</p>
+<p><code>valid_shape</code> 可选。无论是否传入，类型推导都会将请求窗口与源 tensor 的实际有效
+区域取交集，并检查可证明的物理边界。传入时，<code>shape</code> 仍决定 UB tile 的物理分配
+大小，<code>valid_shape</code> 进一步限制远程 partition 和 tile 的有效范围。分块集合通信
+用这种形式表达固定宽度的非对齐尾块。</p>
+<p>任何在推导后仍为符号表达式的源有效范围或请求有效范围，都必须在 kernel 中通过
+标量参数、循环变量或物理 Tensor shape 参数获得运行时绑定；仅出现在类型元数据
+中的符号会在 PTO codegen 阶段被拒绝。</p>
+<p>Verifier：<code>target</code> 必须是 <code>DistributedTensorType</code>；<code>peer</code> 必须是 <code>ScalarType</code>
+rank 索引；<code>offsets</code> / <code>shape</code> / 可选 <code>valid_shape</code> 必须各为 <code>MakeTuple</code>,
+其 rank 等于 <code>target.shape.size()</code>。</p>
+<p>DSL（<code>python/pypto/language/distributed/op/tile_ops.py</code>）接受位置或关键字参数；
+IR 算子保持位置参数，与 <code>tile.load</code> 一致。</p>
+<h3 id="pldtileremote_store-pldtensorremote_storetstore"><code>pld.tile.remote_store</code> / <code>pld.tensor.remote_store</code>（TSTORE）<a class="headerlink" href="#pldtileremote_store-pldtensorremote_storetstore" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pld.tile.remote_store(src_tile, target, peer, offsets, *, atomic: int = 0) -&gt; Unknown
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>pld.tensor.remote_store(src, target, peer, offsets, *, atomic: int = 0) -&gt; Unknown
+</code></pre></div>
+<p>把本地值写入 <code>peer</code> rank 的窗口绑定 <code>DistributedTensor</code> 切片中的一个区域。
+在 IR 层面镜像 <code>tile.store</code>（位置参数 <code>offsets</code> 元组、可选 <code>atomic</code> attr、仅副作用
+返回值），但目的是<em>远程</em>切片 —— 地址转换在 codegen 时由内联的 <code>CommContext</code> peer
+偏移算术（inline peer-offset arithmetic）+ <code>addptr</code> + <code>make_tensor_view</code> 实现。</p>
+<p>两种形式<strong>只</strong>在 <code>src</code> 的 IR 层级上不同；短形式 <code>pld.remote_store</code> 按操作数分派，
+因此用户代码在两个层级上写法相同。</p>
+<p>Verifier（两种形式共用）：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target</code> 是 <code>DistributedTensorType</code>，<code>peer</code> 是 <code>ScalarType</code> rank 索引</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offsets</code> 是 rank 等于 <code>target.shape.size()</code> 的 <code>MakeTuple</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>src.dtype == target.dtype</code>，<code>target</code> rank ≥ 2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>src</code> 是 2-D，或前导维全为 1 的 N-D</td>
+<td>deducer 运行在 <code>FlattenTileNdTo2D</code> 折叠 N-D tile <strong>之前</strong>；前导维 &gt; 1 会被折进行数并越过 target</td>
+</tr>
+<tr>
+<td>被写入的区域在 <code>offsets</code> 处落在 <code>target</code> 内部（仅静态维度）</td>
+<td><code>remote_store</code> 自身不携带 transfer <code>shape</code> 可供裁剪：范围来自 <code>src</code>，所以在此之前一次越界 push 会静默覆写 peer 的相邻区域</td>
+</tr>
+<tr>
+<td><code>src</code> 是 <code>TileType</code>（tile 形式）/ <code>TensorType</code>（tensor 形式）</td>
+<td>两者的诊断都会点名兄弟入口，把作者引向其所处层级对应的那一个</td>
+</tr>
+</tbody>
+</table>
+<p>下降（tensor 形式）：<code>ConvertTensorToTileOps</code> 通过 <code>RegisterSimple</code> 将其 1:1 改写为
+tile 形式。其 <code>InputSpaceReq{Vec}</code> 使该算子在参数面上<strong>完备</strong>——<code>BridgeInputSpaces</code>
+只改写 <code>TensorType</code> 操作数，因此计算值（已是 tile）保持其内存空间直接透传，而仍驻留
+在 GM 的 <code>src</code> 会被自动桥接一次自然的 <code>tile.load</code> 到 Vec。</p>
+<p>Codegen：经过标准 tile pipeline 之后 tile 是 2-D（height × width）；发出的
+<code>pto.partition_view</code> 与 <code>target</code> 同 rank，前 <code>(target.rank - 2)</code> 维都填 1（与
+<code>notify</code> 的 <code>one_dims(rank, "1")</code> 模式一致）。这样无论 target 是几维（N ≥ 2），
+2-D 的 tile push 都能落到 peer 切片的内两维上，调用方无需自行 reshape —— 这也
+是用来抓住之前 codegen 对任意 rank 都按 2-D 发 <code>partition_view</code> 的隐藏 bug
+的回归保护。</p>
+<p><code>atomic = AtomicType.kAdd</code> 会在 <code>pto.tstore</code> 上追加
+<code>{atomicType = #pto&lt;atomic_type atomic_add&gt;}</code>，把 push 变成<strong>归约</strong>
+（<code>peer_region += src</code>）而非覆写 —— 即 <code>tile.store</code> split-K 累加的跨 rank 孪生形式，
+也是 all-to-all combine 就地累加各 rank 贡献所需要的。该 attr 仅在 <code>kAdd</code> 时发出，
+因此普通 push 的产物与之前逐字节一致。<code>kAdd</code> 要求 dtype 为
+fp32/bf16/fp16/int32/int16/int8 —— 与 <code>tile.store</code> 强制的硬件允许列表相同 ——
+bf16 在此之上还有 Ascend910-only 限制。</p>
+<p><code>pld.tensor.put</code>（TPUT）<strong>没有</strong> tile 源形式 —— 它的 staging tile 是中转缓冲而非
+数据源。推送计算值是 <code>remote_store</code> 的职责；推送无需装入片上的大块 GM 区域则是
+<code>put</code> 的职责。</p>
+<p>DSL（<code>python/pypto/language/distributed/op/tile_ops.py</code>、<code>.../tensor_ops.py</code>）把
+<code>target</code> / <code>peer</code> / <code>offsets</code> 暴露为位置或关键字参数以提升可读性并支持往返；IR 算子
+保持位置参数,与 <code>tile.store</code> 一致。</p>
+<h3 id="pldtensorputtput"><code>pld.tensor.put</code>（TPUT）<a class="headerlink" href="#pldtensorputtput" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pld.tensor.put(dst, peer, src, *, atomic: int,
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>               chunk_rows: int = 0, chunk_cols: int = 0, pipeline: bool = False) -&gt; Unknown
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>pld.tensor.put(dst, peer, src, dst_offsets, src_offsets, shape,
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>               *, atomic: int, chunk_rows: int = 0, chunk_cols: int = 0, pipeline: bool = False) -&gt; Unknown
+</code></pre></div>
+<p>同步地把本地 <code>src</code> 数据写入 <code>peer</code> rank 的窗口绑定 <code>dst</code> 切片。<code>dst</code> 是 GM
+层级的 <code>DistributedTensor</code> 视图；<code>src</code> 可以是 <code>DistributedTensor</code> 视图,<strong>也
+可以</strong>是普通 <code>Tensor</code> —— TPUT 在源端只需要一段可读的本地 GM 区域,因此 kernel
+可以直接从 host 输入推送,不必先经过窗口缓冲中转。VEC staging tile 由
+<code>ConvertTensorToTileOps</code> 物化为内部 <code>tile.create + pld.tile.put</code>,因此会经过
+PyPTO 的内存分配器,但不出现在 DSL 表面。</p>
+<p>不提供 offsets/shape 时,该操作把完整的本地 <code>src</code> 切片写入完整的 peer <code>dst</code>
+切片。提供 <code>dst_offsets</code>、<code>src_offsets</code> 和 <code>shape</code> 时,传输会缩小到匹配的
+subregion；三者必须一起提供。</p>
+<p><strong>staging tile 分块。</strong> 默认 staging tile 覆盖整个展平后的传输 <code>[rows, cols]</code>
+范围（<code>rows</code> = 前导维之积,<code>cols</code> = 最内维），因此一次传输必须放得进 UB。可选的
+<code>chunk_rows</code> / <code>chunk_cols</code>（<code>0</code> = 全量）把 staging tile 缩成该范围的子块；codegen
+仍让 <code>pto.comm.tput</code> 的 partition view 保持<strong>完整</strong>传输范围,由 pto-isa TPUT 在
+更小的 stage 上做 2D 滑窗。这样单个 <code>put</code> 即可搬运大于 UB 的数据,无需调用方手写
+分块循环。超出范围的 chunk 值会被钳到传输范围内。</p>
+<p><strong>双缓冲（<code>pipeline</code>）。</strong> 设置 <code>pipeline=True</code> 时,
+<code>ConvertTensorToTileOps</code> 会物化<strong>两个</strong>完全相同的 VEC staging tile
+（<code>tput_stage_ping</code> / <code>tput_stage_pong</code>）并作为第二个 <code>stage</code> 操作数一起传给
+<code>pld.tile.put</code>。codegen 随后发出 ping-pong 形式
+<code>pto.comm.tput(dst_pv, src_pv, buf(%ping, %pong) : …)</code>,PTOAS 将其路由到 pto-isa
+的双缓冲 <code>TPUT</code> 重载 —— 它跨两个 tile 把下一个 chunk 的 TLOAD 与上一个 chunk 的
+TSTORE 重叠流水。由于只有传输被切成多个 chunk 时双缓冲才有收益,<code>pipeline</code>
+<strong>要求同时设置 <code>chunk_rows</code> 与 <code>chunk_cols</code></strong>（deducer 与 DSL 都会拒绝缺少完整
+chunk 的 <code>pipeline</code>）。两个 tile 是各自独立的 <code>tile.create</code> 分配,内存分配器会给
+它们不重叠的 UB 地址（满足 pto-isa 对 ping/pong 的要求）。</p>
+<p><strong>动态传输范围。</strong> 传输范围可以是<strong>动态</strong>的 —— 既可以是 subregion 的 <code>shape</code>
+（窗口内一段运行时子范围）,也可以是 full-slice 时 <code>dst</code> / <code>src</code> 窗口
+（<code>DistributedTensorType</code>）本身的维度。pto-isa 在运行时从 partition view 读取
+范围,因此 codegen 发出动态 partition view（<code>&lt;?x…&gt;</code>）并对其分块。动态的展平维
+必须由对应的静态 chunk 约束,因为 VEC staging tile 是静态分配的:动态最内维需要
+<code>chunk_cols</code>,动态前导维需要 <code>chunk_rows</code>。full-slice 时 <code>dst</code> 与 <code>src</code> 的维度
+必须一致 —— 静态维按值比较,动态维按结构（structural）比较。</p>
+<p>Verifier：<code>dst</code> 必须是 <code>DistributedTensorType</code>；<code>src</code> 必须是 <code>TensorType</code> 或
+<code>DistributedTensorType</code>（通过 <code>AsTensorTypeLike</code> 匹配）；<code>peer</code> 必须是
+<code>ScalarType</code>；<code>dst</code> 与 <code>src</code> 必须 element type 相同、rank 相同,且各维都是
+<strong>正（positive）</strong>维度（正性仅对静态维校验；动态维允许,由 chunk 约束）。
+full-slice <code>put</code> 要求 <code>dst</code> / <code>src</code> 形状一致；subregion <code>put</code> 允许完整切片尺寸
+不同,只要显式传输区域不越界（仅校验静态维）；任何动态传输维都需配套静态 chunk
+（见上）。<code>atomic</code> 选择覆盖还是原子加（见 <code>AtomicType</code>）。<code>atomic=Add</code> 还要求目标为
+<code>FP32/BF16/FP16/INT32/INT16/INT8</code>（硬件原子加 dtype——TPUT 与 <code>tile.store</code> 走同一条 store
+流水落盘）；其中 <code>BF16</code> 目标进一步由 <code>AtomicAddDtypeValid</code> 属性校验器限制为 Ascend910（A2/A3）。下降出的
+<code>pld.tile.put</code> verifier 要求 staging tile 在两个
+<strong>静态</strong>维度上都<strong>不超过</strong>展平后的传输范围（可以更小 —— 即一个 chunk —— 但不能
+更大；动态维由 chunk 在运行时约束）。</p>
+<h3 id="pldtensorgettget"><code>pld.tensor.get</code>（TGET）<a class="headerlink" href="#pldtensorgettget" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pld.tensor.get(dst, peer, src, *, chunk_rows: int = 0, chunk_cols: int = 0, pipeline: bool = False) -&gt; Unknown
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>pld.tensor.get(dst, peer, src, dst_offsets, src_offsets, shape,
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>               *, chunk_rows: int = 0, chunk_cols: int = 0, pipeline: bool = False) -&gt; Unknown
+</code></pre></div>
+<p>同步地把 <code>peer</code> rank 的窗口绑定 <code>src</code> 切片读入本地 <code>dst</code>。<code>dst</code> 可以是窗口绑
+定的 <code>DistributedTensor</code> 或普通 <code>Tensor</code>；<code>src</code> 必须是窗口绑定的
+<code>DistributedTensor</code>。VEC staging tile 由 <code>ConvertTensorToTileOps</code> 物化为内部
+<code>tile.create + pld.tile.get</code>,因此会经过 PyPTO 的内存分配器,但不出现在 DSL
+表面。</p>
+<p>不提供 offsets/shape 时,该操作把完整的 peer <code>src</code> 切片读入完整的本地 <code>dst</code>
+切片。提供 <code>dst_offsets</code>、<code>src_offsets</code> 和 <code>shape</code> 时,传输会缩小到匹配的
+subregion；三者必须一起提供。可选的 <code>chunk_rows</code> / <code>chunk_cols</code>（<code>0</code> = 全量）把
+staging tile 缩成展平后传输范围的子块,由 pto-isa TGET 自动分块搬运 —— 与上面
+<code>put</code> 的契约一致,<strong>包括动态传输</strong>（subregion 的 <code>shape</code>,或 full-slice 时
+<code>dst</code> / <code>src</code> 窗口维度）,需配套静态 chunk（动态最内维需 <code>chunk_cols</code>,动态前导维
+需 <code>chunk_rows</code>）。设置 <code>pipeline=True</code> 时,会通过两个 staging
+tile（<code>tget_stage_ping</code> / <code>tget_stage_pong</code>）对分块读做双缓冲,发出
+<code>pto.comm.tget(…, buf(%ping, %pong) : …)</code> 以使用 pto-isa 的 ping-pong <code>TGET</code>
+重载 —— 契约与 <code>put</code> 一致,同样<strong>要求同时设置 <code>chunk_rows</code> 与 <code>chunk_cols</code></strong>。</p>
+<p>Verifier：<code>dst</code> 可以是 <code>DistributedTensorType</code> 或普通 <code>TensorType</code>（通过
+<code>AsTensorTypeLike</code> 匹配）；<code>src</code> 必须是 <code>DistributedTensorType</code>；<code>peer</code> 必须是
+<code>ScalarType</code>；<code>dst</code> 与 <code>src</code> 必须 element type 相同、rank 相同,且各维都是
+<strong>正（positive）</strong>维度（正性仅对静态维校验；动态维允许,由 chunk 约束）。
+full-slice <code>get</code> 要求 <code>dst</code> / <code>src</code> 形状一致；subregion <code>get</code> 允许完整切片尺寸
+不同,只要显式传输区域不越界（仅校验静态维）；任何动态传输维都需配套静态 chunk。
+除 <code>chunk_rows</code> / <code>chunk_cols</code> 外,<code>get</code> 不接受 keyword attributes。</p>
+<h3 id="pldtensorall_to_all_v"><code>pld.tensor.all_to_all_v</code><a class="headerlink" href="#pldtensorall_to_all_v" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pld.tensor.all_to_all_v(
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    input, target, signal, send_counts, recv_counts, *, core_num: int | Scalar[INDEX] = 1
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>) -&gt; DistributedTensorType(target)
+</code></pre></div>
+<p>变长 all-to-all（MPI_Alltoallv）。平面 2D 布局：</p>
+<ul>
+<li><code>input</code> — Tensor 或 DistributedTensor <code>[NR*MAX_RECV, SIZE]</code></li>
+<li><code>target</code> — DistributedTensor <code>[NR*MAX_RECV, SIZE]</code>（窗口即结果）</li>
+<li><code>signal</code> — DistributedTensor INT32 <code>[NR, S]</code>（信用式两轮屏障；可在连续多次调用间复用——初始化一次置零，切勿重置）。接受任意正的编译期常量 <code>S</code>。
+  <code>S</code> 是块感知屏障的每 block 槽位数（RFC #2521 K2）：每个已准入的 block 拥有私有槽位
+  <code>peer * S + block_idx</code>，因此该屏障支持任意不超过 <code>S</code> 的启动宽度。
+  计数不经过 signal——它们从 <code>send_counts</code> 窗口中拉取——因此没有槽位被预留</li>
+<li><code>send_counts</code> — INT32 <code>[NR]</code> 或 <code>[NR, 1]</code>（运行时每目标行数）。在 HOST/CHIP
+builtin 通路上必须是窗口绑定的 <code>DistributedTensor</code>（每个对端通过
+<code>CommRemotePtr</code> 读取本 rank 的条目）；纯 <code>Tensor</code> 仅在 InCore composite
+通路上被接受</li>
+<li><code>recv_counts</code> — DistributedTensor INT32 <code>[NR, 1]</code>（InOut recvcounts）</li>
+</ul>
+<p><code>input</code> 和 <code>target</code> 都以扁平元素算术寻址，因此两者都必须是紧凑行主序视图，且必须是
+两个不同的 buffer。HOST / CHIP builtin 通路支持的负载 dtype 为 <strong>FP32 与 INT8</strong>
+（INT8 是 RFC #2521 A1 规范基准 dtype）。静态可证的违规——非 ND 布局、与紧凑步长不符的 stride 向量、比
+shape 更窄的 <code>valid_shape</code>，或同一个操作数同时充当两种角色——由类型推导直接拒绝。
+但同一块 allocation 上的两个<strong>不同</strong> <code>pld.window()</code> 视图<strong>不会</strong>被拒绝：类型推导在
+构造 Call 时运行，早于 <code>DistributedTensorType::window_buffer_</code> 被绑定。只有 HOST
+通路会拒绝这种情况——它把每个操作数溯源回其 <code>WindowBuffer</code>（见下文）；在 InCore 与
+CHIP 通路上，操作数是以函数参数的形式到达的，没有这样的溯源能力，因此互不相同是
+调用方的义务。</p>
+<p>在托管 CHIP/L2 通路上，于 orchestration 中构建的操作数必须可证明为行主序，否则
+<code>LowerL2TensorCollectives</code> 会拒绝它（证明范围及原因见
+<a href="../passes/44-lower_l2_tensor_collectives/#当前限制">pass 参考</a>）。作为兜底，orchestration
+codegen 在其 <code>rt_submit_aiv_task</code> 之前为每个操作数生成一条 <code>is_contiguous</code> 检查。第一个不连续的
+操作数会锁存 <code>SIMPLER_ERROR_INVALID_ARGS</code> 并给出其名称
+（<code>__builtin_all_to_all_v__fp32: signal must be a contiguous row-major view</code>），
+随后运行时丢弃该次提交。非零视图偏移是允许的——kernel 会加上 <code>start_offset</code>——
+只有非行主序的步长向量会被拒绝。</p>
+<p><code>MAX_RECV = target.shape[0] // NR</code>。降级在运行时读取 <code>send_counts[dest]</code>、钳制到
+<code>[0, MAX_RECV]</code>，并填充接收侧计数向量 <code>recv_counts[src, 0]</code>。builtin 内核
+（HOST 与托管 CHIP/L2 通路）以<strong>拉取</strong>方式完成：每个 rank 先把自身的发送向量
+暂存到自己的 <code>send_counts</code> 窗口，Barrier A 之后每个 rank 用一次标量（非缓存）
+读取从各对端窗口中取出自己所需的<strong>一个字</strong>——无批量传输、无固定宽度要求，
+<code>[NR]</code> INT32 向量就是该窗口需要的全部内容——并在<strong>读取方</strong>做钳制
+（<code>recv_counts[src, 0] = clamp(send_counts_of[src][my_rank], 0, MAX_RECV)</code>）。
+整个交换由<strong>两轮信用屏障</strong>守护：Barrier A（拉取前）证明所有 rank 已暂存计数，
+且都已消费上一次调用的接收窗口；Barrier B（推送后）证明每个对端都已读完本 rank
+的计数并完成推送，方可返回。
+InCore composite 通路先原子清零本地接收计数，并向所有对端宣布就绪。对于每个非自身
+目标，先等待该目标就绪，再通过 <code>pld.system.notify</code>（AtomicAdd）把钳制后的正计数
+发布到其 <code>recv_counts[my_rank, 0]</code>，然后推送载荷。零行目标保留接收方清零后的值，
+无须发布计数或传输载荷。最后通过 <code>Ge(2)</code> 屏障确认交换完成。清零和发布均使用原子更新：标量存储会写回整条缓存行，可能覆盖相邻的
+计数或信号。推送只传输这么多行——传输形状是运行时
+的 <code>[rows, SIZE]</code>，而非编译期容量——因此填充行不会经过链路。调用结束之后接收方用
+<code>recv_counts[src, 0]</code> 识别有效行；其容量槽的其余部分根本不会被写入。窗口内存
+不<em>保证</em>清零，且可能在同一进程内残留，因此这些未触及的字节是未定义的。</p>
+<blockquote>
+<p>[!WARNING]
+<strong>先按 <code>recv_counts</code> 裁剪，再对容量块做算术运算。</strong>
+未触及的尾部是<em>未初始化</em>的，因此可能解码为 <strong>NaN 或 Inf</strong>——而不只是一个
+错误但有限的数值。这是<strong>性质</strong>的改变，而不仅仅是数值的改变：此前的满容量
+推送会把发送方的多余行留在那里，那些始终是有限的 FP32。若代码先在稠密的
+<code>[NR*MAX_RECV, SIZE]</code> 块上做归约或其他运算、<em>之后</em>才用 <code>recv_counts</code> 掩码
+——这正是 MoE dispatch 的自然写法——那么它此前是正确的，现在会把 NaN 传播
+到本来有效的行中。请先掩码，再计算。</p>
+</blockquote>
+<p>钳制是双侧的，其下界在两处都起作用：一是避免负的 <code>send_counts</code> 变成负的传输
+范围；二是由于发布的计数就是同一个钳制后的值，负的 <code>send_counts[dest]</code> 现在
+会发布 <code>recv_counts = 0</code>，而不是那个负数本身。两条路径同步改动，因此在负输入
+下仍然逐字节一致。</p>
+<p>InCore 路径是一个 <code>pld.tile.put</code>，其传输形状为运行时计数，通过静态
+<code>[1, SIZE]</code> 暂存 tile 送入 TPUT 引擎自动分块；PTOAS 接受 <code>pto.comm.tput</code> 上的
+动态 partition-view 维度（<code>TPutOp::verify</code> 传入 <code>AllowDynamicPartitionView</code>），
+且由于暂存 tile 是显式的，不需要 <code>chunk_rows</code> 属性。HOST 路径的内核在入口根据
+运行时 rank 数推导 <code>MAX_RECV</code>（<code>target.shape[0] / nranks</code>），因此始终与实际运行
+的设备数一致。两条路径应用完全相同的双侧钳制和相同的 <code>[rows, SIZE]</code> 传输范围，
+在链路上保持逐字节一致。</p>
+<p><strong>InCore composite</strong>（<code>LowerCompositeOps</code>）：上述原语在芯片内核中被分解为
+<code>pld.tile.put</code> + <code>pld.system.notify</code>/<code>wait</code>。</p>
+<p><code>core_num</code> 是请求的 AIV block 上限 <code>L</code>——它是一个上限，而非承诺：已准入的 block
+数 <code>B</code> 由 entry 的 <code>CalAllToAllVBlocks(NR, L)</code> 给出，即当 <code>L &lt; NR</code> 时就是 <code>L</code> 本身，否则是
+不超过 <code>L</code> 的 <code>NR</code> 的最大倍数。它是真正的动态参数（<code>int | Scalar[INDEX]</code>，与
+<code>pld.tensor.remote_store</code> 的 <code>peer</code> 参数模式一致），因此同一个编译产物可服务任意
+<code>L</code>，无需重新编译：<code>L</code> 与 <code>B</code> 都不会进入 builtin 变体名。</p>
+<p>在 HOST 路径上（RFC #2521 K2），该映射在具化后的入口处应用——入口是唯一的
+<code>L -&gt; B</code> 位置：它由 rank 数与 <code>core_num</code> 推导 <code>B</code>，在提交 AIV 任务<strong>之前</strong>以显式
+运行时参数错误拒绝宽度小于 <code>B</code> 的 signal，并严格启动 <code>B</code> 个 block
+（<code>require_sync_start</code>）。上文按 block 划分的 signal 车道正是为 <code>B &gt; 1</code> 服务。入口还会把
+§13.3 列出的三个量上报给 DFX——每次调用一行 <code>LOG_TIMING</code>，携带 <code>requested_core_num=L
+launched_core_num=B active_lanes=min(B, stride) lanes_per_peer=K</code>（<code>B &lt; NR</code> 的 stride 模式下为 <code>0</code>）以及 rank 数，位于默认日志阈值——
+因此启动宽度可直接从设备日志读出，而无需从数据通路上推断。</p>
+<p>HOST/CHIP 共用的 builtin 在每个 AIV 上使用两个 32 KiB UB 暂存缓冲区
+（共 64 KiB，与载荷 dtype 无关）。大传输通过 TPUT 双缓冲（ping-pong）
+重叠下一块的读取与上一块的写出。能放入单个缓冲区的小传输走单次搬运路径；
+两个缓冲区的有效列数都受实际载荷或尾块长度限制，不会传输未使用的容量。</p>
+<p>已准入的 block 会<strong>划分工作</strong>（RFC #2521 K3）：</p>
+<ul>
+<li><code>B &gt;= NR</code> —— peer × length：每个 peer 有 <code>K = B / NR</code> 个 lane，block <code>idx</code> 拥有
+  <code>(peer, lane) = (idx / K, idx % K)</code>。每个 lane 推送该 peer 有效载荷的一段
+  <strong>连续</strong>子区间（按 <code>ceil</code> 切分，内部边界按 32 字节向上取整——即 RFC 的
+  <code>SplitAligned</code>——因此每个 lane 的 TPUT 都从 32 字节对齐地址开始，仅末段可能参差；
+  绝不按 chunk 交错），因此 <code>K = 1</code> 退化为此前的全区间推送，链路形态
+  （<code>[rows, SIZE]</code> 的扁平 TPUT）保持不变。</li>
+<li><code>B &lt; NR</code> —— 每核多 peer：block <code>idx</code> 拥有 peer <code>idx, idx + B, idx + 2B, …</code>，
+  各自推送完整区间。</li>
+</ul>
+<p>计数仍为两侧截断的 pull，但 pull 由每个 rank 的单一 block 拥有（<code>recv_counts</code>
+是 <code>NR</code> 个相邻 <code>int32</code>，可能跨越一条或多条 64 字节缓存行；将它的写入分散到多个
+block 会触发缓存行写回互相覆盖的缺陷类）。屏障、credit 与内核 ABI 均不变；每个 lane 的
+完成面仍是 <code>AtomicAdd(-2)</code> 的自清零 credit 车道。</p>
+<p>InCore 复合路径只接受编译期的 <code>core_num = 1</code>，其他取值会被直接拒绝，并在诊断
+信息中指明 CHIP 路径。下文的 CHIP/L2 路径接受编译期的 <code>core_num</code>：它在降级时折叠出
+同一个 <code>B = CalAllToAllVBlocks(P, L)</code>，并在 <code>B &gt; 1</code> 时把它作为启动规格
+（<code>core_num=B</code>、<code>sync_start</code>）附加到调用上。该路径暂不支持运行期 <code>core_num</code>——见
+<a href="../passes/44-lower_l2_tensor_collectives/"><code>44-lower_l2_tensor_collectives.md</code></a>。</p>
+<p><strong>CHIP builtin</strong>（<code>LowerL2TensorCollectives</code>）：同样的调用写在下一层——CHIP
+<code>Orchestration</code> 函数体中，而不是 <code>host_orch</code> 中。它会被改写成对合成 AIV kernel 的
+调用，该 kernel 由 HOST 路径使用的<em>同一份</em> builtin 模板渲染而来，因此链路行为完全
+一致，差别只在派发结构：该集合通信成为调用方自身 pipeline 中的一个 AIV task——不按
+设备扇出，也不产生嵌套 L2 dispatch——并通过普通 TensorMap 依赖与前后计算排序。参见
+<a href="../passes/44-lower_l2_tensor_collectives/"><code>44-lower_l2_tensor_collectives.md</code></a>。</p>
+<p><strong>HOST builtin</strong>（<code>LowerHostTensorCollectives</code>）：同样的 5 参数调用，在
+<code>host_orch</code> 函数中发起时，会按设备下降为 <code>builtin.tensor.all_to_all_v</code>——
+一个内核内 TPUT 的 AIV builtin，遵循与 <code>builtin.tensor.all_to_all</code> 相同的模式。
+在这一层，<code>input</code> 与 <code>send_counts</code> 都必须是窗口绑定的 <code>DistributedTensor</code>（比
+composite 的 <code>AsTensorTypeLike</code> 更严格，这是 HOST 派发代码生成强制要求的——
+它只支持窗口绑定或 tile 参数）——五个操作数（<code>input</code>、<code>target</code>、<code>signal</code>、
+<code>send_counts</code>、<code>recv_counts</code>）必须两两解析到不同的窗口分配（任意一对发生别名
+都是跨进程竞争：data 与 data 之间是 TPUT 覆盖，data 与 control 之间是
+notify/count 写入与内核读取竞争，control 与 control 之间是 notify 与 count
+发布竞争）。内核在入口把 <code>MAX_RECV</code> 推导为 <code>target.shape[0] / nranks</code>（运行时
+通信域大小），因此块布局始终与实际运行的设备数一致——不再需要
+<code>signal.shape[0]</code> 与设备数<strong>精确相等</strong>的要求，也不再需要按 <code>MAX_RECV</code> 进行
+variant 混入。暂不支持在 <code>host_orch</code> 的 <code>for</code>/<code>while</code> 循环内调用——这是编译器的
+限制（动态重复调用需要循环携带的窗口生命周期管理，本编译器尚未建模），而不是
+信号本身的性质：信用屏障可跨顺序调用复用，InCore 调用支持 rank 间一致执行的循环。</p>
+<h3 id="pldtensorallreduce"><code>pld.tensor.allreduce</code><a class="headerlink" href="#pldtensorallreduce" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pld.tensor.allreduce(src, *, op: ReduceOp = ReduceOp.Sum, mode: str = "mesh", core_num: int = 1) -&gt; DistributedTensorType(src)
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>pld.tensor.allreduce(src, signal, *, op: ReduceOp = ReduceOp.Sum, mode: str = "mesh", core_num: int = 1) -&gt; DistributedTensorType(src)
+</code></pre></div>
+<p>完全有效的 packed mesh 目标会被视为一个逻辑 <code>[1, N]</code> 线性流，并按最大
+16 KiB 的 UB 块处理。若静态已知的 <code>N</code> 小于该预算，物理块宽度会收缩到能够
+覆盖 <code>N</code> 的最小 32-byte 对齐宽度；更大或动态的输入仍使用最大块宽。最后一块保持所选物理宽度不变，同时携带
+<code>valid_shape=[1, min(chunk, N-offset)]</code>，因此任意元素数量都不会越界读写。</p>
+<p>对于 mesh 降级，如果 packed ND 目标的 partial <code>TensorView.valid_shape</code> 能通过折叠
+leading dimensions 表示为单个 2D 矩形，且静态有界的物理 tile 可放入一个 16-KiB
+chunk，Pass 会保留该元数据，并沿用单矩形路径只归约这个矩形。符号型有效范围会在
+源 tensor 的物理矩形能放入预算时回退使用该物理矩形；过大的 partial 矩形、strided 目标、DN partial view
+和无法按该方式表示的 partial 区域会被明确拒绝。</p>
+<p>任何在降级后仍为符号表达式的目标范围或 partial-valid 范围，都必须在 kernel 中
+通过标量参数、循环变量或物理 Tensor shape 参数获得运行时绑定；仅出现在类型元数据
+中的符号会在 PTO codegen 阶段被拒绝。完全动态的物理目标维度由该 Tensor 参数绑定。</p>
+<p>对所有参与 rank 的窗口绑定 <code>src</code> 切片做原地 all-reduce，并返回与 <code>src</code>
+相同的类型。<code>mode</code> 关键字选择降级算法：</p>
+<ul>
+<li><strong><code>"mesh"</code>（默认）</strong> — 全对全直接交换，O(P) 个 HCCL 窗口。信号 shape
+  <code>[NR, 1]</code>（每 rank 一个槽位）。ready 屏障（generation 1）之后进入 chunk
+  循环；每个 chunk 执行 <code>remote_load+accumulate</code>，再对本调用局部的
+  generation 做屏障，最后才 store-back，从而避免写后读 (WAR) 竞态。自清理
+  尾声随后把本次调用的总信用数减回每个 cell（参见
+  <a href="#屏障-信号协议">屏障-信号协议</a>），因此调用完成后 signal 恢复为全零。</li>
+<li><strong><code>"ring"</code></strong> — NCCL 风格的分块 reduce-scatter + allgather 调度，
+  O(1) 个 HCCL 窗口。信号 shape <code>[2 * (NR − 1), NR]</code>（每轮 ring 一行，
+  每 rank 一个槽位）。packed ND 目标会被视为逻辑 <code>[1, SIZE]</code> 线性流；
+  partial valid box 必须是连续的 row-major 前缀。降级会保留完整的物理
+  <code>[1, product(target.shape)]</code> 视图，并把逻辑前缀记录为
+  <code>TensorView.valid_shape=[1, product(target.valid_shape)]</code>。
+  FP32 使用均衡的 <code>floor(i * SIZE / NR)</code> 边界；FP16 会把每个内部边界向上
+  对齐到 16 个元素（32 字节）并限制在 <code>SIZE</code> 内，因此每个非空 segment 都从
+  MTE 安全地址开始，同时不改变用户可见的 packed 布局。很短的输入仍允许空
+  segment。每个 segment 再按最大 16 KiB 的物理 subchunk 处理；FP16 尾块只把
+  remote load 的物理读取范围向上对齐到 32 字节，并在归约或写回前恢复逻辑
+  <code>valid_shape</code>。每个 subchunk 在 store-back 前都使用本调用局部的 ready
+  和 read-complete generation 做屏障，从而避免写后读 (WAR) 竞态。自清理
+  尾声随后把本次调用的总信用数从 signal 的每一行中减去。</li>
+</ul>
+<p>host-orchestrator 用户代码可以省略 <code>signal</code>，包括在 <code>for</code> / <code>while</code>
+循环内；
+<a href="../passes/49-synthesize_allreduce_signals/"><code>SynthesizeAllReduceSignals</code></a> 阶段会为该 call 插入 private INT32 signal window，
+语义 shape 为 <code>[world_size, core_num]</code>（仅 mesh 模式 — <code>mode="ring"</code> 必须显式传入
+signal）。该阶段会先插入 standalone <code>world_size = pld.world_size()</code> binding，
+再用该变量构造 buffer size 和 window shape。自清理协议（参见
+<a href="#屏障-信号协议">屏障-信号协议</a>）使每次调用都是无状态循环，
+因此 <code>for</code> / <code>while</code> 循环内的调用与其他集合通信一样受支持。显式 <code>signal</code>
+仍然是 InCore lowering 和内部测试使用的形态。通信域物化会把该 signal buffer
+保留在与 <code>src</code> 相同的 comm-domain 中，即使它没有传给用户自定义
+chip kernel。InCore mesh、InCore ring 和 host builtin mesh 路径均支持
+FP16、FP32，以及任意正元素数量下的 <code>ReduceOp.Sum</code>、<code>Max</code>、<code>Min</code> 和 <code>Prod</code>。
+唯一的例外是 <strong>host builtin ring</strong>（<code>mode="ring"</code> 降级为
+<code>builtin.tensor.allreduce_ring</code>），目前只支持 <code>ReduceOp.Sum</code> 配合
+<code>dtype=FP32</code> —— 该路径尚不支持 <code>Max</code>/<code>Min</code>/<code>Prod</code> 和 FP16。InCore lowering
+使用受 UB 上限约束的分块，host builtin 使用 256 元素分块。InCore mesh 和 ring 只把 FP16 remote
+尾块的物理范围向上对齐到 32 字节；host builtin 会把 FP16 和 FP32 的 ragged load
+范围都对齐到 32 字节。两者都保留逻辑 valid shape。host builtin 接受 rank-1
+<code>[world_size]</code> 或 rank-2 <code>[world_size, signal_stride]</code> signal。Ring 模式
+（<code>mode="ring"</code>）在 host orchestrator 中降级为 <code>builtin.tensor.allreduce_ring</code>，
+要求显式 rank-2 <code>[2 * (NR - 1) + 1, NR]</code> INT32 signal（额外增加一行用于返回屏障）。</p>
+<h4 id="host-allreducecore_num">HOST 多核 AllReduce（<code>core_num</code>）<a class="headerlink" href="#host-allreducecore_num" title="Permanent link">&para;</a></h4>
+<p><code>core_num</code> 表示<strong>每个 rank</strong> 上一次 HOST <code>pld.tensor.allreduce</code> 分发使用多少个
+AIV block。它不改变任务层级：<code>device=r</code> 仍然选择卡，调用仍然为每个 rank 降级为
+一个 builtin orchestration task，只是该 task 现在启动一个包含 <code>core_num</code> 个
+block 的同步 SPMD grid。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">pld</span><span class="o">.</span><span class="n">tensor</span><span class="o">.</span><span class="n">allreduce</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="n">pld</span><span class="o">.</span><span class="n">ReduceOp</span><span class="o">.</span><span class="n">Sum</span><span class="p">,</span> <span class="n">core_num</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取值</td>
+<td>编译期正整数，默认 <code>1</code>（与既有行为一致）</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>仅 mesh —— <code>mode="ring"</code> 要求 <code>core_num == 1</code></td>
+</tr>
+<tr>
+<td>容量</td>
+<td>不超过 backend 的 AIV 核数（经 <code>rt_submit_aiv_task</code> 提交，一个 block 对应一个 AIV 核）</td>
+</tr>
+<tr>
+<td>InCore</td>
+<td>必须保持 <code>1</code>。InCore collective 是单 block 的；位于多 block <code>pl.spmd</code> launch 中的会被 <code>LowerCompositeOps</code> 拒绝。位于 launch wrapper 函数体（被 launch 的 kernel 之外）的集合通信无论宽度为何（包括 <code>1</code>）都会被拒绝，因为 codegen 只发出 wrapper 的内层调用</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Signal 布局。</strong> signal 是 peer-major、lane 连续的
+<code>[world_size, signal_stride]</code> 矩阵，且 <code>signal_stride &gt;= core_num</code>。block <code>b</code> 在
+<code>signal_base + peer * signal_stride + b</code> 上等待，并在
+<code>signal_base + my_rank * signal_stride + b</code> 上通知 peer <code>p</code>，因此每个
+<code>(peer, block)</code> 组合拥有一个独立计数器。rank-1 <code>[world_size]</code> signal（stride 为
+1）仅在 <code>core_num == 1</code> 时有效。自动合成的 signal 恰好是
+<code>[world_size, core_num]</code>；显式 signal 可以更宽。</p>
+<p><strong>Kernel 切分。</strong> block 以 block-cyclic 方式拥有 256 元素 tile：block <code>b</code> 处理
+tile <code>b, b + C, b + 2C, ...</code>（<code>C</code> 为启动的 block 数），因此任意两个 block 不会
+触碰同一个 chunk。每个 block 执行一次 ready barrier，然后每个 chunk 执行一次
+read-done barrier。该 per-chunk barrier 必须保持在 store <strong>之前</strong>：否则某个 rank
+可能在另一个 rank 上对应的 block 完成 remote load 之前就覆盖了自己的源 chunk。
+没有数据的 block 仍会执行 ready barrier，从而保持跨 rank 对称，也允许
+<code>core_num</code> 超过 chunk 数量。索引达到或超过 <code>signal_stride</code> 的 block 没有可用
+lane，会直接退出而不参与 barrier；由于各 rank 的 <code>signal_stride</code> 一致，所有 rank
+退出的是同一批 block，协议依然对称。</p>
+<p><strong>为什么用一个 SPMD grid 而不是 <code>pl.parallel</code>。</strong> <code>pl.parallel(N)</code> 会产生 <code>N</code>
+个独立 task，每个都有自己的 TaskId 和调度生命周期，对这种原地集合通信并不安全：
+不同 rank 可能以不同顺序调度 chunk task，因此等待另一 rank 对应 chunk 的 task
+可能死锁；而且共享 InOut window 上保守的依赖分析往往会把它们串行化。单个 SPMD
+grid 避免了这两个问题 —— <code>require_sync_start</code> 让所有 block 一起准入，
+<code>block_idx</code> 在每个 rank 上给出确定且互相匹配的划分。它是单卡准入保证而非跨 rank
+的全局同时启动；跨 rank 的启动偏差由 ready barrier 吸收。</p>
+<h3 id="pldtensorallgather"><code>pld.tensor.allgather</code><a class="headerlink" href="#pldtensorallgather" title="Permanent link">&para;</a></h3>
+<p><code>engine=pld.CommEngine.CCU</code> 支持 Ascend950 CHIP BF16 allgather 的域内注册代码生成：输入窗口
+<code>[1, N]</code>、目标 <code>[NR, N]</code>、INT32 signal <code>[NR, 1]</code>，完整连续 ND 静态正尺寸，
+2–64 个 rank，直线调用序列。所有窗口必须属于同一通信域，输入和目标不得别名。
+单次调用的窗口必须同域，CHIP 可使用多个域；运行时执行等待 simpler 域绑定 ABI v2。
+默认参数保留 HOST/InCore 实现。详见 <a href="../passes/44-lower_l2_tensor_collectives/#ccu-allgather">CCU lowering 与源码 ABI</a>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pld.tensor.allgather(local_data, target, signal, *, engine=pld.CommEngine.Default) -&gt; DistributedTensorType(target)
+</code></pre></div>
+<p>从每个 rank 收集一个 <code>[1, SIZE]</code> 本地分块到窗口绑定的 <code>target</code> 并返回它——即<strong>窗口即结果</strong>
+（window-as-result）形式。与 <code>allreduce</code> 不同，<code>target</code> 不是本 rank 的切片：它是完整的
+聚合矩阵，因此其首个维度是 rank 数，末维度是一个分块。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>local_data : Tensor[[1, SIZE]]                 -- 本 rank 的分块
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a> target    : DistributedTensor[[NR, SIZE]]     -- 聚合结果
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a> signal    : DistributedTensor[[NR, 1]] INT32
+</code></pre></div>
+<p><strong>形状约定。</strong> 推导器按结构（而非编译期常量）比较 <code>target.shape[1]</code> 与
+<code>local_data.shape[1]</code>，因此两侧共享的符号是可接受的——运行时分块宽度亦然。轨道的
+<code>[TP, width * D]</code> 形式因此合法；<code>[TP * width, D]</code> 则不然，会在 IR 构造阶段以
+<em>"target SIZE must equal input SIZE"</em> 被拒绝。</p>
+<p><strong>下降（Lowering）。</strong> 基于推送：每个对端一次 <code>pld.tile.put</code>，把本 rank 的分块写入
+该对端 <code>target</code> 的第 <code>my_rank</code> 行，随后一次屏障，再是自清除的收尾。没有任何拉取。
+中转暂存块被限制在一个 16 KiB 分块内，传输由 <code>pld.tile.put</code> 自身分块，因此 composite
+不产生自己的分块循环，运行时范围的分块方式与静态范围完全一致（分块规则见
+<a href="#pldtensorallreduce"><code>pld.tensor.allreduce</code></a>）。任何符号范围都必须由内核标量、循环
+变量或物理张量形状参数在运行时绑定；仅类型元数据的符号会在 PTO codegen 阶段被拒绝。</p>
+<p><strong>类型约定。</strong> 推导器由两条执行路径共用，因此接受两者所需的形式：<code>local_data</code>
+可以是普通 <code>Tensor</code> <strong>或</strong> <code>DistributedTensor</code>（HOST builtin 经 <code>[1, SIZE]</code> 的
+<code>DistributedTensor</code> 暂存窗口提交；InCore 传入普通分块）；<code>target</code> 必须是窗口绑定的
+<code>DistributedTensor</code>，形状 <code>[NR, SIZE]</code>；<code>signal</code> 可以是 <strong><code>[NR]</code> 或 <code>[NR, 1]</code></strong>
+的 INT32；且 <code>local_data</code> 与 <code>target</code> 必须是不同缓冲区——让二者别名会造成跨进程
+数据竞争。</p>
+<p>InCore 下降在一点上比推导器更严格：其屏障按 rank 索引一格，因此要求 <code>signal</code>
+为二维 <code>[NR, 1]</code>（<code>ValidateMeshSignalShape</code>）。所以 <code>[NR, 1]</code> 同时满足两条路径，
+而一维 <code>[NR]</code> 仅适用于 HOST。为 ring <code>allreduce</code> 设计的信号（<code>[2*(NR-1), NR]</code>）
+在两条路径上都不能与本集合通信算子共用，应给它独立的窗口。</p>
+<h3 id="pldtensorreduce_scatter"><code>pld.tensor.reduce_scatter</code><a class="headerlink" href="#pldtensorreduce_scatter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pld.tensor.reduce_scatter(target, signal, *, op: ReduceOp = ReduceOp.Sum,
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>                          core_num: int = 1) -&gt; DistributedTensorType(target)
+</code></pre></div>
+<p><code>target</code> 形状为 <code>[NR, SIZE]</code>，每个 rank 在调用前暂存全部 <code>NR</code> 个 chunk；调用后 rank <code>r</code> 的行 <code>[r, 0:SIZE]</code> 持有所有 rank 上 chunk <code>r</code> 的逐元素归约结果（按 <code>ReduceOp</code> 取 Sum/Max/Min/Prod）。在 HOST 路径上，signal 可以是 rank-1 <code>[NR]</code>（仅当 <code>core_num == 1</code>）或 rank-2 <code>[NR, signal_stride]</code>（第二维为常量且 <code>signal_stride &gt;= core_num</code>）；InCore 路径要求 <code>[NR, 1]</code>。</p>
+<p>对于 HOST 调用，<code>core_num</code> 选择 reduce-scatter builtin 使用的 AIV block 数（HOST 多核 launch，与 allreduce 一致）。它必须是正的编译期 int，且不超过所配置 backend 的 AIV 核数；builtin 以 <code>require_sync_start</code> 提交，因此超额 launch 会在准入前被拒绝，而不是挂死。InCore 调用必须保持 <code>core_num == 1</code>；位于多 block <code>pl.spmd</code> launch 中的 InCore collective 会被 <code>LowerCompositeOps</code> 在编译期拒绝。多核请使用 HOST <code>core_num</code> 路径或 managed CHIP/L2 rail。</p>
+<p>该行按不超过 16 KiB 的 UB chunk 遍历。静态且按 32 字节对齐的 <code>SIZE</code> 能放进一个 chunk 时沿用单 tile 路径（ready 屏障、peer 循环、post-reduce 屏障、store、尾声）；更大的 <code>SIZE</code>、未按 32 字节对齐的 <code>SIZE</code> 或符号化 <code>SIZE</code> 走分块路径：一个 ready 屏障，随后每个 chunk 在 generation <code>2 + chunk_index</code> 上做一次自己的读完成屏障，末尾不整齐的 chunk 以 <code>valid_shape = min(chunk_cols, SIZE - offset)</code> 承载。两种路径都用自清理尾声恢复 signal（见<a href="#屏障-信号协议">屏障-信号协议</a>），因此同一个 signal 可用于连续调用。</p>
+<p>分块是让大 <code>SIZE</code>、未对齐 <code>SIZE</code> 或符号化 <code>SIZE</code> 得以表达的前提：单 tile 形式会把整行分配成一个 VEC tile，真实负载下会超出 VEC 预算，且行字节宽度不是 32 字节对齐时会被 PTOAS 拒绝。因此，小于一个 chunk 但未按 32 字节对齐的静态 <code>SIZE</code> 也走分块路径：它把物理 chunk 宽度向上取整到对齐范围，并用 <code>valid_shape</code> 保留逻辑宽度。符号化 <code>SIZE</code> 必须由 kernel 标量、循环变量或物理 tensor 形状参数在运行时绑定。</p>
+<h3 id="pldsystemnotifytnotify"><code>pld.system.notify</code>（TNOTIFY）<a class="headerlink" href="#pldsystemnotifytnotify" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pld.system.notify(target, peer, offsets, value, *, op: int) -&gt; Unknown
+</code></pre></div>
+<p>把 <code>value</code> 写入 <code>peer</code> rank 的 <code>target</code> 信号槽位（一个窗口绑定 <code>DistributedTensor</code>,
+通常是一维 INT32 "信号矩阵"）。<code>op</code> 选择原子加还是 set（见 <code>NotifyOp</code>）。</p>
+<p>Verifier：<code>target</code> 必须是 <code>DistributedTensorType</code>；<code>peer</code> 与 <code>value</code> 必须是
+<code>ScalarType</code>；<code>offsets</code> 必须是 rank 等于 target rank 的 <code>MakeTuple</code>。</p>
+<h3 id="pldsystemwaittwait"><code>pld.system.wait</code>（TWAIT）<a class="headerlink" href="#pldsystemwaittwait" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pld.system.wait(signal, offsets, expected, *, cmp: int) -&gt; Unknown
+</code></pre></div>
+<p>阻塞直到本 rank 自身的 <code>signal</code> 信号槽位相对 <code>expected</code> 满足 <code>cmp</code> 谓词
+（见 <code>WaitCmp</code>）。</p>
+<p>Verifier：<code>signal</code> 必须是 <code>DistributedTensorType</code>；<code>expected</code> 必须是
+<code>ScalarType</code>；<code>offsets</code> 必须是 rank 等于 signal rank 的 <code>MakeTuple</code>。</p>
+<h3 id="pldsystemdefer_waitsimpler"><code>pld.system.defer_wait</code>（Simpler 延迟完成）<a class="headerlink" href="#pldsystemdefer_waitsimpler" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>pld.system.defer_wait(signal, offsets, expected, *, cmp: int) -&gt; Unknown
+</code></pre></div>
+<p>把本地 counter 条件注册后立即返回，不发出 <code>pto.comm.twait</code>。waiter kernel 可以结束并
+释放物理 AIV，但 Simpler 会延迟这个普通 TaskId 的完成，直到所有条件就绪；kernel
+不会被恢复。</p>
+<p>当前实现只接受直接作为参数传入、绑定 window 的 INT32 <code>DistributedTensor</code>，采用 ND/DN
+寻址，offset 与 threshold 为整数/index，且仅支持 <code>WaitCmp::kGe</code>。slice/view/SSA alias、
+NZ layout 与零维 signal 都会被拒绝。storage 是 INT32，但按无符号 <code>&gt;=</code> 轮询；threshold
+和发布值必须在 <code>[0, INT32_MAX]</code> 内单调前进，<code>-1</code> 会呈现为 <code>UINT32_MAX</code> 并错误满足。
+每个 task 最多注册 64 个条件；scheduler 同时最多跟踪 64 个延迟 task，这是另一限制。</p>
+<p>Scope outliner 要求 waiter 是专用、顶层、单 block 的 pure-AIV <code>pl.at(CORE_GROUP)</code>，
+不能带 predicate 或 <code>allow_early_resolve=True</code>。registration 之间可执行纯标量
+bookkeeping/control flow；一旦开始 registration，不能再执行 <code>tensor.read</code>、payload/cache
+操作或其他通信。跨分支合并或跨循环迭代传递的标量同属 bookkeeping —— <code>ConvertToSSA</code>
+为它们插入的 phi / iter_arg yield 会被接受；不注册任何条件的循环也允许存在，且无需静态
+可知的 trip count。没有 continuation 的末端 waiter 可以 fire-and-forget，无需捕获 TaskId。
+未标记而直接从 <code>@pl.jit.incore</code> / AIV 使用仍会被拒绝，因为它绕过了已验证的 single-block
+task launch 与 runtime <code>AsyncCtx</code> 契约。以编程方式构造且携带内部 waiter marker 的 IR，只有
+在完整 waiter body 与 orchestration call-site 契约重新验证通过后才会被接受。</p>
+<p>Continuation 继续使用普通 <code>deps=[wait_tid]</code>，不引入第二种依赖类型。Simpler 在 counter
+就绪前扣留普通 TaskId fanout，之后正常派发 consumer 并执行标准 task-start cache
+invalidation。producer 仍必须先让 payload 可见再发布 signal；waiter 也必须禁止 early
+resolve，避免 consumer 在 readiness 之前被取得。</p>
+<p>Codegen 把经过检查、展平的 offset 与原始 dispatch arguments 传给 wrapper adapter；
+adapter 取得 <code>AsyncCtx</code>、注册 counter <code>CompletionToken</code>，并 flush 注册或错误状态。旧的
+<code>pld.system.wait</code> / <code>pto.comm.twait</code> 路径保持不变。完整编程契约与示例见
+<a href="../../user/distributed/02-primitives/#延迟完成释放物理核保留逻辑任务">分布式原语指南</a>。</p>
+<h2 id="codegen">共享 codegen 基础设施<a class="headerlink" href="#codegen" title="Permanent link">&para;</a></h2>
+<p>底层 RMA 与同步算子经由 <code>src/backend/ascend/pto_ops_distributed.cpp</code> 和
+<code>src/codegen/pto/pto_codegen.cpp</code> 中的 PTO codegen 辅助函数下降。共享的可复用部件
+—— 使每个算子的下降都不携带专门的 peer 算术 —— 如下：</p>
+<table>
+<thead>
+<tr>
+<th>辅助函数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PTOCodegen::EmitCommRemoteOffsetInline</code></td>
+<td>在调用者自身的 <code>func.func</code> 内<strong>内联</strong>发出 <code>CommContext</code> 读取与字节到元素的除法,把 <code>(ctx, peer)</code> 转为 peer 窗口切片的元素偏移。不再发出模块级辅助函数：cube+vector 混合 kernel 组是同一个 MLIR module（同时含 AIC 与 AIV 函数）,而不带 <code>pto.kernel_kind</code> 的辅助函数会让 PTOAS 的分段包装把其带返回值的 <code>return</code> 留在 <code>__DAV_VEC__</code> 保护之外</td>
+</tr>
+<tr>
+<td><code>EmitCommRemoteView</code></td>
+<td>在调用点发出内联 peer 偏移 + <code>addptr</code> + <code>make_tensor_view</code>,得到 peer 寻址的视图（被 <code>remote_load</code>、<code>get</code> 的 <code>src</code> 和 <code>put</code> 的 <code>dst</code> 使用）</td>
+</tr>
+<tr>
+<td><code>EmitPartitionViewPTO</code></td>
+<td>用给定 offsets/sizes 把 tensor view 包成全切片 <code>partition_view</code>（被每个算子的本地与 peer 操作数使用）</td>
+</tr>
+<tr>
+<td><code>ResolveDistTensorBinding</code></td>
+<td>把 <code>DistributedTensor</code> 实参解析为其 codegen 绑定（类型 + 窗口变量）</td>
+</tr>
+<tr>
+<td><code>AsTensorTypeLike</code></td>
+<td>kind-trait 向下转换,在统一读取视图 element/shape 信息处同时接受 <code>TensorType</code> 与 <code>DistributedTensorType</code></td>
+</tr>
+</tbody>
+</table>
+<p>本地与远程的拆分是有意的：<em>本地</em> PTO 操作数（如 <code>get</code> 的 <code>dst</code>、<code>put</code> 的
+<code>src</code>、<code>wait</code> 的 <code>signal</code>）复用 <code>EmitMakeTensorViews</code> 已创建的 tensor view,无
+peer 算术；而<em>远程</em>操作数
+（如 <code>remote_load</code> 的 <code>target</code>、<code>get</code> 的 <code>src</code>、<code>put</code> 的 <code>dst</code>）则经由
+<code>EmitCommRemoteView</code>。<code>defer_wait</code> 同样是本地操作，但其 adapter 接收直接参数 base
+与经过检查、展平后的逻辑 element offset，而不是 PTO tensor view。</p>
+<h2 id="_3">流水线集成<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>通信域与其槽位分配由
+<a href="../passes/50-materialize_comm_domain_scopes/"><code>MaterializeCommDomainScopes</code></a> pass 完成。该 pass 将每个
+host_orch 函数体包裹进嵌套的 <code>CommDomainScopeStmt</code> 节点（按推断出的通信域逐层嵌套），并产生运行时据以
+绑定物理缓冲的按窗口 <code>WindowBuffer</code> 记录。
+分布式 codegen 将每个槽位的物理分配向上取整到 64 字节，并对补齐后的大小求和作为通信域窗口大小。
+<code>CommBufferSpec.count</code> 和 <code>DistributedTensor</code> 的 shape 保留逻辑范围。这使独立槽位位于不同的 A2/A3 数据缓存行：
+标量写入后的 DCCI 会写回整条 64 字节缓存行，不应覆盖相邻 signal 槽位的 credit。
+该补齐同时满足 32 字节远端传输的对齐和尾部空间要求。
+随后 <a href="../passes/51-lower_host_tensor_collectives/"><code>LowerHostTensorCollectives</code></a> 会在最终
+<code>Simplify</code> 之前把 host-level tensor collectives 降为内部 builtin chip dispatch。</p>
+<h2 id="_4">测试<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>IR / parser</strong>：<code>tests/ut/ir/parser/test_remote_load.py</code>、
+  <code>tests/ut/ir/parser/test_remote_store.py</code>、<code>test_system_ops.py</code>、
+  <code>test_get_op.py</code>、<code>test_put_op.py</code>,以及
+  <code>tests/ut/ir/test_distributed_ops.py</code> 中的 negative verifier 覆盖。</li>
+<li><strong>Codegen</strong>：<code>tests/ut/codegen/distributed/test_distributed_pto_codegen.py</code>。</li>
+<li><strong>端到端（ST）</strong>：<code>tests/st/distributed/test_l3_allreduce.py</code>（mesh allreduce；
+  动态秩维 <code>NR = pl.dynamic("NR")</code>；默认 <strong>P=2</strong>，任意四卡跑 <strong>P=4</strong>，例如
+  <code>--device=0,1,2,3</code> 或 <code>--device=0-3</code>）、<code>test_l3_allgather.py</code>、
+  <code>test_l3_reduce_scatter.py</code>、<code>test_l3_broadcast.py</code>（三者同样采用动态 NR，
+  P=2/P=4）、<code>test_l3_tensor_allreduce_intrinsic.py</code>、
+  <code>test_l3_tensor_allreduce_ring_intrinsic.py</code>、
+  <code>test_l3_tensor_allgather_runtime_width.py</code>（运行时范围的 composite allgather：
+  一次编译在三种不同范围上执行）、
+  <code>test_l3_tensor_reduce_scatter_intrinsic.py</code>、
+  <code>test_l3_tensor_reduce_scatter_chunked.py</code>、
+  <code>test_l3_tensor_reduce_scatter_runtime_size.py</code>（一次编译在运行时范围 1001 / 12288 / 12289 上执行）、
+  <code>test_l3_allreduce_ring.py</code>（手写 ring RS+AG）、
+  <code>test_l3_host_tensor_allreduce.py</code>、<code>test_l3_host_tensor_allreduce_ring.py</code>、
+  <code>test_l3_ep_dispatch_combine.py</code>、<code>test_l3_notify_wait.py</code>、
+  <code>test_l3_tensor_all_to_all_v_intrinsic.py</code>（InCore composite）、
+  <code>test_l3_host_tensor_all_to_all_v.py</code>（HOST builtin）、
+  <code>test_l2_tensor_all_to_all_v.py</code>（CHIP builtin），以及
+  <code>tests/st/distributed/</code> 下其他 L3 ST。<strong>Put/Get 端到端权威契约</strong> 已启用：
+  <code>test_l3_put.py</code>（环形覆写、行偏移 put、原子加 put、分块/流水 transfer ✅）、
+  <code>test_l3_get.py</code>（环形读、行偏移 get ✅）、以及 <code>test_l3_remote_store.py</code>
+  （tile 级子视图 push ✅，以及 tensor 级<em>计算值</em> push ✅）。Deferred completion 由
+  <code>test_l3_deferred_completion.py</code> 覆盖：A2/A3 AIV 饱和与退核、counter 已就绪时的
+  注册复用、A5 跨 rank 正确性、持久窗口单调 epoch，以及普通 TaskId 依赖门控。
+  其他通信 ST 采用由 notify/wait 和集体 ST 建立的
+  <code>pld.system.notify</code> / <code>pld.system.wait</code> 握手模式。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../runtime/kernel-mode/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Torch eager kernel 执行">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Torch eager kernel 执行
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../distributed_async/" class="md-footer__link md-footer__link--next" aria-label="下一页: 异步传输校验（Async Transfer Validation）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                异步传输校验（Async Transfer Validation）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; PyPTO Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/hw-native-sys/pypto" target="_blank" rel="noopener" title="PyPTO on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  <script>window.PyPTOTheme.connectMaterial();</script>
+
+  </body>
+</html>
