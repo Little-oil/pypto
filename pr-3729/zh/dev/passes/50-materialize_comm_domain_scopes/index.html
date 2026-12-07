@@ -8787,13 +8787,13 @@ alloc / view / dispatch 点在此时仍然可见。放在较晚阶段还能让�
 <p>异步句柄校验在此处看到的是降级后的循环体。例如，在只迭代一次的流水线循环外提交 GET、在循环内移交事件，展开后对应一次提交和一次移交，可以通过校验。</p>
 <h2 id="_6">参考<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
-<li>实现：<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/src/ir/transforms/materialize_comm_domain_scopes_pass.cpp">src/ir/transforms/materialize_comm_domain_scopes_pass.cpp</a></li>
-<li>头文件：<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/transforms/passes.h">include/pypto/ir/transforms/passes.h</a></li>
-<li>Schema：<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/program.h">include/pypto/ir/program.h</a>
+<li>实现：<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/src/ir/transforms/materialize_comm_domain_scopes_pass.cpp">src/ir/transforms/materialize_comm_domain_scopes_pass.cpp</a></li>
+<li>头文件：<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/include/pypto/ir/transforms/passes.h">include/pypto/ir/transforms/passes.h</a></li>
+<li>Schema：<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/include/pypto/ir/program.h">include/pypto/ir/program.h</a>
   定义了 <code>WindowBuffer</code> 与 comm-domain scope。</li>
-<li>DSL：<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.alloc_window_buffer</code></a>、
-  <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.window</code></a>、
-  <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/language/distributed/op/system_ops.py"><code>pld.system.world_size</code></a>。</li>
+<li>DSL：<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.alloc_window_buffer</code></a>、
+  <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.window</code></a>、
+  <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/language/distributed/op/system_ops.py"><code>pld.system.world_size</code></a>。</li>
 </ul>
 <h2 id="host-ddr">Host DDR 窗口<a class="headerlink" href="#host-ddr" title="Permanent link">&para;</a></h2>
 <p><code>pld.alloc_window_buffer(size, memory_source="host")</code> 选择 Host DDR 存储；

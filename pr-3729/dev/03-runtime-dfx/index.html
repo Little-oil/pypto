@@ -8666,7 +8666,7 @@ compatibility. They emit <code>DeprecationWarning</code>; new code should use
 <code>backend_type</code> and <code>execution_mode</code>. See the <a href="../08-entry-points/#legacy-platform-examples">target mapping</a>.</p>
 </blockquote>
 <p>PyPTO exposes Simpler's five runtime diagnostic sub-features as independent
-toggles on <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py"><code>RunConfig</code></a>. Each
+toggles on <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py"><code>RunConfig</code></a>. Each
 toggle maps to a field on Simpler's <code>CallConfig</code> and to the matching pytest
 flag in <code>tests/st/conftest.py</code>. Field names match Simpler's; the former
 <code>enable_l2_swimlane</code> / <code>--enable-l2-swimlane</code> spellings still work and are
@@ -9089,47 +9089,47 @@ this hint at the end of every scope-stats-enabled run.</p>
 <tbody>
 <tr>
 <td><code>RunConfig</code> field declarations</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>RunConfig</code> dataclass + <code>any_dfx_enabled()</code></td>
 </tr>
 <tr>
 <td><code>CallConfig</code> plumbing</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/device_runner.py">device_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/device_runner.py">device_runner.py</a></td>
 <td><code>_execute_on_device(..., enable_*, output_prefix)</code></td>
 </tr>
 <tr>
 <td>Pipeline bundle</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>DfxOptions</code> dataclass + <code>RunConfig.dfx_options()</code></td>
 </tr>
 <tr>
 <td>Per-flag post-run dispatch</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>_collect_dfx_artifacts</code></td>
 </tr>
 <tr>
 <td>Kernel-name map synthesis</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>_write_name_map</code></td>
 </tr>
 <tr>
 <td>L3 per-dispatch program marker</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
 <td><code>_record_dispatch_program</code> / <code>_read_dispatch_program</code></td>
 </tr>
 <tr>
 <td>L3 per-dispatch swimlane conversion</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
 <td><code>_collect_l3_swimlane</code> / <code>_write_dispatch_name_map</code></td>
 </tr>
 <tr>
 <td>pytest entry</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/tests/st/conftest.py">tests/st/conftest.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/tests/st/conftest.py">tests/st/conftest.py</a></td>
 <td><code>pytest_addoption</code></td>
 </tr>
 <tr>
 <td>Harness pipeline ctx</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/tests/st/harness/core/test_runner.py">tests/st/harness/core/test_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/tests/st/harness/core/test_runner.py">tests/st/harness/core/test_runner.py</a></td>
 <td><code>start_pipeline(..., enable_*)</code></td>
 </tr>
 </tbody>

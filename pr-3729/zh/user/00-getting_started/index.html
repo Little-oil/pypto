@@ -8884,7 +8884,7 @@ platform、runtime 和 device ids。多程序模式下 <code>rt(*args)</code> �
 (目标程序有歧义)——一律用 <code>rt.run(...)</code>。worker 常驻的 <code>DeviceTensor</code>
 (如 KV cache)在两个程序的多次 dispatch 之间始终有效。</p>
 <p>可运行的端到端示例见
-<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>。</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistributedWorker</span><span class="p">,</span> <span class="n">RunConfig</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">RunConfig</span><span class="p">(</span><span class="n">platform</span><span class="o">=</span><span class="s2">"a2a3"</span><span class="p">,</span> <span class="n">distributed_config</span><span class="o">=</span><span class="n">dc</span><span class="p">)</span>

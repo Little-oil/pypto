@@ -8506,7 +8506,7 @@ explicit-stride unblocked NZ view is rejected rather than passed through.</p>
 </ul>
 <p>For ND, the formula reduces to the standard row-major packed strides.</p>
 <h2 id="stride-formulas">Stride Formulas<a class="headerlink" href="#stride-formulas" title="Permanent link">&para;</a></h2>
-<p>See <code>BuildLogicalStridesFromLayout</code> in <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>.</p>
+<p>See <code>BuildLogicalStridesFromLayout</code> in <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -8537,7 +8537,7 @@ explicit-stride unblocked NZ view is rejected rather than passed through.</p>
 <ul>
 <li><a href="../34-canonicalize_io_order/"><code>CanonicalizeIOOrder</code></a> — runs immediately before; produces the program state the materialization consumes</li>
 <li><a href="../38-init_memref/"><code>InitMemRef</code></a> — first downstream consumer that depends on explicit stride</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> — the helpers (<code>BuildLogicalStridesFromLayout</code>, <code>CheckCanonicalView</code>, <code>CanonicalizeView</code>)</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> — the helpers (<code>BuildLogicalStridesFromLayout</code>, <code>CheckCanonicalView</code>, <code>CanonicalizeView</code>)</li>
 <li>RFC <a href="https://github.com/hw-native-sys/pypto/issues/1300">#1300</a> — Self-consistent IR TensorType layout representation</li>
 </ul>
 

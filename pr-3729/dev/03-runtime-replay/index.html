@@ -8325,7 +8325,7 @@ documented in <a href="../03-runtime-dfx/">Runtime DFX Flags</a>.</p>
 <p>To re-run a previously compiled <code>build_output/&lt;jit_dir&gt;/</code> after editing
 one or more kernel cpp files — typically to verify a hand-tuned change
 under PMU / swimlane / args-dump — use the debug-only
-<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
+<a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
 module. An L2 build reuses the same dispatch path as a normal
 <code>compiled(...)</code> call; an L3 build is dispatched through a
 <code>DistributedCompiledProgram</code> rebuilt from the directory. Either way DFX

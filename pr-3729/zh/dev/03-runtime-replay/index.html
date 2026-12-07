@@ -8326,7 +8326,7 @@
 <a href="../03-runtime-dfx/">运行时 DFX 开关</a>。</p>
 <p>需要在改完 kernel cpp 之后重新跑一遍编译产物（典型场景：手调 kernel
 后用 PMU / swimlane / args-dump 验证修改是否正确），使用 debug 专用
-的 <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
+的 <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
 模块。L2 构建复用与普通 <code>compiled(...)</code> 派发相同的路径，L3 构建则经由从目录重建的
 <code>DistributedCompiledProgram</code> 派发。两者的 DFX 开关行为完全一致。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime.debug</span><span class="w"> </span><span class="kn">import</span> <span class="n">replay</span>

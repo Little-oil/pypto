@@ -8421,7 +8421,7 @@
 这些调用会发出 <code>DeprecationWarning</code>；新代码应使用 <code>backend_type</code> 和
 <code>execution_mode</code>。参见<a href="../08-entry-points/#迁移旧-platform-示例">目标映射</a>。</p>
 </blockquote>
-<p>PyPTO 通过 <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py"><code>RunConfig</code></a> 上的三个可选
+<p>PyPTO 通过 <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/runner.py"><code>RunConfig</code></a> 上的三个可选
 覆盖项暴露 Simpler 的单任务 ring 尺寸配置。它们让你在单次派发中为运行时的
 单任务 ring 资源设置尺寸，而无需改动已编译产物或任何全局状态。该能力同时适用于
 L2 单 chip 路径（<code>compiled(...)</code> / <code>CompiledProgram.from_dir(...)</code> / <code>ChipWorker.run()</code>）和 L3 分布式路径
@@ -8567,7 +8567,7 @@ list 形式，如 <code>ring_task_window=[256, 128, 64, 0]</code>——是<stron
   <code>CallConfig</code> 定义。</li>
 <li>Worker API 示例：<code>runtime/examples/workers/{l2,l3}/per_task_runtime_env/</code>。</li>
 <li>接受单次派发 <code>RunConfig</code> 的 L3 派发入口：
-  <a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py"><code>distributed_runner.py</code></a>
+  <a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/python/pypto/runtime/distributed_runner.py"><code>distributed_runner.py</code></a>
   中的 <code>DistributedWorker.run</code>，以及会抵达该模块的
   <code>DistributedCompiledProgram.__call__</code>。</li>
 <li>同一 <code>RunConfig</code> 上正交的运行时诊断特性：

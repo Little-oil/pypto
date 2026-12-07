@@ -8837,7 +8837,7 @@ through the public JIT and PTOAS LLVM export. Opt-in device acceptance lives in
 partial active sets, ballot bit 31, signed reductions, shuffle subgroups and
 untouched inactive outputs. Compile-only tests do not establish device execution.</p>
 <h3 id="stable-routing-indices-and-composed-scan">Stable routing indices and composed scan<a class="headerlink" href="#stable-routing-indices-and-composed-scan" title="Permanent link">&para;</a></h3>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/examples/advanced/04_simt_compaction.py"><code>examples/advanced/04_simt_compaction.py</code></a>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/examples/advanced/04_simt_compaction.py"><code>examples/advanced/04_simt_compaction.py</code></a>
 compacts nonzero INT32 flags into ordered input indices, independently within
 each of two warps. For flags <code>[0, 1, 0, -1, ...]</code>, the first output row starts
 with <code>[1, 3]</code> and its count is <code>2</code>. Each row has capacity 32; cells after its
@@ -8861,7 +8861,7 @@ prefix sum of warp counts and a scatter; this example does not provide global
 compaction, cross-AIV synchronization, or complete dispatch/combine. The scan is
 a composition of existing operations, not a new native instruction.</p>
 <h3 id="tilesimt-mixed-row-updates">Tile/SIMT mixed row updates<a class="headerlink" href="#tilesimt-mixed-row-updates" title="Permanent link">&para;</a></h3>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/examples/advanced/06_simt_row_update.py"><code>examples/advanced/06_simt_row_update.py</code></a>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/ca06e952b095977d6760a6f29eca232125fc8f3b/examples/advanced/06_simt_row_update.py"><code>examples/advanced/06_simt_row_update.py</code></a>
 compares two ways to update a <code>[8, 64]</code> FP32 Tile with eight per-row coefficients.
 For each row, columns below the runtime <code>valid</code> use <code>(src + 1) * scale</code>; the
 remaining columns retain the seed. A Tile consumer adds 2 to all elements and
