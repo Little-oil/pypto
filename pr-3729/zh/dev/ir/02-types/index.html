@@ -9102,7 +9102,7 @@ orchestrator / InCore 形参的类型注解，用来切片由 <code>CommDomainSc
 它的存在让跨 rank op 的 verifier（后续 milestone 引入）可以静态拒绝普通的
 <code>Tensor</code> 实参 —— <code>As&lt;TensorType&gt;</code> <strong>不会</strong>匹配 <code>DistributedTensorType</code>
 （精确 <code>ObjectKind</code> 匹配语义，见
-<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>），跨 rank op 用
+<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>），跨 rank op 用
 <code>As&lt;DistributedTensorType&gt;</code> 派生。</p>
 <p>DSL 形式是 <code>pld.DistributedTensor[[shape], dtype]</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pypto.language.distributed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pld</span>
@@ -9126,7 +9126,7 @@ op 所绑定的 <code>ir.WindowBuffer</code>（<code>Var</code> 子类）上。�
 <code>DistributedTensor</code> 上。</p>
 <p><strong>在 window 上做本地计算。</strong> 在 InCore scope 内，一个 window 切片<em>就是</em>本 rank 的
 本地 GM，因此普通 tensor op 可以像读写任何 GM tensor 一样读写它。这些 op 用
-<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a>（同时匹配两种
+<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a>（同时匹配两种
 kind）而不是精确匹配的 <code>As&lt;TensorType&gt;</code> 来匹配操作数。结果类型取决于该 op 产生的
 是 window 的<em>视图</em>还是<em>新数据</em>：</p>
 <table>
@@ -9225,7 +9225,7 @@ codegen 之间统一为单一可机械读取的形式：</p>
 使用原生 tile DMA 时，<code>pl.load</code>、<code>pl.store</code> 和 <code>pl.gather_row</code> 要求编译器能证明物理内轴的步长为 1。ND 的内轴是最后一维，DN 的内轴是倒数第二维。
 <code>pl.gather_row(..., transpose=True)</code> 生成的 DN 描述符沿用源窗口调整后的基址，并交换物理步长。转置后的内轴对应源窗口的最后一维。</p>
 <p>Packed canonical 公式（<code>BuildLogicalStridesFromLayout</code>，见
-<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>）：</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>）：</p>
 <table>
 <thead>
 <tr>

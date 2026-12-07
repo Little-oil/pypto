@@ -8592,12 +8592,12 @@ resource lifetime and verification boundaries.</p>
 <tr>
 <td><code>ir.compile</code></td>
 <td>compile driver</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/ir/compile.py"><code>ir/compile.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/ir/compile.py"><code>ir/compile.py</code></a></td>
 </tr>
 <tr>
 <td><code>JITFunction.compile</code></td>
 <td>specialize + driver</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/jit/decorator.py"><code>jit/decorator.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/jit/decorator.py"><code>jit/decorator.py</code></a></td>
 </tr>
 <tr>
 <td><code>JITFunction.lower</code></td>
@@ -8607,7 +8607,7 @@ resource lifetime and verification boundaries.</p>
 <tr>
 <td><code>device_runner._compile_and_assemble</code></td>
 <td>assembly</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>device_runner._compile_single_kernel</code> / <code>_compile_single_orchestration</code></td>
@@ -8617,7 +8617,7 @@ resource lifetime and verification boundaries.</p>
 <tr>
 <td><code>KernelCompiler.compile_incore</code></td>
 <td>ptoas invocation</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/kernel_compiler.py"><code>runtime/kernel_compiler.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/kernel_compiler.py"><code>runtime/kernel_compiler.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -8649,43 +8649,43 @@ and tests should take the three names from <code>pypto.ir</code>.</p>
 <td><code>CompiledProgram.__call__</code></td>
 <td>artifact</td>
 <td>artifact handle</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
 </tr>
 <tr>
 <td><code>Worker.run</code> / <code>ChipWorker.run</code> / <code>DistributedWorker.run</code></td>
 <td>execute</td>
 <td>artifact + worker</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/worker.py"><code>runtime/worker.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/worker.py"><code>runtime/worker.py</code></a></td>
 </tr>
 <tr>
 <td><code>CompiledProgram.from_dir</code> / <code>DistributedCompiledProgram.from_dir</code></td>
 <td>artifact</td>
 <td>output directory</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
 </tr>
 <tr>
 <td><code>runtime.execute_compiled</code> <em>(deprecated)</em></td>
 <td>execute</td>
 <td>output directory</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py"><code>runtime/runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py"><code>runtime/runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>execute_distributed_compiled</code> <em>(deprecated)</em></td>
 <td>execute</td>
 <td>output directory</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/distributed_runner.py"><code>runtime/distributed_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py"><code>runtime/distributed_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>device_runner._execute_on_device</code></td>
 <td>assembly</td>
 <td>assembled binaries</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>execute_artifact_dir</code> / <code>execute_batch_manifest</code></td>
 <td>CLI</td>
 <td>output directory</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/execute_artifact.py"><code>runtime/execute_artifact.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/execute_artifact.py"><code>runtime/execute_artifact.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -8965,7 +8965,7 @@ at a time, that was true of exactly one of them:</p>
 </tbody>
 </table>
 <p>The one real cycle is gone. The parameter metadata moved to
-<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/ir/param_info.py"><code>ir/param_info.py</code></a>, a leaf that imports
+<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/ir/param_info.py"><code>ir/param_info.py</code></a>, a leaf that imports
 nothing from <code>pypto.runtime</code>, and the replay-script writer reads it there;
 <code>compiled_program</code> re-exports the names, so nothing else moved. A unit test pins
 the leaf, because pulling one runtime import into it restores the cycle.</p>

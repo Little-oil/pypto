@@ -9050,7 +9050,7 @@ The startup message always directs you to check the current checkout; an image's
 environment, set <code>PYPTO_PLATFORM=a2a3</code> or <code>PYPTO_PLATFORM=a5</code> explicitly. An unknown
 tag produces setup guidance instead of guessing a model target.</p>
 <h3 id="updating-the-source-and-rebuilding">Updating the source and rebuilding<a class="headerlink" href="#updating-the-source-and-rebuilding" title="Permanent link">&para;</a></h3>
-<p>The maintained helpers are in <a href="https://github.com/hw-native-sys/pypto/tree/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/docker/scripts"><code>docker/scripts/</code></a>. Images
+<p>The maintained helpers are in <a href="https://github.com/hw-native-sys/pypto/tree/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/docker/scripts"><code>docker/scripts/</code></a>. Images
 rebuilt from this Dockerfile install them under <code>/opt/pypto/bin</code>, which remains visible
 when a bind mount covers <code>/workspace</code>. Existing published images may still have the old
 updater only in their bundled checkout; use the repository copy below in those images.</p>
@@ -9222,7 +9222,7 @@ writes and optional Git index refreshes during read-only checks.
 When the primary PyPTO checkout has <code>.claude/skills/testing/testing.env</code>, the launcher
 mounts that file read-only at its original path too, preserving the machine's job limits.</p>
 <h3 id="maintaining-published-images-in-ci">Maintaining published images in CI<a class="headerlink" href="#maintaining-published-images-in-ci" title="Permanent link">&para;</a></h3>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/docker/images.json"><code>docker/images.json</code></a> is the maintenance entrypoint.
+<p><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/docker/images.json"><code>docker/images.json</code></a> is the maintenance entrypoint.
 Start a build manually from <strong>Actions → Maintain Development Images → Run workflow</strong>.
 Each run checks the configuration and runs offline script tests. In <code>hw-native-sys/pypto</code>,
 it then builds each enabled image and validates it with doctor, single-card decode, and a

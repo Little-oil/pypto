@@ -8668,7 +8668,7 @@
 <code>execution_mode</code>。参见<a href="../08-entry-points/#迁移旧-platform-示例">目标映射</a>。</p>
 </blockquote>
 <p>PyPTO 将 Simpler 的五项运行时诊断子功能以独立开关的形式暴露在
-<a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py"><code>RunConfig</code></a> 上。每个开关都映射到
+<a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py"><code>RunConfig</code></a> 上。每个开关都映射到
 Simpler 的 <code>CallConfig</code> 字段，以及 <code>tests/st/conftest.py</code> 中对应的 pytest
 flag。字段名与 Simpler 保持一致；旧拼写 <code>enable_l2_swimlane</code> /
 <code>--enable-l2-swimlane</code> 仍可用，见<a href="#已弃用别名">已弃用别名</a>。</p>
@@ -9052,47 +9052,47 @@ tensormap 峰值：</p>
 <tbody>
 <tr>
 <td><code>RunConfig</code> 字段定义</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>RunConfig</code> dataclass + <code>any_dfx_enabled()</code></td>
 </tr>
 <tr>
 <td><code>CallConfig</code> 透传</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/device_runner.py">device_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/device_runner.py">device_runner.py</a></td>
 <td><code>_execute_on_device(..., enable_*, output_prefix)</code></td>
 </tr>
 <tr>
 <td>流水线打包</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>DfxOptions</code> dataclass + <code>RunConfig.dfx_options()</code></td>
 </tr>
 <tr>
 <td>按 flag 后处理分发</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>_collect_dfx_artifacts</code></td>
 </tr>
 <tr>
 <td>kernel 名称映射合成</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/runner.py">runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/runner.py">runner.py</a></td>
 <td><code>_write_name_map</code></td>
 </tr>
 <tr>
 <td>L3 每次 dispatch 的 program 标记</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
 <td><code>_record_dispatch_program</code> / <code>_read_dispatch_program</code></td>
 </tr>
 <tr>
 <td>L3 每次 dispatch 的泳道转换</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/python/pypto/runtime/distributed_runner.py">distributed_runner.py</a></td>
 <td><code>_collect_l3_swimlane</code> / <code>_write_dispatch_name_map</code></td>
 </tr>
 <tr>
 <td>pytest 入口</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/tests/st/conftest.py">tests/st/conftest.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/tests/st/conftest.py">tests/st/conftest.py</a></td>
 <td><code>pytest_addoption</code></td>
 </tr>
 <tr>
 <td>Harness 流水线上下文</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/7ff58c1475f5d2dd69238b4bc1ca158e3cda19a0/tests/st/harness/core/test_runner.py">tests/st/harness/core/test_runner.py</a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/8f52b5d9c6919594c3e317ea37f2b24c4f4ca84b/tests/st/harness/core/test_runner.py">tests/st/harness/core/test_runner.py</a></td>
 <td><code>start_pipeline(..., enable_*)</code></td>
 </tr>
 </tbody>
