@@ -8390,7 +8390,7 @@ compiler, including diagnostics (<code>Warning</code>, <code>PerfHint</code>) �
 each level.</p>
 <h3 id="levels">Levels<a class="headerlink" href="#levels" title="Permanent link">&para;</a></h3>
 <p><code>LogLevel</code> is a coarse enum exposed in
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/pypto_core/logging.pyi">python/pypto/pypto_core/logging.pyi</a>:</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/pypto_core/logging.pyi">python/pypto/pypto_core/logging.pyi</a>:</p>
 <table>
 <thead>
 <tr>
@@ -8472,7 +8472,7 @@ inside <code>Worker.init()</code>) simpler's C++ runtime. Everything emitted whi
 launching kernels, waiting on tasks, or tearing down the worker flows
 through here.</p>
 <p>The user-facing entry point lives in
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a>:</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">configure_log</span><span class="p">,</span> <span class="n">log_level</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">configure_log</span><span class="p">(</span><span class="s2">"timing"</span><span class="p">)</span>            <span class="c1"># stable performance markers, but no INFO chatter</span>
@@ -8481,7 +8481,7 @@ through here.</p>
 <h3 id="levels_1">Levels<a class="headerlink" href="#levels_1" title="Permanent link">&para;</a></h3>
 <p>The runtime logger has a dedicated timing tier that PyPTO's C++ enum does not.
 The canonical table lives in
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a>
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a>
 and <code>pypto.runtime.configure_log()</code> delegates parsing there:</p>
 <table>
 <thead>
@@ -8549,7 +8549,7 @@ visible while ordinary INFO and DEBUG traffic stays silent.</p>
 </tbody>
 </table>
 <p>The band mapping used by <code>sync_pypto=True</code>
-(<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/log_config.py">log_config.py</a>):</p>
+(<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/log_config.py">log_config.py</a>):</p>
 <table>
 <thead>
 <tr>
@@ -8616,7 +8616,7 @@ Python:</p>
 env bootstrap chose.</p>
 <h2 id="3-pytest-options-testsst">3. pytest options (<code>tests/st/</code>)<a class="headerlink" href="#3-pytest-options-testsst" title="Permanent link">&para;</a></h2>
 <p>The integration-test harness exposes both subsystems as CLI options
-(<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/tests/st/conftest.py">tests/st/conftest.py</a>).</p>
+(<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/tests/st/conftest.py">tests/st/conftest.py</a>).</p>
 <table>
 <thead>
 <tr>
@@ -8706,8 +8706,8 @@ through their <code>ThreadPoolExecutor(initializer=...)</code>.</p>
 <ul>
 <li><a href="../passes/92-diagnostics/">passes/92-diagnostics.md</a> — what each
   diagnostic phase emits at INFO / WARN, and the perf-hint file output</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a> — the canonical implementation</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a> — simpler's level table</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a> — the canonical implementation</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a> — simpler's level table</li>
 </ul>
 
 

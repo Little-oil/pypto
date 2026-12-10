@@ -8471,7 +8471,7 @@ SIMT 测试相同环境开关控制的 <code>build</code>/<code>persistent</code
 <p><code>pl.while_</code> 使用 <code>for</code> 语法，但其目标全部是循环携带值 (loop-carried values)，没有归纳变量。赋值形式的 <code>pl.yield_</code> 左值定义循环后的输出，包括零次迭代的结果。循环体中遮蔽进入前的别名和已折叠 shape；仅当名称不是该循环的输出时，才恢复外层绑定。JIT 和 parser 共用 yield 归属规则：嵌套条件分支或真实循环中的 yield 属于对应结构。运行时作用域（<code>pl.scope</code> / <code>pl.manual_scope</code>）和 <code>pl.split_aiv</code> 是透明包装。A5 回归验证条件分支的 yield 不会替换外层标量别名。</p>
 <h2 id="_5">路由索引压缩验收<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p><code>tests/st/runtime/vpto/test_simt_collectives_onboard.py</code> 的 <code>test_simt_compaction</code>
-验证公开示例 <a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/examples/advanced/04_simt_compaction.py"><code>04_simt_compaction.py</code></a>。
+验证公开示例 <a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/examples/advanced/04_simt_compaction.py"><code>04_simt_compaction.py</code></a>。
 Ballot 和 shuffle scan 两种实现共用独立 CPU 参考，检查稳定索引、计数及排他排名。
 七种标志模式和九种有效长度 (0/1/17/31/32/33/47/63/64) 共计 126 项 A5 检查，
 覆盖空/满选择、bit 31、warp 独立性、负数标志及未写输出尾部。</p>
@@ -8494,7 +8494,7 @@ Ballot 和 shuffle scan 两种实现共用独立 CPU 参考，检查稳定索引
 设备总耗时包含编排、launch 和 GM 访问，既不等于独立指令延迟，
 也不是与 Tile/SIMD 的比较；下方混合行更新验收提供独立的 Tile/SIMD 对照。</p>
 <h2 id="_6">混合行更新验收<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/examples/advanced/06_simt_row_update.py"><code>06_simt_row_update.py</code></a>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/examples/advanced/06_simt_row_update.py"><code>06_simt_row_update.py</code></a>
 比较 Tile → SIMT → Tile 与 Tile 广播乘法 → 掩码 SIMD → Tile。
 两者均处理 <code>[8, 64]</code> FP32 数据和八个行系数，返回向量消费者处理后的更新 Tile，
 并保留旧 Tile 快照。系数行满足 32 字节对齐，不添加手工同步调用。</p>
@@ -8561,7 +8561,7 @@ JIT 单元测试 <code>test_public_math_native_compile</code> 覆盖原生 LLVM 
 与 PTOAS 对象文件生成路径一致；保留指令、同步和其他属性。
 若清理后属性组为空，则同时移除该组及其引用，因为 LLVM 不接受空属性组。</p>
 <h2 id="gm">带跨度 GM 窗口与启动边界验收<a class="headerlink" href="#gm" title="Permanent link">&para;</a></h2>
-<p>公开的<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/examples/advanced/07_simt_strided_copy.py">带步长拷贝示例</a>
+<p>公开的<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/examples/advanced/07_simt_strided_copy.py">带步长拷贝示例</a>
 向 AIV helper 传入三个 <code>[8, 256]</code> 窗口：行跨度为 288 的 FP32 输入、跨度为 320 的
 FP32 输出，以及跨度为 352 的 INT32 线程标签。三个窗口的行、列原点均非零。
 <code>OptimizeOrchTensors</code> 将这些物理步长传播到 AIV 的只读及可写参数，SIMT 特化随后

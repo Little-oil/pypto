@@ -8801,7 +8801,7 @@ must agree on platform, runtime, and device ids. In multi-program mode the
 <code>rt.run(...)</code>. A worker-resident <code>DeviceTensor</code> (e.g. the KV cache) stays valid
 across dispatches from either program.</p>
 <p>A runnable end-to-end skeleton is in
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>.</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistributedWorker</span><span class="p">,</span> <span class="n">RunConfig</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">RunConfig</span><span class="p">(</span><span class="n">platform</span><span class="o">=</span><span class="s2">"a2a3"</span><span class="p">,</span> <span class="n">distributed_config</span><span class="o">=</span><span class="n">dc</span><span class="p">)</span>

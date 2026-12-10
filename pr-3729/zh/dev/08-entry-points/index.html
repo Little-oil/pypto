@@ -8445,12 +8445,12 @@
 <tr>
 <td><code>ir.compile</code></td>
 <td>编译驱动</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/ir/compile.py"><code>ir/compile.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/ir/compile.py"><code>ir/compile.py</code></a></td>
 </tr>
 <tr>
 <td><code>JITFunction.compile</code></td>
 <td>特化 + 驱动</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/jit/decorator.py"><code>jit/decorator.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/jit/decorator.py"><code>jit/decorator.py</code></a></td>
 </tr>
 <tr>
 <td><code>JITFunction.lower</code></td>
@@ -8460,7 +8460,7 @@
 <tr>
 <td><code>device_runner._compile_and_assemble</code></td>
 <td>装配</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>device_runner._compile_single_kernel</code> / <code>_compile_single_orchestration</code></td>
@@ -8470,7 +8470,7 @@
 <tr>
 <td><code>KernelCompiler.compile_incore</code></td>
 <td>调用 ptoas</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/kernel_compiler.py"><code>runtime/kernel_compiler.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/kernel_compiler.py"><code>runtime/kernel_compiler.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -8499,43 +8499,43 @@
 <td><code>CompiledProgram.__call__</code></td>
 <td>产物</td>
 <td>产物句柄</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
 </tr>
 <tr>
 <td><code>Worker.run</code> / <code>ChipWorker.run</code> / <code>DistributedWorker.run</code></td>
 <td>执行</td>
 <td>产物 + worker</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/worker.py"><code>runtime/worker.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/worker.py"><code>runtime/worker.py</code></a></td>
 </tr>
 <tr>
 <td><code>CompiledProgram.from_dir</code> / <code>DistributedCompiledProgram.from_dir</code></td>
 <td>产物</td>
 <td>产物目录</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/ir/compiled_program.py"><code>ir/compiled_program.py</code></a></td>
 </tr>
 <tr>
 <td><code>runtime.execute_compiled</code>（已弃用）</td>
 <td>执行</td>
 <td>产物目录</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/runner.py"><code>runtime/runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/runner.py"><code>runtime/runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>execute_distributed_compiled</code>（已弃用）</td>
 <td>执行</td>
 <td>产物目录</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/distributed_runner.py"><code>runtime/distributed_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/distributed_runner.py"><code>runtime/distributed_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>device_runner._execute_on_device</code></td>
 <td>装配</td>
 <td>已装配的二进制</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/device_runner.py"><code>runtime/device_runner.py</code></a></td>
 </tr>
 <tr>
 <td><code>execute_artifact_dir</code> / <code>execute_batch_manifest</code></td>
 <td>CLI</td>
 <td>产物目录</td>
-<td><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/runtime/execute_artifact.py"><code>runtime/execute_artifact.py</code></a></td>
+<td><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/runtime/execute_artifact.py"><code>runtime/execute_artifact.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -8790,7 +8790,7 @@ CLI 兼容路径、缓存 key 与 Simpler SDK 调用继续使用内部规范平�
 </tbody>
 </table>
 <p>那唯一的真环已经消除。参数元数据移到了
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/ir/param_info.py"><code>ir/param_info.py</code></a> —— 一个不从
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/ir/param_info.py"><code>ir/param_info.py</code></a> —— 一个不从
 <code>pypto.runtime</code> 导入任何东西的叶子模块 —— 重放脚本生成器改从那里读；
 <code>compiled_program</code> 重新导出这些名字，所以别处什么都不用动。有一个单测把这个叶子性质
 钉住，因为往里拉进任何一个 runtime 导入都会让环回来。</p>

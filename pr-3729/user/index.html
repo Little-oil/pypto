@@ -8060,7 +8060,7 @@
 
 <h1 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h1>
 <h2 id="environment-setup">Environment setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h2>
-<p>Follow <a href="01-installation/">Installation</a> to set up PyPTO and PyTorch. From the repository root, run <code>python -m pip install -e ".[dev]"</code> to install pytest and pytest-forked. The simulator test also needs ptoas and the Simpler runtime matching your checkout. See the <a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/tests/st/README.md">system test guide</a> for prerequisites or <a href="04-dev-container/">Development container</a> for preconfigured images.</p>
+<p>Follow <a href="01-installation/">Installation</a> to set up PyPTO and PyTorch. From the repository root, run <code>python -m pip install -e ".[dev]"</code> to install pytest and pytest-forked. The simulator test also needs ptoas and the Simpler runtime matching your checkout. Check that <code>g++-15 --version</code> works in your shell. The simulator uses this compiler to build the kernel. See the <a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/tests/st/README.md">system test guide</a> for prerequisites or <a href="04-dev-container/">Development container</a> for preconfigured images.</p>
 <h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
 <p>With the environment ready, <a href="first-test/">run your first test</a> to compile and execute vector addition on the A2/A3 simulator and check the result against PyTorch.</p>
 

@@ -8045,7 +8045,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-v<span class="w"> </span>--forked<span class="w"> </span>--platform<span class="o">=</span>a2a3sim<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>tests/st/examples/00_hello_world/test_hello_world.py::test_hello_world_add
 </code></pre></div>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/tests/st/examples/00_hello_world/test_hello_world.py">测试用例</a>创建两个 128 × 128 的 FP32 输入张量，分别填入 2 和 3，并将输出张量初始化为零。<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/examples/beginner/01_hello_world.py">加法 kernel</a> 用 <code>pl.load</code> 读入两个 tile，经 <code>pl.add</code> 相加，再用 <code>pl.store</code> 写回输出。</p>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/tests/st/examples/00_hello_world/test_hello_world.py">测试用例</a>创建两个 128 × 128 的 FP32 输入张量，分别填入 2 和 3，并将输出张量初始化为零。<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/examples/beginner/01_hello_world.py">加法 kernel</a> 用 <code>pl.load</code> 读入两个 tile，经 <code>pl.add</code> 相加，再用 <code>pl.store</code> 写回输出。</p>
 <p>测试框架编译并执行 kernel，再将输出与 PyTorch 的 <code>a + b</code> 比较。预期每个元素都是 5，pytest 摘要显示 <code>1 passed</code>。</p>
 
 

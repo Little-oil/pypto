@@ -8642,7 +8642,7 @@ release, survivor replay and subsequent eager reuse. Unit tests additionally
 cover queued callbacks, model-address reuse, failed retention, cleanup retry and
 unchanged graph methods. CPU tests do not establish hardware qualification.</p>
 <h2 id="call-metadata-and-ownership">Call metadata and ownership<a class="headerlink" href="#call-metadata-and-ownership" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/torch/interop.py"><code>CallSignature</code></a> retains the shared immutable
+<p><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/torch/interop.py"><code>CallSignature</code></a> retains the shared immutable
 <code>ir.param_info.ParamInfo</code> signature. <code>describe_call(args)</code> uses
 <code>bind_complete_args</code>, so every Out/InOut parameter must be supplied before any
 framework-context query. Return aliases are tensor indices in the complete

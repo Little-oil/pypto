@@ -8567,7 +8567,7 @@ scalar 快照、独立 model 释放、其余 graph 继续 replay，以及随后�
 单测还覆盖排队回调、model 地址复用、retention 失败、清理重试和 graph 方法保持原样。
 CPU 测试不能代表硬件验证。</p>
 <h2 id="_3">调用元数据与所有权<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/python/pypto/torch/interop.py"><code>CallSignature</code></a> 持有共享的不可变
+<p><a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/python/pypto/torch/interop.py"><code>CallSignature</code></a> 持有共享的不可变
 <code>ir.param_info.ParamInfo</code> 签名。<code>describe_call(args)</code> 复用 <code>bind_complete_args</code>，
 所有 Out/InOut 参数必须在查询框架上下文前完整传入。返回别名（return alias）使用
 完整参数列表中的 Tensor 索引，不能指向 Scalar 或不存在的参数。</p>

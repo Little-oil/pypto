@@ -8062,7 +8062,7 @@
 
 <h1 id="_1">入门教程<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="_2">环境准备<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>按<a href="01-installation/">安装指南</a>配置 PyPTO 和 PyTorch。从源码安装时，在仓库根目录执行 <code>python -m pip install -e ".[dev]"</code>，安装 pytest 和 pytest-forked。运行下一节的模拟器测试还需要与当前源码匹配的 ptoas 和 Simpler 运行时，具体要求见<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/tests/st/README.md">系统测试说明</a>。使用预配置镜像时，参见<a href="04-dev-container/">开发容器</a>。</p>
+<p>按<a href="01-installation/">安装指南</a>配置 PyPTO 和 PyTorch。从源码安装时，在仓库根目录执行 <code>python -m pip install -e ".[dev]"</code>，安装 pytest 和 pytest-forked。运行下一节的模拟器测试还需要与当前源码匹配的 ptoas 和 Simpler 运行时，并确保在终端可以执行 <code>g++-15 --version</code>。模拟器使用这个编译器生成计算内核。具体要求见<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/tests/st/README.md">系统测试说明</a>。使用预配置镜像时，参见<a href="04-dev-container/">开发容器</a>。</p>
 <h2 id="_3">快速上手<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>环境就绪后，跟随<a href="first-test/">运行第一个测试用例</a>，在 A2/A3 模拟器上编译并运行向量加法，用 PyTorch 核对结果。</p>
 

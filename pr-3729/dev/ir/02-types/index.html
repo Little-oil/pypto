@@ -9013,7 +9013,7 @@ that slice a HCCL window buffer carved by a CommDomainScopeStmt. It exists so cr
 verifiers (introduced in later milestones) can reject plain <code>Tensor</code>
 arguments — <code>As&lt;TensorType&gt;</code> does NOT match a <code>DistributedTensorType</code>
 (precise <code>ObjectKind</code> semantics; see
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>). Use
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/.claude/rules/ir-kind-traits.md">ir-kind-traits.md</a>). Use
 <code>As&lt;DistributedTensorType&gt;</code> to dispatch on the distributed variant.</p>
 <p>The DSL surface is <code>pld.DistributedTensor[[shape], dtype]</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pypto.language.distributed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pld</span>
@@ -9039,7 +9039,7 @@ on <code>DistributedTensor</code>.</p>
 <p><strong>Local compute over a window.</strong> Inside an InCore scope a window slice <em>is</em>
 this rank's local GM, so the ordinary tensor ops read and write it like any
 other GM tensor. Those ops match their operand with
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a> (both kinds)
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/include/pypto/ir/kind_traits.h"><code>AsTensorTypeLike</code></a> (both kinds)
 rather than the exact-kind <code>As&lt;TensorType&gt;</code>. What the result type is depends on
 whether the op yields a <em>view of</em> the window or <em>new data</em>:</p>
 <table>
@@ -9148,7 +9148,7 @@ For <code>pl.gather_row(..., transpose=True)</code>, the transposed DN descripto
 source window's adjusted base and swaps its physical strides. Its inner axis
 is the source window's last axis.</p>
 <p>The packed canonical formulas (<code>BuildLogicalStridesFromLayout</code> in
-<a href="https://github.com/hw-native-sys/pypto/blob/d9420b3dc8ad48092377f60321298681ff68b5f0/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>):</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/777331e928b93fc0a73b056a7cfe47f99cecae86/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a>):</p>
 <table>
 <thead>
 <tr>
