@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4668,7 +4675,7 @@ Diagnostics（<code>Warning</code>、<code>PerfHint</code>）；各级别在何�
 <a href="../passes/92-diagnostics/">passes/92-diagnostics.md</a>。</p>
 <h3 id="_1">级别<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p><code>LogLevel</code> 是一组较粗的枚举，定义见
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/pypto_core/logging.pyi">python/pypto/pypto_core/logging.pyi</a>：</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/pypto_core/logging.pyi">python/pypto/pypto_core/logging.pyi</a>：</p>
 <table>
 <thead>
 <tr>
@@ -4746,7 +4753,7 @@ Diagnostics（<code>Warning</code>、<code>PerfHint</code>）；各级别在何�
 快照的方式同步到 simpler 的 C++ 运行时。启动 kernel、等待 task、销毁
 worker 阶段的所有日志都经此输出。</p>
 <p>用户入口位于
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a>：</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a>：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">configure_log</span><span class="p">,</span> <span class="n">log_level</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">configure_log</span><span class="p">(</span><span class="s2">"timing"</span><span class="p">)</span>            <span class="c1"># 保留稳定性能标记，不打开普通 INFO 日志</span>
@@ -4754,7 +4761,7 @@ worker 阶段的所有日志都经此输出。</p>
 </code></pre></div>
 <h3 id="_3">级别<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>runtime 日志提供了 PyPTO C++ 枚举中没有的独立 timing 档位，定义在
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a>，
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a>，
 <code>pypto.runtime.configure_log()</code> 直接复用其 <code>parse_level</code>：</p>
 <table>
 <thead>
@@ -4822,7 +4829,7 @@ INFO 与 DEBUG 日志。</p>
 </tbody>
 </table>
 <p><code>sync_pypto=True</code> 使用的 band 映射见
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/log_config.py">log_config.py</a>：</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/log_config.py">log_config.py</a>：</p>
 <table>
 <thead>
 <tr>
@@ -4887,7 +4894,7 @@ bootstrap，因此可以不写 Python，仅靠 shell 环境变量驱动：</p>
 <p>导入后再显式调用 <code>configure_log(...)</code> 会覆盖 bootstrap 的选择。</p>
 <h2 id="3-pytest-testsst">3. pytest 选项（<code>tests/st/</code>）<a class="headerlink" href="#3-pytest-testsst" title="Permanent link">&para;</a></h2>
 <p>集成测试 harness 把两套子系统都暴露成命令行参数，定义见
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/tests/st/conftest.py">tests/st/conftest.py</a>。</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/tests/st/conftest.py">tests/st/conftest.py</a>。</p>
 <table>
 <thead>
 <tr>
@@ -4975,8 +4982,8 @@ bootstrap，因此可以不写 Python，仅靠 shell 环境变量驱动：</p>
 <ul>
 <li><a href="../passes/92-diagnostics/">passes/92-diagnostics.md</a> —— 各诊断阶段在
   INFO / WARN 上的输出，以及 perf-hint 文件</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a> —— 实现</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a> —— simpler 级别表</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/log_config.py">python/pypto/runtime/log_config.py</a> —— 实现</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/runtime/simpler_setup/log_config.py">runtime/simpler_setup/log_config.py</a> —— simpler 级别表</li>
 </ul>
 
 

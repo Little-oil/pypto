@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -3294,7 +3301,7 @@ platform、runtime 和 device ids。多程序模式下 <code>rt(*args)</code> �
 (目标程序有歧义)——一律用 <code>rt.run(...)</code>。worker 常驻的 <code>DeviceTensor</code>
 (如 KV cache)在两个程序的多次 dispatch 之间始终有效。</p>
 <p>可运行的端到端示例见
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>。</p>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/runtime/multi_program_kv_cache.py"><code>examples/runtime/multi_program_kv_cache.py</code></a>。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pypto.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">DistributedWorker</span><span class="p">,</span> <span class="n">RunConfig</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">RunConfig</span><span class="p">(</span><span class="n">platform</span><span class="o">=</span><span class="s2">"a2a3"</span><span class="p">,</span> <span class="n">distributed_config</span><span class="o">=</span><span class="n">dc</span><span class="p">)</span>

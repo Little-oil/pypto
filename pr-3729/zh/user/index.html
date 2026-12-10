@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -511,7 +518,7 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>pypto
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>buildx<span class="w"> </span>build<span class="w"> </span>--load<span class="w"> </span>--target<span class="w"> </span>sim<span class="w"> </span>-f<span class="w"> </span>docker/pypto_dev.Dockerfile<span class="w"> </span>-t<span class="w"> </span>pypto-dev:a3-sim<span class="w"> </span>.
 </code></pre></div>
-<p>仓库的 <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/docker/pypto_dev.Dockerfile">Dockerfile</a> 有多个构建目标。这里选用 <code>sim</code>，它提供 CPython 3.10、CPU 版 PyTorch、pytest、与源码匹配的 PTOAS，以及编译模拟器 kernel 用的 G++ 15。</p>
+<p>仓库的 <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/docker/pypto_dev.Dockerfile">Dockerfile</a> 有多个构建目标。这里选用 <code>sim</code>，它提供 CPython 3.10、CPU 版 PyTorch、pytest、与源码匹配的 PTOAS，以及编译模拟器 kernel 用的 G++ 15。</p>
 <h2 id="pypto-simpler">在容器内构建 PyPTO 和 Simpler<a class="headerlink" href="#pypto-simpler" title="Permanent link">&para;</a></h2>
 <p>在刚克隆的仓库根目录启动容器，将源码挂载到镜像约定的位置。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--shm-size<span class="o">=</span>16g<span class="w"> </span><span class="se">\</span>

@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4967,15 +4974,15 @@ absent definitions are outside this contract. Legacy informational
 <p>The async handle verifier now sees the lowered loop bodies. For example, a GET issued before a single-trip pipeline loop can defer its event inside that loop: after expansion the verifier sees one submission followed by one completion.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Source: <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/src/ir/transforms/materialize_comm_domain_scopes_pass.cpp">src/ir/transforms/materialize_comm_domain_scopes_pass.cpp</a></li>
-<li>Header: <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/include/pypto/ir/transforms/passes.h">include/pypto/ir/transforms/passes.h</a></li>
-<li>Schema: <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/include/pypto/ir/program.h">include/pypto/ir/program.h</a>
+<li>Source: <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/src/ir/transforms/materialize_comm_domain_scopes_pass.cpp">src/ir/transforms/materialize_comm_domain_scopes_pass.cpp</a></li>
+<li>Header: <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/include/pypto/ir/transforms/passes.h">include/pypto/ir/transforms/passes.h</a></li>
+<li>Schema: <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/include/pypto/ir/program.h">include/pypto/ir/program.h</a>
   defines <code>WindowBuffer</code>;
-  <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/include/pypto/ir/stmt.h">include/pypto/ir/stmt.h</a> defines
+  <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/include/pypto/ir/stmt.h">include/pypto/ir/stmt.h</a> defines
   <code>CommDomainScopeStmt</code>.</li>
-<li>DSL: <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.alloc_window_buffer</code></a>,
-  <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.window</code></a>,
-  <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/language/distributed/op/system_ops.py"><code>pld.system.world_size</code></a>.</li>
+<li>DSL: <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.alloc_window_buffer</code></a>,
+  <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/language/distributed/op/tensor_ops.py"><code>pld.tensor.window</code></a>,
+  <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/language/distributed/op/system_ops.py"><code>pld.system.world_size</code></a>.</li>
 </ul>
 <h2 id="host-ddr-windows">Host DDR windows<a class="headerlink" href="#host-ddr-windows" title="Permanent link">&para;</a></h2>
 <p><code>pld.alloc_window_buffer(size, memory_source="host")</code> selects Host DDR backing;

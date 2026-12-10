@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -509,7 +516,7 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>pypto
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>docker<span class="w"> </span>buildx<span class="w"> </span>build<span class="w"> </span>--load<span class="w"> </span>--target<span class="w"> </span>sim<span class="w"> </span>-f<span class="w"> </span>docker/pypto_dev.Dockerfile<span class="w"> </span>-t<span class="w"> </span>pypto-dev:a3-sim<span class="w"> </span>.
 </code></pre></div>
-<p>Use the <code>sim</code> target in the repository's <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/docker/pypto_dev.Dockerfile">Dockerfile</a>. It provides CPython 3.10, CPU PyTorch, pytest, the PTOAS version pinned by the checkout, and G++ 15 for compiling simulator kernels.</p>
+<p>Use the <code>sim</code> target in the repository's <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/docker/pypto_dev.Dockerfile">Dockerfile</a>. It provides CPython 3.10, CPU PyTorch, pytest, the PTOAS version pinned by the checkout, and G++ 15 for compiling simulator kernels.</p>
 <h2 id="build-pypto-and-simpler-inside-the-container">Build PyPTO and Simpler inside the container<a class="headerlink" href="#build-pypto-and-simpler-inside-the-container" title="Permanent link">&para;</a></h2>
 <p>From the repository root, mount the checkout where the image expects it and start an interactive shell.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--shm-size<span class="o">=</span>16g<span class="w"> </span><span class="se">\</span>

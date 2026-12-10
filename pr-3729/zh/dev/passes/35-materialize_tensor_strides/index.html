@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4642,7 +4649,7 @@
 </ul>
 <p>ND 情况下公式退化为标准行主序 packed stride。</p>
 <h2 id="stride">Stride 公式<a class="headerlink" href="#stride" title="Permanent link">&para;</a></h2>
-<p>详见 <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> 中的 <code>BuildLogicalStridesFromLayout</code>。</p>
+<p>详见 <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> 中的 <code>BuildLogicalStridesFromLayout</code>。</p>
 <table>
 <thead>
 <tr>
@@ -4673,7 +4680,7 @@
 <ul>
 <li><a href="../34-canonicalize_io_order/"><code>CanonicalizeIOOrder</code></a> —— 紧邻其前；产生本 Pass 消费的程序状态</li>
 <li><a href="../38-init_memref/"><code>InitMemRef</code></a> —— 第一个依赖显式 stride 的下游消费者</li>
-<li><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> —— 工具函数（<code>BuildLogicalStridesFromLayout</code> / <code>CheckCanonicalView</code> / <code>CanonicalizeView</code>）</li>
+<li><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/include/pypto/ir/transforms/utils/tensor_view_semantics.h"><code>tensor_view_semantics.h</code></a> —— 工具函数（<code>BuildLogicalStridesFromLayout</code> / <code>CheckCanonicalView</code> / <code>CanonicalizeView</code>）</li>
 <li>RFC <a href="https://github.com/hw-native-sys/pypto/issues/1300">#1300</a> —— IR Tensor Layout 自洽表示方案</li>
 </ul>
 

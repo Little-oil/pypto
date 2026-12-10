@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4846,7 +4853,7 @@ scalar 快照、独立 model 释放、其余 graph 继续 replay，以及随后�
 单测还覆盖排队回调、model 地址复用、retention 失败、清理重试和 graph 方法保持原样。
 CPU 测试不能代表硬件验证。</p>
 <h2 id="_3">调用元数据与所有权<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/torch/interop.py"><code>CallSignature</code></a> 持有共享的不可变
+<p><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/torch/interop.py"><code>CallSignature</code></a> 持有共享的不可变
 <code>ir.param_info.ParamInfo</code> 签名。<code>describe_call(args)</code> 复用 <code>bind_complete_args</code>，
 所有 Out/InOut 参数必须在查询框架上下文前完整传入。返回别名（return alias）使用
 完整参数列表中的 Tensor 索引，不能指向 Scalar 或不存在的参数。</p>

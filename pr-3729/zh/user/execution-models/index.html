@@ -110,6 +110,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../">
+            首页
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -157,6 +163,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">返回官网 <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -2711,13 +2718,13 @@
 
 <h1 id="_1">编程指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="orchestrator-incore">Orchestrator 与 InCore：谁派发，谁计算<a class="headerlink" href="#orchestrator-incore" title="Permanent link">&para;</a></h2>
-<p>从调用端读<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/beginner/01_hello_world.py">向量加法示例</a>。Python 调用端分配三个张量，编译入口函数并派发执行。在 DSL 内部，芯片级编排器（Orchestrator）描述哪些任务读取输入、写入输出，运行时按依赖关系调度任务。每个任务具体执行的搬运和计算写在 InCore 中。</p>
+<p>从调用端读<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/beginner/01_hello_world.py">向量加法示例</a>。Python 调用端分配三个张量，编译入口函数并派发执行。在 DSL 内部，芯片级编排器（Orchestrator）描述哪些任务读取输入、写入输出，运行时按依赖关系调度任务。每个任务具体执行的搬运和计算写在 InCore 中。</p>
 <p>在入口中用 <code>with pl.at(level=pl.Level.CORE_GROUP):</code> 划出计算区域。多个调用点需要复用同一段计算时，用 <code>@pl.jit.incore</code> 定义独立函数。用 <code>pl.Out</code> 标记输出缓冲区，并在计算体中将结果写回。参见<a href="../language/01-functions/">函数边界</a>和<a href="../tasks/00-model/">任务依赖</a>。</p>
 <h2 id="vf-simd">VF 与 SIMD：一次指令处理哪些元素<a class="headerlink" href="#vf-simd" title="Permanent link">&para;</a></h2>
-<p>在 Ascend 950 上，向量函数（VF）可以用 SIMD 指令对多个寄存器通道执行同一种运算。<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/advanced/05_register_add_mul.py">寄存器示例</a>先在 InCore 中把 tile 读入向量内存，再进入 <code>pl.reg_scope()</code>。每轮读入 64 个 FP32 元素，用两条寄存器算子计算 <code>(x + y) * y</code>，再按掩码写回。循环 16 次正好覆盖 1024 个元素。编译器将这个区域提取为 VF；寄存器值只在区域内使用，外层通过写回的 tile 取得结果。参见<a href="../../dev/language/06-register-operations/">寄存器算子与掩码规则</a>。</p>
+<p>在 Ascend 950 上，向量函数（VF）可以用 SIMD 指令对多个寄存器通道执行同一种运算。<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/advanced/05_register_add_mul.py">寄存器示例</a>先在 InCore 中把 tile 读入向量内存，再进入 <code>pl.reg_scope()</code>。每轮读入 64 个 FP32 元素，用两条寄存器算子计算 <code>(x + y) * y</code>，再按掩码写回。循环 16 次正好覆盖 1024 个元素。编译器将这个区域提取为 VF；寄存器值只在区域内使用，外层通过写回的 tile 取得结果。参见<a href="../../dev/language/06-register-operations/">寄存器算子与掩码规则</a>。</p>
 <h2 id="spmd-mpmd">SPMD 与 MPMD：各执行单元运行哪段程序<a class="headerlink" href="#spmd-mpmd" title="Permanent link">&para;</a></h2>
 <p>多个 block 在不同数据分片上运行同一段程序时，使用 SPMD。在 <code>for i in pl.spmd(n)</code> 中用 block 编号计算输入和输出偏移，为每个 block 分配独立的输出区域。<a href="../language/04-scopes/">作用域指南</a>给出了完整的派发示例和任务 ID 的获取方式。</p>
-<p>多个执行单元承担不同计算时，可以按 MPMD 的思路组织程序。先划分各自的计算，再确定交换哪些数据。例如在<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/advanced/03_mixed_kernel.py">混合矩阵乘示例</a>中，AIC 计算矩阵乘积，AIV 各自为自己的分片加偏置。分片方向决定每个 AIV 读取哪些行或列，以及结果写到哪里。可跟随<a href="../tutorials/03-mixed-kernel/">混合 kernel 教程</a>比较分阶段执行与混合实现。</p>
+<p>多个执行单元承担不同计算时，可以按 MPMD 的思路组织程序。先划分各自的计算，再确定交换哪些数据。例如在<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/advanced/03_mixed_kernel.py">混合矩阵乘示例</a>中，AIC 计算矩阵乘积，AIV 各自为自己的分片加偏置。分片方向决定每个 AIV 读取哪些行或列，以及结果写到哪里。可跟随<a href="../tutorials/03-mixed-kernel/">混合 kernel 教程</a>比较分阶段执行与混合实现。</p>
 
 
 

@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4462,7 +4469,7 @@ documented in <a href="../03-runtime-dfx/">Runtime DFX Flags</a>.</p>
 <p>To re-run a previously compiled <code>build_output/&lt;jit_dir&gt;/</code> after editing
 one or more kernel cpp files — typically to verify a hand-tuned change
 under PMU / swimlane / args-dump — use the debug-only
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/debug/replay.py"><code>pypto.runtime.debug.replay</code></a>
 module. An L2 build reuses the same dispatch path as a normal
 <code>compiled(...)</code> call; an L3 build is dispatched through a
 <code>DistributedCompiledProgram</code> rebuilt from the directory. Either way DFX

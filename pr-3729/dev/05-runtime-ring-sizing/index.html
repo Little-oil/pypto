@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4557,7 +4564,7 @@ compatibility. They emit <code>DeprecationWarning</code>; new code should use
 <code>backend_type</code> and <code>execution_mode</code>. See the <a href="../08-entry-points/#legacy-platform-examples">target mapping</a>.</p>
 </blockquote>
 <p>PyPTO exposes Simpler's per-task ring sizing as three optional overrides on
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/runner.py"><code>RunConfig</code></a>. They let you size the
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/runner.py"><code>RunConfig</code></a>. They let you size the
 runtime's per-task ring resources for a single dispatch without touching the
 compiled artifact or any global state. This works on both the L2 single-chip
 path (<code>compiled(...)</code> / <code>CompiledProgram.from_dir(...)</code> / <code>ChipWorker.run()</code>) and the L3 distributed path
@@ -4723,7 +4730,7 @@ overwrites that slot. So:</p>
 <li>Worker-API examples: <code>runtime/examples/workers/{l2,l3}/per_task_runtime_env/</code>.</li>
 <li>L3 dispatch entry points that accept the per-dispatch <code>RunConfig</code>:
   <code>DistributedWorker.run</code> and <code>DistributedCompiledProgram.__call__</code>, which
-  reaches <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/runtime/distributed_runner.py"><code>distributed_runner.py</code></a>.</li>
+  reaches <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/runtime/distributed_runner.py"><code>distributed_runner.py</code></a>.</li>
 <li>Orthogonal runtime diagnostics on the same <code>RunConfig</code>:
   <a href="../03-runtime-dfx/">03-runtime-dfx.md</a>.</li>
 </ul>

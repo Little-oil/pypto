@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -395,7 +402,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-v<span class="w"> </span>--forked<span class="w"> </span>--platform<span class="o">=</span>a2a3sim<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>tests/st/examples/00_hello_world/test_hello_world.py::test_hello_world_add
 </code></pre></div>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/tests/st/examples/00_hello_world/test_hello_world.py">The test</a> creates two 128 × 128 FP32 input tensors filled with 2 and 3 and a zero-filled output tensor. The <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/beginner/01_hello_world.py">addition kernel</a> loads both tiles with <code>pl.load</code>, adds them with <code>pl.add</code>, and writes the result with <code>pl.store</code>.</p>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/tests/st/examples/00_hello_world/test_hello_world.py">The test</a> creates two 128 × 128 FP32 input tensors filled with 2 and 3 and a zero-filled output tensor. The <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/beginner/01_hello_world.py">addition kernel</a> loads both tiles with <code>pl.load</code>, adds them with <code>pl.add</code>, and writes the result with <code>pl.store</code>.</p>
 <p>The test harness compiles and executes the kernel, then compares its output against the PyTorch expression <code>a + b</code>. Each element should equal 5 and the pytest summary should report <code>1 passed</code>.</p>
 
 

@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4751,7 +4758,7 @@ index counts that disagree with the post-flatten storage rank.</p>
 <h2 id="routing-compaction-acceptance">Routing compaction acceptance<a class="headerlink" href="#routing-compaction-acceptance" title="Permanent link">&para;</a></h2>
 <p>The <code>test_simt_compaction</code> case in
 <code>tests/st/runtime/vpto/test_simt_collectives_onboard.py</code> exercises the public
-<a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/advanced/04_simt_compaction.py"><code>04_simt_compaction.py</code></a>
+<a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/advanced/04_simt_compaction.py"><code>04_simt_compaction.py</code></a>
 example. Ballot and shuffle-scan variants share an independent CPU oracle for
 stable indices, counts and exclusive ranks. Seven flag patterns and nine valid
 lengths (0/1/17/31/32/33/47/63/64) give 126 A5 checks. Cases include empty/full
@@ -4778,7 +4785,7 @@ performance advantage. Device wall includes orchestration, launch and GM work;
 it neither isolates instruction latency nor compares against Tile/SIMD. The
 mixed row-update acceptance below supplies the separate Tile/SIMD comparison.</p>
 <h2 id="mixed-row-update-acceptance">Mixed row-update acceptance<a class="headerlink" href="#mixed-row-update-acceptance" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/advanced/06_simt_row_update.py"><code>06_simt_row_update.py</code></a>
+<p><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/advanced/06_simt_row_update.py"><code>06_simt_row_update.py</code></a>
 compares Tile → SIMT → Tile with Tile broadcast multiply → masked SIMD → Tile.
 Both process <code>[8, 64]</code> FP32 data and eight row coefficients, return the updated
 Tile after a vector consumer, and preserve an original-Tile snapshot. The
@@ -4857,7 +4864,7 @@ instructions, synchronization and other attributes.
 Groups left empty by this cleanup and their references are removed together,
 since LLVM rejects empty attribute groups.</p>
 <h2 id="pitched-gm-windows-and-launch-boundary-acceptance">Pitched GM windows and launch-boundary acceptance<a class="headerlink" href="#pitched-gm-windows-and-launch-boundary-acceptance" title="Permanent link">&para;</a></h2>
-<p>The public <a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/examples/advanced/07_simt_strided_copy.py">strided-copy example</a>
+<p>The public <a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/examples/advanced/07_simt_strided_copy.py">strided-copy example</a>
 passes three <code>[8, 256]</code> windows to an AIV helper: FP32 input with row pitch 288,
 FP32 output with pitch 320, and INT32 thread tags with pitch 352. All have
 nonzero row and column origins. <code>OptimizeOrchTensors</code> propagates these physical

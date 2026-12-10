@@ -108,6 +108,12 @@
       <span>PyPTO</span>
     </a>
     
+        
+          <a class="pypto-docs-home" href="../../..">
+            Home
+          </a>
+        
+        
 <details class="pypto-project-switcher">
   <summary>
     <span data-pypto-project-name="PyPTO">PyPTO</span>
@@ -155,6 +161,7 @@
     <a class="pypto-project-home" href="https://www.pypto.ai/">PyPTO home <span aria-hidden="true">↗</span></a>
   </nav>
 </details>
+    
     <div class="pypto-header-spacer"></div>
     
       
@@ -4921,7 +4928,7 @@ release, survivor replay and subsequent eager reuse. Unit tests additionally
 cover queued callbacks, model-address reuse, failed retention, cleanup retry and
 unchanged graph methods. CPU tests do not establish hardware qualification.</p>
 <h2 id="call-metadata-and-ownership">Call metadata and ownership<a class="headerlink" href="#call-metadata-and-ownership" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/hw-native-sys/pypto/blob/4d065f8e46376964a22e18e57da700e2c690a12f/python/pypto/torch/interop.py"><code>CallSignature</code></a> retains the shared immutable
+<p><a href="https://github.com/hw-native-sys/pypto/blob/3c3ce95000d7077cbcc28062882260982ceb9c0e/python/pypto/torch/interop.py"><code>CallSignature</code></a> retains the shared immutable
 <code>ir.param_info.ParamInfo</code> signature. <code>describe_call(args)</code> uses
 <code>bind_complete_args</code>, so every Out/InOut parameter must be supplied before any
 framework-context query. Return aliases are tensor indices in the complete
