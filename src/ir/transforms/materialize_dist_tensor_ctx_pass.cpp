@@ -42,6 +42,7 @@
 #include "src/ir/op/distributed/async_transfer.h"
 #include "src/ir/transforms/utils/async_completion.h"
 #include "src/ir/transforms/utils/session_origin.h"
+#include "src/ir/transforms/utils/urma_workspaces.h"
 
 namespace pypto {
 namespace ir {
@@ -169,8 +170,9 @@ class UsedNameCollector : public IRVisitor {
 class MaterializeDistTensorCtxMutator : public IRMutator {
  public:
   MaterializeDistTensorCtxMutator(ProgramPtr program,
-                                  const std::unordered_map<std::string, FunctionCtxPlan>& plans)
-      : program_(std::move(program)), plans_(plans) {}
+                                  const std::unordered_map<std::string, FunctionCtxPlan>& plans,
+                                  UrmaWorkspaces* workspaces)
+      : program_(std::move(program)), plans_(plans), workspaces_(workspaces) {}
 
   FunctionPtr VisitFunction(const FunctionPtr& func) override {
     current_func_ = func;
@@ -279,7 +281,7 @@ class MaterializeDistTensorCtxMutator : public IRMutator {
     if (IsOp(call, "pld.system.wait_event")) {
       const auto producer = As<Call>(GetHandleDefinitions().EventProducer(op->args_[0]).value);
       if (IsAsyncEventTransfer(producer) && producer->args_.size() >= 4) {
-        const auto builder = As<Call>(GetHandleDefinitions().Resolve(producer->args_[3]).value);
+        const auto builder = GetHandleDefinitions().SessionBuilder(producer->args_[3]);
         CHECK_SPAN(!builder || builder->GetKwarg<int>("engine", 0) != static_cast<int>(CommEngine::kRDMA),
                    call->span_)
             << "RDMA wait_event is not supported in this phase; use defer_wait_event";
@@ -309,16 +311,26 @@ class MaterializeDistTensorCtxMutator : public IRMutator {
       const auto& window = call->args_[is_put ? 0 : 2];
       auto remote_ctx = LookupExistingCtx(window);
       auto session_ctx = LookupSessionCtx(op->args_[3]);
-      const auto builder = As<Call>(GetHandleDefinitions().Resolve(op->args_[3]).value);
+      const auto builder = GetHandleDefinitions().SessionBuilder(op->args_[3]);
       const bool rdma = builder && builder->GetKwarg<int>("engine", 0) == static_cast<int>(CommEngine::kRDMA);
       if (rdma) {
         CHECK_SPAN(call->kwargs_.empty(), call->span_)
             << "RDMA transfers do not support URMA CQE or submission controls";
       }
-      CHECK_SPAN(remote_ctx && session_ctx && (rdma || session_ctx == remote_ctx), call->span_)
+      // External bindings are supplied at L3 invocation. Keep the endpoint's
+      // own context and the authored session even when their domains are unknown.
+      const auto relation =
+          rdma ? UrmaRelation::Same
+               : workspaces_->Compare(current_func_->name_, session_ctx.get(), remote_ctx.get());
+      CHECK_SPAN(relation != UrmaRelation::Different, call->span_)
+          << call->op_->name_ << " remote " << (is_put ? "destination " : "source ")
+          << DescribeDistValue(window) << " and " << GetHandleDefinitions().DescribeSession(op->args_[3])
+          << " belong to different URMA domains";
+      CHECK_SPAN(remote_ctx && session_ctx && relation != UrmaRelation::Unresolved, call->span_)
           << call->op_->name_
           << " requires a session from the same DistributedTensor parameter as its remote "
-          << (is_put ? "destination " : "source ") << DescribeDistValue(window);
+          << (is_put ? "destination " : "source ") << DescribeDistValue(window) << ", got "
+          << GetHandleDefinitions().DescribeSession(op->args_[3]);
       // The session itself -- merging duplicates, stamping the completion mode and giving an
       // event-only wait its submitting session -- is MaterializeAsyncSessions' responsibility
       // and is already done by the time this runs. Naming an inline construction is not: that
@@ -366,7 +378,8 @@ class MaterializeDistTensorCtxMutator : public IRMutator {
     }
     return std::make_shared<Submit>(submit->op_, std::move(new_args), submit->deps_, submit->kwargs_,
                                     std::move(attrs), submit->GetType(), submit->span_, submit->core_num_,
-                                    submit->sync_start_, submit->allow_early_resolve_, submit->predicate_);
+                                    submit->sync_start_, submit->allow_early_resolve_, submit->predicate_,
+                                    submit->resource_deps_);
   }
 
  private:
@@ -496,6 +509,7 @@ class MaterializeDistTensorCtxMutator : public IRMutator {
 
   ProgramPtr program_;
   const std::unordered_map<std::string, FunctionCtxPlan>& plans_;
+  UrmaWorkspaces* workspaces_;
   FunctionPtr current_func_;
   const FunctionCtxPlan* current_plan_ = nullptr;
   std::unordered_map<const Var*, VarPtr> current_alias_to_ctx_;
@@ -545,7 +559,9 @@ class MaterializeDistTensorCtxMutator : public IRMutator {
   }
   auto with_signatures = std::make_shared<Program>(std::move(extended), program->name_, program->span_);
 
-  MaterializeDistTensorCtxMutator mutator(with_signatures, plans);
+  // Index the original arguments before extending the function signatures.
+  UrmaWorkspaces workspaces(program, plans);
+  MaterializeDistTensorCtxMutator mutator(with_signatures, plans, &workspaces);
   return mutator.VisitProgram(with_signatures);
 }
 

@@ -846,27 +846,28 @@ def materialize_comm_domain_scopes() -> Pass:
     :class:`CommDomainScopeStmt` nodes (one per inferred comm domain,
     outer = first declared, inner = last).
 
-    Runs late in the default pipeline after
-    :func:`synthesize_allreduce_signals` and before
-    :func:`lower_host_tensor_collectives`, while the host dispatch chain is
-    still intact.
+    Runs after :func:`synthesize_allreduce_signals` and before
+    :func:`materialize_async_sessions` while the HOST dispatch chain is intact.
     """
 
 def materialize_async_sessions() -> Pass:
-    """Collapse redundant ``pld.system.make_session`` calls onto a shared anchor.
+    """Reuse dominating URMA sessions and bind waits to their submitting sessions.
 
-    Keys a session by ``(engine, originating window)`` -- the distributed tensor
-    its communication context was queried from, not the context value. Keeps the
-    first call per key visible in a region as the anchor and redirects every
-    dominated duplicate's result onto it, dropping the duplicate statement where
-    its enclosing block allows. Never hoists or moves a call across a loop,
-    branch, or ``ScopeStmt`` boundary.
+    L3 reuse is keyed by workspace group and epoch. Distinct windows in a proven
+    group can share a visible ``pld.system.make_session`` result on the same AIV.
+    Without HOST bindings, reuse requires the same originating window. Configured
+    URMA sessions share a queue with a warning and keep their own policies. RDMA sessions
+    stay separate.
+
+    Branches and loops may reuse outer sessions. Sessions created inside stay
+    local. ``ScopeStmt`` and ``SimtScopeStmt`` boundaries block reuse in both
+    directions. The pass never hoists a constructor.
 
     Also stamps each submission's completion mode and gives an event-only
     ``pld.system.wait_event`` the session its transfer was issued on.
 
     Runs after :func:`materialize_comm_domain_scopes` and before
-    :func:`lower_host_tensor_collectives`.
+    :func:`init_mem_ref` so storage planning sees the specialized kernels.
     """
 
 def lower_host_tensor_collectives() -> Pass:
@@ -898,6 +899,7 @@ def lower_l2_tensor_collectives() -> Pass:
 
     Runs before :func:`derive_call_directions` so the emitted call
     gets its argument directions and task edges derived like any kernel call.
+    ``pld.tensor.all_to_all`` uses one AIV block for FP32 payloads and returns the target window.
     ``pld.tensor.indexed_all_to_all_v`` also lowers on this rail (A5 URMA only),
     with six tensor operands and a positive core_num. All AIVs
     share local copies between remote submission and CQ waits without sharing

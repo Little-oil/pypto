@@ -6,7 +6,7 @@
 它把写在 **CHIP orchestration 函数体**里的 `pld.tensor.*` 集合通信改写成对编译器
 合成的 AIV kernel 的调用，使该集合通信成为调用方自身 pipeline 里的一个普通 task。
 
-目前支持 mesh 和 ring AllReduce、AllToAllV、索引式 AllToAllV 和 CCU BF16 AllGather。
+目前支持 mesh 和 ring AllReduce、AllToAll、AllToAllV、索引式 AllToAllV 和 CCU BF16 AllGather。
 
 普通 `pld.tensor.all_to_all_v` 支持字面量和运行期 `core_num`。录制 Graph 时，运行期上限须在 Graph 边界可用。调用方计算实际启动块数，并将其纳入 Graph 配置。
 
@@ -29,14 +29,15 @@ L3 -> L2  consume task                             └── consume       (AIV 
 ## 在流水线中的位置
 
 ```text
-... -> FuseCreateAssembleToSlice -> LowerL2TensorCollectives -> LegalizeSpmdLaunches -> DeriveCallDirections -> AutoDeriveTaskDependencies -> ...
+... -> FuseCreateAssembleToSlice -> LowerL2TensorCollectives -> LegalizeSpmdLaunches -> SynthesizeAllReduceSignals -> MaterializeCommDomainScopes -> ...
 ```
 
 在该 Pass 之前依次运行 `FlattenCallExpr` 和 `NormalizeReturnOrder`。前者将调用从返回表达式中提取出来，后者将张量写回显式表示为返回参数，分别建立 `NoNestedCalls` 和 `ReturnParamsExplicit` 属性。
 
-这个位置是必要条件而非偏好。改写后的调用必须像任何其他 kernel 调用一样经过
-[`DeriveCallDirections`](46-derive_call_directions.md) 和
-[`AutoDeriveTaskDependencies`](47-auto_derive_task_dependencies.md)：正是这两个
+[`MaterializeCommDomainScopes`](42-materialize_comm_domain_scopes.md) 根据生成的
+包装函数识别 CCU 引擎并注册相应模块。改写后的调用必须像任何其他 kernel 调用一样经过
+[`DeriveCallDirections`](49-derive_call_directions.md) 和
+[`AutoDeriveTaskDependencies`](50-auto_derive_task_dependencies.md)：正是这两个
 pass 把合成 kernel 的参数方向转换成排序 `compute -> collective -> consume` 的
 TensorMap 依赖边。放在它们之后改写，会让该 collective task 失去顺序约束。
 
@@ -96,7 +97,7 @@ CHIP 的两种模式均接受 Python `int`（默认 `1`）或运行时的 `pl.Sc
 AIV 内核的 ABI 保持不变。
 
 静态单核调用省略启动属性。其他调用与 indexed AllToAllV 一样，仅设置
-`core_num` 和 `sync_start=True`。[LegalizeSpmdLaunches](45-legalize_spmd_launches.md)
+`core_num` 和 `sync_start=True`。[LegalizeSpmdLaunches](40-legalize_spmd_launches.md)
 在无法证明运行时核数为正时生成条件判断。若核数表达式（例如 `w - w`）已折叠为
 非正常量，LowerL2TensorCollectives 会报错。若仅在运行时得到非正值，各 rank 跳过任务，
 保留原数据。所有 rank 须使用相同核数，否则部分 rank 可能一直等待屏障。
@@ -105,6 +106,21 @@ AIV 内核的 ABI 保持不变。
 静态核数超出 `S` 或已配置的 AIV 核数时，编译器会拒绝该调用。
 动态启动沿用 SPMD 同步启动的准入检查。若准入的 block 数超出 `S`，
 只有前 `S` 个 block 参与通信，并以 `S` 为步长覆盖所有 tile。
+
+## AllToAll
+
+在 CHIP 编排中，`target = pld.tensor.all_to_all(input, target, signal)` 启动
+`__builtin_all_to_all__fp32` 的一个 AIV block。参数方向依次为 `In, InOut, InOut`。
+kernel 返回 `(target, signal)`。公开接口返回目标窗口，后续复用 signal 的调用使用其回写值。
+即使调用方传入窗口，kernel 也通过普通 `Tensor` 形参在本地读取 input。
+
+HOST 和 CHIP 均通过 `args[0..2]` 传入 `input, target, signal`，通过 `args[3..4]`
+依次传入 target 和 signal 的通信上下文。kernel 从 target 的上下文读取 rank 数。
+
+input 和 target 的形状均为 `[NR, SIZE]`，其中 `SIZE` 为正数。INT32 信号窗口支持
+`[NR]` 和 `[NR, 1]`。三个缓冲区必须相互独立，且都是完整、连续的 ND 视图。
+该 pass 检查静态已知的 rank 数是否一致，且在 kernel 支持的 1–16 范围内。
+调用方须确保 `NR` 等于目标通信域的大小，动态形状也遵循这一要求。
 
 ## AllToAllV
 
@@ -220,10 +236,8 @@ indexed 变体（`pld.tensor.indexed_all_to_all_v`）精确启动其 `L` —— 
 | `dtype != FP32 && dtype != INT8` | 拒绝 —— 支持 FP32 与 INT8（与 HOST 通路的 allowlist 一致） |
 | 集合通信残留在非 HOST 的 orchestration 函数体中 | 被本 pass 自身的后置条件检查拒绝 |
 
-残留检查覆盖除 HOST orchestrator 之外的每个 orchestration 函数体（HOST 交由自己的
-通路处理，在五个 pass 之后）。InCore 函数体不检查：它们归 composite 通路
-（[`LowerCompositeOps`](15-lower_composite_ops.md)）所有，且该 pass 早在 26 个
-pass 之前就已运行，在这里重复报告会指向错误的 pass。
+残留检查覆盖 HOST 以外的编排函数体。[LowerHostTensorCollectives](52-lower_host_tensor_collectives.md)
+负责处理 HOST 集合通信。[LowerCompositeOps](15-lower_composite_ops.md) 已处理 InCore 函数体。
 
 ## 本 pass 不做的事
 
@@ -245,7 +259,7 @@ pass 之前就已运行，在这里重复报告会指向错误的 pass。
   向量、比 shape 更窄的 `valid_shape`，以及 `input` 与 `target` 是**同一个表达式**。
   它**不会**拒绝同一块 allocation 上的两个不同 `pld.window()` 视图 —— 类型推导在
   构造 Call 时就已运行，而 `DistributedTensorType::window_buffer_` 要到
-  [`MaterializeCommDomainScopes`](50-materialize_comm_domain_scopes.md)（pass 46）
+  [`MaterializeCommDomainScopes`](42-materialize_comm_domain_scopes.md)
   才被绑定。整块 allocation 层面的互不相同是 **HOST 通路**的保证：
   `LowerHostTensorCollectives` 能在同一个 `host_orch` 函数体内把每个操作数溯源回
   其 `WindowBuffer`，并对五个操作数运行 `CheckPairwiseDistinctWindows`。本通路
@@ -285,6 +299,8 @@ pass 之前就已运行，在这里重复报告会指向错误的 pass。
 - `tests/ut/ir/transforms/test_lower_host_tensor_collectives.py` —— 把窗口别名
   的拒绝固定为 **HOST 通路**的保证（`CheckPairwiseDistinctWindows`），这正是上文
   *当前限制* 一节所对照的另一面。
+- `tests/st/distributed/collectives/test_l2_tensor_all_to_all.py` 在 2 和 4 个 rank 上
+  验证同一编排内的暂存、定长交换与结果读取。
 - `tests/st/distributed/collectives/test_l2_tensor_all_to_all_v.py` —— P=2/4 的
   硬件正确性；InCore 与 HOST 通路同样会跑的 0 / 1 / 容量 / 超容量 / 负数计数矩阵，
   它把三条通路约束到同一份链路 golden；外加三条结构断言：不产生 builtin chip

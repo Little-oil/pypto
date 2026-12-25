@@ -49,7 +49,7 @@ from pypto.language.typing import AsyncEvent, AsyncSession, IntLike, Ptr
 from pypto.language.typing.tensor import Tensor, TensorT
 from pypto.pypto_core import DataType
 from pypto.pypto_core import ir as _ir
-from pypto.pypto_core.ir import AsyncSubmitMode, AtomicType, Call, CommEngine, Expr, ReduceOp, UrmaCqePolicy
+from pypto.pypto_core.ir import AtomicType, Call, CommEngine, Expr, ReduceOp
 
 from ..typing.distributed_tensor import DistributedTensor
 from ._utils import _normalize_intlike, _unwrap, _unwrap_distributed_tensors, _wrap_async_transfer_result
@@ -683,10 +683,6 @@ def put_async_event(
     peer: IntLike,
     src: Tensor,
     session: AsyncSession,
-    *,
-    cqe_policy: UrmaCqePolicy | None = None,
-    submit_mode: AsyncSubmitMode | None = None,
-    batch_size: int | None = None,
 ) -> tuple[DistributedTensor, AsyncEvent]:
     """Build a single-peer PUT from a dense local GM view to a remote window.
 
@@ -705,9 +701,8 @@ def put_async_event(
         peer: Rank receiving the transfer.
         src: Local GM source with the same shape and dtype as dst.
         session: AIV-local URMA (A5) or RDMA (A3) session created by pld.system.make_session.
-        cqe_policy: URMA-only native CQE policy. A NoCqe event must be left unconsumed.
-        submit_mode: URMA-only queue publication policy. Wait does not publish deferred work.
-        batch_size: URMA-only threshold in [0, 2**31 - 1]. Deferred submission requires a positive value.
+            Use session.set_config(...) for URMA controls. Only implicit default submissions can
+            defer completion. Leave NoCqe events unconsumed and wait on a covering Final.
 
     Returns:
         The destination alias and its completion event. Complete each waitable event exactly
@@ -719,9 +714,6 @@ def put_async_event(
         _unwrap(peer),
         _unwrap(src),
         _unwrap(session),
-        cqe_policy=cqe_policy,
-        submit_mode=submit_mode,
-        batch_size=batch_size,
     )
     return _wrap_async_transfer_result(dst, call)
 
@@ -751,10 +743,6 @@ def get_async_event(
     peer: IntLike,
     src: DistributedTensor,
     session: AsyncSession,
-    *,
-    cqe_policy: UrmaCqePolicy | None = None,
-    submit_mode: AsyncSubmitMode | None = None,
-    batch_size: int | None = None,
 ) -> tuple[TensorT, AsyncEvent]:
     """Submit a single-peer GET from a remote window into a dense local GM view.
 
@@ -770,9 +758,8 @@ def get_async_event(
         peer: Rank supplying the data.
         src: Window-bound source on the remote rank.
         session: AIV-local URMA (A5) or RDMA (A3) session created by pld.system.make_session.
-        cqe_policy: URMA-only native CQE policy. A NoCqe event must be left unconsumed.
-        submit_mode: URMA-only queue publication policy. Wait does not publish deferred work.
-        batch_size: URMA-only threshold in [0, 2**31 - 1]. Deferred submission requires a positive value.
+            Use session.set_config(...) for URMA controls. Only implicit default submissions can
+            defer completion. Leave NoCqe events unconsumed and wait on a covering Final.
 
     Returns:
         The destination alias and event. RDMA requires defer_wait_event; for URMA,
@@ -784,9 +771,6 @@ def get_async_event(
         _unwrap(peer),
         src_expr,
         _unwrap(session),
-        cqe_policy=cqe_policy,
-        submit_mode=submit_mode,
-        batch_size=batch_size,
     )
     return _wrap_async_transfer_result(dst, call)
 
@@ -1230,15 +1214,14 @@ def all_to_all(
     barrier.  Returns ``target`` in-place (window-as-result — same idiom as
     ``reduce_scatter`` / ``broadcast``).
 
-    ``input`` must be a DIFFERENT buffer from ``target`` — never pass the same
-    window for both.  For the HOST-level builtin dispatch, ``input`` is
-    typically a second window (e.g. a :class:`pld.DistributedTensor` staged
-    by an earlier InCore step) rather than the InCore composite's plain
-    :class:`pl.Tensor` — both are accepted.
+    In a CHIP orchestrator (``@pl.jit``), this submits one AIV task in the
+    caller's pipeline. Use packed, full FP32 rows and separate input, target
+    and signal buffers. The input may be a local tensor or a window. HOST
+    orchestration requires a window for the input as well.
 
-    **Signal shape:** host builtins accept rank-1 ``[world_size]`` or rank-2
-    ``[world_size, 1]``. InCore composites take rank-2 ``[nranks, 1]`` -- the
-    rank count may be dynamic.
+    CHIP and HOST use the same single-block kernel for 1–16 ranks and accept
+    an INT32 signal of shape ``[NR]`` or ``[NR, 1]``. NR must match the communication
+    domain size. InCore composites require a rank-2 signal.
 
     Args:
         input: [NR, SIZE] Tensor or DistributedTensor with per-destination

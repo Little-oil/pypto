@@ -148,19 +148,24 @@ def test_tensor_to_tile_binds_session_scratch_before_memory_planning(explicit_sc
     ir.assert_structural_equal(after, pl.parse_program(str(after)))
 
 
-def test_rdma_independent_sessions_get_distinct_scratch():
+@pytest.mark.parametrize("planner", [passes.MemoryPlanner.PYPTO, passes.MemoryPlanner.DSA_RP])
+def test_rdma_independent_sessions_get_distinct_scratch(planner, pass_verification_instruments):
     text = _program_source(
         explicit_scratch=False,
         extra="other = pld.system.make_session(pld.get_comm_ctx(src), engine=pld.CommEngine.RDMA)\n"
         "        later = pld.tensor.get_async_event(dst, peer, src, other)\n"
         "        pld.system.defer_wait_event(later[1])",
     )
-    optimized = PassManager.get_strategy(OptimizationStrategy.Default).run_passes(pl.parse_program(text))
+    with passes.PassContext(pass_verification_instruments, memory_planner=planner):
+        optimized = PassManager.get_strategy().run_passes(pl.parse_program(text))
     first, second = _calls(optimized, "pld.system.make_session")
     assert not first.args[1].same_as(second.args[1])
     get, later = _calls(optimized, "pld.tile.get_async")
     assert get.args[4].same_as(first.args[1])
     assert later.args[4].same_as(second.args[1])
+    # Address assignment rebuilds both transfers to point at their planned
+    # scratch tiles. The mode stamped before InitMemRef must survive that rewrite.
+    assert get.attrs["completion_mode"] == later.attrs["completion_mode"] == "defer"
 
 
 def test_rdma_branch_local_session_keeps_workspace_in_branch():
@@ -255,12 +260,24 @@ def test_rdma_wait_is_followup_scope():
 
 @pytest.mark.parametrize(
     "control",
+    ["", "cqe_policy=pld.UrmaCqePolicy.OneCqe", "submit_mode=pld.AsyncSubmitMode.Immediate", "batch_size=8"],
+)
+def test_rdma_rejects_urma_session_config_through_alias(control):
+    # Even an empty setter writes policy. An alias retains its original engine.
+    source = program(extra=f"alias = session\n        alias.set_config({control})")
+    with pytest.raises((ValueError, Error), match="set_session_config requires an URMA session"):
+        PassManager.get_strategy(OptimizationStrategy.Default).run_passes(source)
+
+
+@pytest.mark.parametrize("direction", ["get", "put"])
+@pytest.mark.parametrize(
+    "control",
     ["cqe_policy=pld.UrmaCqePolicy.OneCqe", "submit_mode=pld.AsyncSubmitMode.Immediate", "batch_size=1"],
 )
-def test_rdma_does_not_silently_accept_urma_submission_controls(control):
-    source = _program_source().replace("src, session)", f"src, session, {control})")
-    with pytest.raises((ValueError, Error), match="RDMA transfers do not support URMA"):
-        PassManager.get_strategy(OptimizationStrategy.Default).run_passes(pl.parse_program(source))
+def test_tensor_transfer_rejects_per_call_controls(direction, control):
+    source = _program_source(direction).replace("src, session)", f"src, session, {control})")
+    with pytest.raises(InvalidOperationError, match=control.split("=")[0]):
+        pl.parse_program(source)
 
 
 @pytest.mark.parametrize("direction", ["get", "put"])

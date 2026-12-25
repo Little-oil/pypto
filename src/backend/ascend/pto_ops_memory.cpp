@@ -273,7 +273,7 @@ static std::string MakeTileLoadCodegenPTO(AscendPtoTarget pto_target, const Call
 
   const auto attributes = pto_ops_detail::GetLoadAttributes(op, pto_layout, codegen);
   if (ir::tile_view_semantics::HasZeroValidExtent(valid_shape_tuple->elements_)) return "";
-  const bool guarded = BeginNonEmptyRegion(valid_shape_tuple->elements_, codegen, size_codes);
+  const bool guarded = BeginNonEmptyRegion(op, valid_shape_tuple->elements_, codegen, size_codes);
   std::string partition_type = MakePartitionTensorViewType(partition_dims, dtype_str);
   std::string partition_view = EmitPartitionViewPTO(tensor->name_hint_, tensor_view, tensor_view_type,
                                                     partition_type, offset_codes, size_codes, codegen);
@@ -573,7 +573,7 @@ static std::string MakeTileStoreCodegenPTO(AscendPtoTarget pto_target, const Cal
   bool guarded = false;
   if (st_phase == static_cast<int>(ir::STPhase::kUnspecified)) {
     if (ir::tile_view_semantics::HasZeroValidExtent(valid_shape)) return "";
-    guarded = BeginNonEmptyRegion(valid_shape, codegen);
+    guarded = BeginNonEmptyRegion(op, valid_shape, codegen);
   }
 
   std::string partition_view;
@@ -819,9 +819,7 @@ static std::string MakeTileMgatherCodegenPTO(AscendPtoTarget pto_target, const C
         op->span_)
         << "tile.mgather Vec output on the 'a2a3' backend currently requires an ND source tensor";
     const auto& result_view = ir::tile_view_semantics::GetEffectiveTileView(*result_type);
-    CHECK_SPAN(
-        result_view.blayout == ir::TileLayout::row_major && result_view.slayout == ir::TileLayout::none_box,
-        op->span_)
+    CHECK_SPAN(ir::tile_view_semantics::TileLayoutSpec::From(result_view).IsND(), op->span_)
         << "tile.mgather Vec output from an ND tensor on the 'a2a3' backend requires "
            "row_major/none layout";
     auto result_cols = As<ir::ConstInt>(result_type->shape_[1]);

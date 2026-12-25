@@ -766,12 +766,13 @@ class CrossCoreExample:
 | 算子 | 返回值 |
 | ---- | ------ |
 | `pld.system.make_session(comm_ctx, scratch=None, *, engine=pld.CommEngine.URMA)` | 当前 AIV 的 session，可跨 peer 和传输方向复用 |
-| `pld.tensor.get_async_event(dst, peer, src, session, *, cqe_policy=None, submit_mode=None, batch_size=None)` | `(dst_after, event)`，其中 `dst_after` 与本地目标张量共享存储。`dst` 可以是普通 GM 或任意通信域的窗口。使用源窗口的通信上下文创建 session。 |
-| `pld.tensor.put_async_event(dst, peer, src, session, *, cqe_policy=None, submit_mode=None, batch_size=None)` | `(dst_after, event)`，其中 `dst_after` 与远端目标窗口共享存储。`src` 可以是普通本地 GM 或任意通信域中本地可读的窗口。目标窗口提供 session 的通信上下文。 |
+| `pld.system.set_session_config(s, *, cqe_policy=None, submit_mode=None, batch_size=None)` | 等价于 `s.set_config(...)`，原地替换 URMA 策略，不发布暂存请求。 |
+| `pld.tensor.get_async_event(dst, peer, src, session)` | `(dst_after, event)`，其中 `dst_after` 与本地目标张量共享存储。`dst` 可以是普通 GM 或任意通信域的窗口。使用源窗口的通信上下文创建 session。 |
+| `pld.tensor.put_async_event(dst, peer, src, session)` | `(dst_after, event)`，其中 `dst_after` 与远端目标窗口共享存储。`src` 可以是普通本地 GM 或任意通信域中本地可读的窗口。目标窗口提供 session 的通信上下文。 |
 | `pld.system.wait_event(event[, session])` | 发起传输的核等待完成后获得的 BOOL 成功标志 |
 | `pld.system.defer_wait_event(event[, session])` | 将事件登记到发起传输的 task，由该 task 负责完成的语句 |
 
-A5 URMA 支持上述本地 GM 视图和提交控制参数。A3 RDMA 要求两个窗口都注册在同一个仅支持 RDMA 的 DEVICE 域中，并使用 `defer_wait_event`。调用 `make_session` 时可将 `pl.tile.create` 的直接结果作为 scratch 传入，省略时编译器为每个 RDMA session 分配 512 字节 UB。RDMA 须省略三个提交控制参数。
+A5 URMA 支持上述本地 GM 视图和提交控制参数。A3 RDMA 要求两个窗口都注册在同一个仅支持 RDMA 的 DEVICE 域中，并使用 `defer_wait_event`。调用 `make_session` 时可将 `pl.tile.create` 的直接结果作为 scratch 传入，省略时编译器为每个 RDMA session 分配 512 字节 UB。仅 URMA session 支持 `set_session_config`。
 
 ## PrefetchOp：GM→L2 异步预取
 
@@ -945,4 +946,4 @@ Warp 内协作操作包括 `vote_all/any/uni`、`vote_ballot`、
 仅供编译器使用。Ptr 必须可追溯到存活 `CommDomainScopeStmt` 中的
 `alloc_window_buffer`，`callee` 必须解析为 `FunctionType.CCU` 声明，`chip_callee` 指定消费它的 CHIP callable。
 注册具有可观察的资源/失败效果，DCE 保留该操作。必填 `worker` Expr attr 选定域内的
-一个设备；返回该设备的本地注册，不启动 mission，消费者必须在同一 device 提交。参见 [CCU lowering](../passes/44-lower_l2_tensor_collectives.md#ccu-allgather)。
+一个设备；返回该设备的本地注册，不启动 mission，消费者必须在同一 device 提交。参见 [CCU lowering](../passes/39-lower_l2_tensor_collectives.md#ccu-allgather)。
